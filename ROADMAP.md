@@ -23,7 +23,7 @@ milestone step; the progress log at the bottom is append-only.
 | 5 | Machine-learning designs, including time series | ✅ built, reviewed, merged into `main` | 2026-11-24 |
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
-| 7 | Check numbers, then describe any collection step | ⏳ 7-0, 7i and 7a (copies) approved 2026-11-26; 7j (one measurement box), 7b (units), 7c (step details) and 7d (physical and data steps) approved 2026-11-27; 7e (linking) approved 2026-11-29. Next: 7f shared groups. | — |
+| 7 | Check numbers, then describe any collection step | ⏳ 7-0, 7i and 7a (copies) approved 2026-11-26; 7j (one measurement box), 7b (units), 7c (step details) and 7d (physical and data steps) approved 2026-11-27; 7e (linking) and 7f (shared groups) approved 2026-11-29. Next: 7g loops. | — |
 | 8 | Explain (long description, exports) | ⬜ | — |
 | 9 | Time | ⬜ | — |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
@@ -282,7 +282,7 @@ correctly. Names below are proposals, settled in the design of each part.
 | 7c Step details (✅ done, approved 2026-11-27) | Tool or instrument, who, dates, method | `step_details(who, tool, when, where, how)` given to `details =` on every verb and `flow_edit()`; per step, or per box where it differs (user, 2026-11-27); drawn as a numbered key (user, 2026-11-27); always in the description | Long text; layout height |
 | 7d Physical and data steps (✅ done, approved 2026-11-27) | A step is done to things or to data | `kind =` per step, per box where it differs; data boxes get a dashed edge, lines stay solid; key explains dashed only (user, 2026-11-27) | Never colour alone; dashed already means gap in grids |
 | 7e Linking (✅ approved 2026-11-29) | Two sources joined record by record | `flow_link()`: linked pairs plus unmatched from each side; typed counts or exact keys | GUILD read; one-to-many links; user-entered matching-error estimates |
-| 7f Shared groups | One group in two analyses | lift "one pool per box per call" | The layout is a tree today: highest risk, do it on its own branch with the stress test extended first |
+| 7f Shared groups (✅ approved 2026-11-29) | One group in two analyses | `flow_pool(groups = ...)` accepts groups that share source boxes | Matching references identify shared pool membership; separate pools retain their lines |
 | 7g Loops | Repeat until (label, check, improve; retries) | a back arrow in the side margin with its rule and number of rounds | Counts are never recomputed round a loop; description must not loop |
 | 7h Planned and actual | One diagram for protocol and report | `planned =`; "(planned 100; n = 92)" | Data mode fills the actual number |
 | 7i Method in the picture ✅ (added 2026-11-25, second; default on, user 2026-11-26) | How units were assigned or sampled, shown in the figure and not only in the description | `show_method =` on the layout, on by default | Changed four approved pictures (trial, survey, factorial, trial_data); reviewed and accepted |
@@ -1433,3 +1433,29 @@ what is still open.
 - The user approved the exact-key one-to-many preview and the hospital and
   death register preview and gave the go-ahead to merge. Next: 7f shared
   groups.
+
+### 2026-11-29 — Part 7f: one group in several analyses
+
+- Developed on `part-7f-shared-groups`. Added layout and provenance tests
+  before lifting the one-pool restriction. A source remains one box and can
+  feed any of the pools that name it. Every resulting pool is available to
+  later steps.
+- The ordinary converging lines can make two overlapping pools look like
+  one. Shared pools display matching references in their source boxes and
+  destination boxes. The written description names the shared inputs.
+- Data-backed pools retain the source rows. If the pools are later combined,
+  a shared row is counted once. For typed counts, `flow_check()` uses the
+  largest source count and an upper bound. It tightens that bound when the
+  original source counts or independent copies establish a lower maximum.
+- The focused tests passed, including repeated input sets, later pooling,
+  and an independent pool beside shared pools. Stress testing covered 72
+  designs and both connector styles, with no overlaps, lines through boxes,
+  or missing positions. All 323 regression designs matched `main`.
+- Full package check passed with zero errors, warnings, or notes.
+- Figure previews: `dev/m7f/shared-groups.png` and
+  `dev/m7f/factorial-pools.png`. The previews await user approval.
+
+### 2026-11-29 — Part 7f: merge approval
+
+- The user gave the go-ahead to merge the shared-groups implementation
+  after reviewing the two previews. Next: 7g loops.

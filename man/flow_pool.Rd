@@ -110,10 +110,12 @@ box. With \code{over}, they are grouped by the box they sit under in an earlier
 stage, one pool per group, as in \code{\link[=flow_apply]{flow_apply()}}. With \code{groups}, each
 element of the list gives the boxes of one pool.
 
-Every pool needs at least two sources, and a box can feed only one pool
-per call (so the diagram stays a tree; overlapping pools, such as both
-margins of a factorial design, are not supported). The pooled box is
-centred under its sources.
+Every pool needs at least two sources. A box listed in several \code{groups}
+contributes to each of those pools. Pools with shared sources use
+matching references in their source and destination boxes to show
+membership. Separate pools use converging lines. In a flow with data,
+the same row can appear in several pools and is counted once if those
+pools are later pooled together.
 }
 \examples{
 flow_start(c("Records from databases", "Records from other sources"),
@@ -125,4 +127,9 @@ flow_start("Participants", n = 200) |>
   flow_split("Drug", c("Drug", "No drug"), n = 100) |>
   flow_split("Diet", c("Diet A", "Diet B"), n = 50) |>
   flow_pool("Pooled", "Pooled over diet", n = 100, over = "Drug")
+
+# B contributes to both analyses
+flow_start(c("A", "B", "C"), n = c(30, 30, 40)) |>
+  flow_pool("Analysis", c("A with B", "B with C"), n = c(60, 70),
+            groups = list(c("A", "B"), c("B", "C")))
 }

@@ -84,6 +84,10 @@ example the cells of a factorial design pooled per drug group), and
 `groups = list(...)` lists the boxes of each pool. See
 `flow_example("review")` and `flow_example("factorial")`.
 
+A group can feed several pools. For example, `groups = list(c("A", "B"),
+c("B", "C"))` includes B in both analyses. The diagram uses matching
+references in the source and pool boxes to show which groups feed each pool.
+
 ## Link records from two sources
 
 `flow_link()` shows the unmatched records from each source and the number

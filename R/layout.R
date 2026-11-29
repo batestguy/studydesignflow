@@ -134,6 +134,12 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
   units <- box_units(x)
   nd <- copy_notes(x, copy_format, copy_none, units)
   ed <- x$edges
+  shared <- shared_pool_edges(x)
+  drawn <- ed
+  if (nrow(shared)) {
+    nd <- pool_reference_notes(nd, shared)
+    drawn <- ed[!ed$to %in% shared$to, , drop = FALSE]
+  }
   sd <- x$side %||% empty_side()
   # labels as given; with markers, the drawn text has "Village B [3]"
   box_label <- nd$label
@@ -326,7 +332,7 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
     }
   }
   for (id in nd$id) {
-    src <- ed$from[ed$to == id]
+    src <- drawn$from[drawn$to == id]
     if (length(src) == 0) next
     start <- max(row_of[as.character(src)])
     if (length(src) == 1) {
@@ -589,7 +595,7 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
   # from each source's centre to a shared horizontal line (below any
   # exclusion rows under the sources), then one arrow into the top of the
   # pooled or measured box
-  for (m in unique(ed$to[ed$kind %in% c("pool", "measure", "link")])) {
+  for (m in unique(drawn$to[drawn$kind %in% c("pool", "measure", "link")])) {
     kind <- ed$kind[match(m, ed$to)]
     sb <- b(ed$from[ed$to == m])
     mb <- b(m)

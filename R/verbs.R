@@ -668,7 +668,7 @@ attach_per_group <- function(x, stage, label, n, note, over, from, type,
                              events = NULL, unit = NULL, count = NULL) {
   check_count_col(x, count)
   if (!is.null(groups)) {
-    targets <- unlist(groups)
+    targets <- unique(unlist(groups))
   } else {
     targets <- resolve_targets(x, from)
   }
@@ -725,11 +725,10 @@ attach_per_group <- function(x, stage, label, n, note, over, from, type,
   if (!is.null(group_rows)) x <- set_rows(x, a$ids, group_rows)
   if (!is.null(events)) x <- set_events(x, a$ids, events)
   # each group's boxes are replaced by the one new box, at the first position
-  new_by_target <- vector("list", length(targets))
+  new_by_target <- rep(list(integer()), length(targets))
   for (i in seq_len(k)) {
-    g <- groups[[i]]
-    new_by_target[[match(g[1], targets)]] <- a$ids[i]
-    for (j in g[-1]) new_by_target[[match(j, targets)]] <- integer()
+    first <- match(groups[[i]][1], targets)
+    new_by_target[[first]] <- c(new_by_target[[first]], a$ids[i])
   }
   x$leaves <- replace_leaves(x$leaves, targets, new_by_target)
   validate_studydesignflow(x)

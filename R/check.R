@@ -34,6 +34,9 @@
 #' that of each branch, and any other count gives a note, never a problem.
 #' For [flow_link()], each source's matched records are compared with the
 #' records left after exclusions. The linked pair count has its own check.
+#' When sources of a pool may hold records from the same earlier pool input,
+#' the reported count is compared with the largest source count and an
+#' upper bound that accounts for shared sources where possible.
 #'
 #' Counts are never compared across a change of unit: where a box counts
 #' something else than the box above it (`unit =` on the verbs, see
@@ -74,6 +77,7 @@ flow_check <- function(x) {
   st <- x$stages
   nd <- x$nodes
   ed <- x$edges
+  shared <- shared_pool_edges(x)
   sd <- x$side %||% empty_side()
   rs <- x$reasons %||% empty_reasons()
   flat <- function(s) gsub("[[:space:]]*\n[[:space:]]*", " ", s)
@@ -151,6 +155,42 @@ flow_check <- function(x) {
     paste0(show_count(sum(vapply(id, left_in, 1, r = r))), " (",
            show_count(sum(N(id))), " minus ",
            show_count(sum(side_n[as.character(s)])), " excluded)")
+  }
+  # When the boxes are unchanged outputs of an earlier shared pooling step,
+  # their combined count cannot exceed the total of the original inputs.
+  shared_upper <- function(src, lft, r) {
+    previous <- intersect(src, shared$to)
+    previous <- previous[vapply(previous, function(id) !length(sides_of(id, r)),
+                                logical(1))]
+    stages <- nd$stage[match(previous, nd$id)]
+    upper <- sum(lft)
+    bounded <- integer()
+    for (pools in split(previous, stages)) {
+      if (length(pools) < 2L) next
+      origins <- lapply(pools, function(id) ed$from[ed$to == id])
+      all_inputs <- unlist(origins, use.names = FALSE)
+      if (!anyDuplicated(all_inputs)) next
+      inputs <- unique(all_inputs)
+      prior_row <- row_of(nd$stage[match(pools[1L], nd$id)])
+      excluded <- unlist(lapply(inputs, sides_of, r = prior_row))
+      counts <- stats::setNames(vapply(inputs, left_in, 1, r = prior_row), inputs)
+      current <- lft[match(pools, src)]
+      if (!same_unit(c(pools, inputs), excluded) || any(!is.finite(counts)) ||
+          any(current > vapply(origins, function(ids) sum(counts[as.character(ids)]), 1))) {
+        next
+      }
+      reduction <- sum(current) - sum(counts)
+      if (reduction > 0) {
+        upper <- upper - reduction
+        bounded <- c(bounded, pools)
+      }
+    }
+    other <- setdiff(src, bounded)
+    copies <- pool_units(x, other, r)
+    if (!is.null(copies) && is.finite(copies$upper)) {
+      upper <- upper - max(0, sum(lft[match(other, src)]) - copies$upper)
+    }
+    upper
   }
 
   # exclusion boxes: reasons, and more excluded than there were
@@ -403,6 +443,21 @@ flow_check <- function(x) {
                  "measured in together nor the count of each branch. Fine if ",
                  "not every unit was measured; the label should say so.",
                  kind = "measure")
+        }
+        next
+      }
+      if (type == "pool" && may_share_pooled_units(x, src, shared)) {
+        # A record can arrive in more than one previously pooled box.
+        made <- made + 1L
+        upper <- shared_upper(src, lft, s)
+        if (N(id) + 1e-8 < max(lft)) {
+          report("problem", stage, box, quoted(id), " has ", show_count(N(id)),
+                 ", less than the largest source count of ", show_count(max(lft)), ".")
+        } else if (N(id) > upper + 1e-8) {
+          report("note", stage, box, quoted(id), " has ", show_count(N(id)),
+                 ", more than the upper bound of ", show_count(upper),
+                 " distinct units from its sources. Check the unit being counted.",
+                 kind = "more")
         }
         next
       }

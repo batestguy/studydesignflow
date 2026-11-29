@@ -13,10 +13,12 @@
 #' stage, one pool per group, as in [flow_apply()]. With `groups`, each
 #' element of the list gives the boxes of one pool.
 #'
-#' Every pool needs at least two sources, and a box can feed only one pool
-#' per call (so the diagram stays a tree; overlapping pools, such as both
-#' margins of a factorial design, are not supported). The pooled box is
-#' centred under its sources.
+#' Every pool needs at least two sources. A box listed in several `groups`
+#' contributes to each of those pools. Pools with shared sources use
+#' matching references in their source and destination boxes to show
+#' membership. Separate pools use converging lines. In a flow with data,
+#' the same row can appear in several pools and is counted once if those
+#' pools are later pooled together.
 #'
 #' @inheritParams flow_apply
 #' @param label Text for the pooled box(es): one value, or one per pool.
@@ -41,6 +43,11 @@
 #'   flow_split("Drug", c("Drug", "No drug"), n = 100) |>
 #'   flow_split("Diet", c("Diet A", "Diet B"), n = 50) |>
 #'   flow_pool("Pooled", "Pooled over diet", n = 100, over = "Drug")
+#'
+#' # B contributes to both analyses
+#' flow_start(c("A", "B", "C"), n = c(30, 30, 40)) |>
+#'   flow_pool("Analysis", c("A with B", "B with C"), n = c(60, 70),
+#'             groups = list(c("A", "B"), c("B", "C")))
 flow_pool <- function(.flow, stage, label, n = NULL, note = NULL,
                       groups = NULL, over = NULL, from = NULL,
                       row_label = NULL, events = NULL, unit = NULL,
@@ -63,13 +70,6 @@ flow_pool <- function(.flow, stage, label, n = NULL, note = NULL,
     groups <- if (is.null(over)) list(targets) else
       group_over(.flow, targets, over)
   }
-  ids <- unlist(groups)
-  if (anyDuplicated(ids)) {
-    dup <- ids[duplicated(ids)][1]
-    stop("A box can feed only one pool per call; \"",
-         .flow$nodes$label[.flow$nodes$id == dup],
-         "\" is in more than one group.", call. = FALSE)
-  }
   small <- which(lengths(groups) < 2)
   if (length(small) > 0) {
     stop("Every pool needs at least two boxes; pool ", small[1],
@@ -81,4 +81,43 @@ flow_pool <- function(.flow, stage, label, n = NULL, note = NULL,
                         groups = groups, join = "pool", events = events,
                         unit = unit, count = count)
   add_kind(add_details(x, details), kind)
+}
+
+# The edges of pools that share at least one source in their own stage.
+shared_pool_edges <- function(x) {
+  pool <- x$edges[x$edges$kind == "pool", , drop = FALSE]
+  pool$stage <- x$nodes$stage[match(pool$to, x$nodes$id)]
+  if (!nrow(pool)) return(pool)
+  key <- paste(pool$stage, pool$from)
+  reused <- duplicated(key) | duplicated(key, fromLast = TRUE)
+  pool[pool$to %in% pool$to[reused], , drop = FALSE]
+}
+
+# Label corresponding endpoints where a single drawn bus would be ambiguous.
+pool_reference_notes <- function(nd, shared) {
+  destinations <- unique(shared$to)
+  refs <- stats::setNames(paste0("[P", seq_along(destinations), "]"), destinations)
+  for (i in which(nd$id %in% c(shared$from, destinations))) {
+    id <- nd$id[i]
+    sent <- unname(refs[as.character(shared$to[shared$from == id])])
+    notes <- c(if (id %in% destinations) paste("Pool", refs[[as.character(id)]]),
+               if (length(sent)) strwrap(paste("Feeds", and_list(sent)), width = 42),
+               if (!is.na(nd$note[i])) nd$note[i])
+    nd$note[i] <- paste(notes, collapse = "\n")
+  }
+  nd
+}
+
+# A later pool can receive records that travelled through different pools
+# fed by the same source. The counts alone do not establish how many overlap.
+may_share_pooled_units <- function(x, src, shared) {
+  if (!nrow(shared) || length(src) < 2L) return(FALSE)
+  paths <- lapply(src, function(id) intersect(c(id, node_upstream(x, id)), shared$to))
+  if (sum(lengths(paths) > 0L) < 2L) return(FALSE)
+  pools <- split(shared$to, paste(shared$stage, shared$from))
+  any(vapply(pools[lengths(pools) > 1L], function(ids) {
+    via <- lapply(paths, function(path) intersect(ids, path))
+    via <- via[lengths(via) > 0L]
+    length(via) > 1L && length(unique(unlist(via, use.names = FALSE))) > 1L
+  }, logical(1)))
 }
