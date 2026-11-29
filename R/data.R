@@ -163,6 +163,11 @@ rows_of_targets <- function(x, targets, what) {
   lapply(targets, function(t) {
     r <- left_rows(x, t)
     if (is.null(r)) {
+      if (!is.null(x$links[[as.character(t)]]$pairs)) {
+        stop(what, " needs a joined data frame. `flow_data(..., pairs = TRUE)` ",
+             "gives the original row pairs. Start a new flow from the joined data.",
+             call. = FALSE)
+      }
       stop(what, " needs the rows behind box \"",
            x$nodes$label[x$nodes$id == t], "\", but it was made without ",
            "data (typed labels or counts).", call. = FALSE)
@@ -194,6 +199,10 @@ need_data <- function(x, arg) {
 #'   exactly one box.
 #' @param excluded If `TRUE`, `box` names an exclusion box (an id from
 #'   `x$side$id`, or its label) instead of a flow box.
+#' @param pairs If `TRUE`, retrieve exact-key pairs for a box made with
+#'   [flow_link()]. This returns a two-column data frame of original row
+#'   numbers in the left and right inputs, with their data frame names in
+#'   the `sources` attribute.
 #' @return If the flow was started from one data frame, a data frame: the
 #'   rows of it behind the box. If it was started from several (one per
 #'   starting stream), always a list named by the data frames, with one data
@@ -204,7 +213,10 @@ need_data <- function(x, arg) {
 #' d <- flow_example("trial_data")
 #' head(flow_data(d, "Randomised"))
 #' nrow(flow_data(d, "Excluded", excluded = TRUE))
-flow_data <- function(x, box, excluded = FALSE) {
+flow_data <- function(x, box, excluded = FALSE, pairs = FALSE) {
+  if (isTRUE(pairs) && (isTRUE(excluded) || inherits(x, "studydesignflow_grid"))) {
+    stop("`pairs` is available only for exact-key linked boxes.", call. = FALSE)
+  }
   if (inherits(x, "studydesignflow_grid")) return(grid_data(x, box))
   check_flow(x)
   if (!has_data(x)) {
@@ -233,6 +245,13 @@ flow_data <- function(x, box, excluded = FALSE) {
     }
   } else {
     stop("`box` must be a box id (number) or label (text).", call. = FALSE)
+  }
+  if (isTRUE(pairs)) {
+    link <- x$links[[as.character(id)]]
+    if (is.null(link$pairs)) {
+      stop("`pairs` is available only for exact-key linked boxes.", call. = FALSE)
+    }
+    return(structure(link$pairs, sources = x$data$names[link$source]))
   }
   rows <- if (isTRUE(excluded)) x$data$rows$side[[as.character(id)]] else
     box_rows(x, id)

@@ -750,7 +750,7 @@ data_group_rows <- function(x, groups, type, n, where) {
       r[eval_condition(x, r, where, "where")]
     }))
   }
-  if (type == "select") return(rep(list(NULL), length(groups)))
+  if (type %in% c("select", "link")) return(rep(list(NULL), length(groups)))
   lapply(groups, function(g) {
     rs <- lapply(g, function(t) left_rows(x, t))
     if (any(vapply(rs, is.null, NA))) NULL else sort(unique(unlist(rs)))

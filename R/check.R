@@ -32,6 +32,8 @@
 #' An outcome drawn once for several branches ([flow_outcome()]) is a
 #' measurement, not a pool: its count may be of all the branches together or
 #' that of each branch, and any other count gives a note, never a problem.
+#' For [flow_link()], each source's matched records are compared with the
+#' records left after exclusions. The linked pair count has its own check.
 #'
 #' Counts are never compared across a change of unit: where a box counts
 #' something else than the box above it (`unit =` on the verbs, see
@@ -107,6 +109,8 @@ flow_check <- function(x) {
   # counts computed from data and not edited since: taken as right
   computed_box <- function(id) {
     if (!has_data(x) || id %in% edited_ids(x, "nodes")) return(FALSE)
+    pairs <- x$links[[as.character(id)]]$pairs
+    if (!is.null(pairs)) return(identical(nd$n[nd$id == id], format_n(nrow(pairs))))
     r <- box_rows(x, id)
     !is.null(r) && identical(nd$n[nd$id == id],
                              format_n(count_rows(x, r, cols[[as.character(id)]])))
@@ -221,6 +225,50 @@ flow_check <- function(x) {
       next
     }
     srcs <- lapply(ids, function(i) ed$from[ed$to == i])
+
+    if (type == "link") {
+      for (i in seq_along(ids)) {
+        id <- ids[i]
+        src <- srcs[[i]]
+        link <- x$links[[as.character(id)]]
+        matched <- parse_count(link$matched %||% rep(NA_character_, 2L))
+        remaining <- vapply(src, left_in, 1, r = s)
+        for (j in seq_along(src)) {
+          p <- src[j]
+          if (!same_unit(p, sides_of(p, s))) next
+          if (!is.finite(matched[j]) || !is.finite(remaining[j])) {
+            unknown <- unknown + 1L
+            next
+          }
+          made <- made + 1L
+          if (differs(matched[j], remaining[j])) {
+            report("problem", stage, nice[[as.character(id)]], quoted(p),
+                   " has ", show_count(matched[j]), " matched records, but ",
+                   left_text(p, s), " remain after exclusions.")
+          }
+        }
+        pairs <- N(id)
+        known <- is.finite(matched)
+        if (!is.finite(pairs) || !any(known)) {
+          unknown <- unknown + 1L
+          next
+        }
+        made <- made + 1L
+        if (!is.null(link$pairs) && differs(pairs, nrow(link$pairs))) {
+          report("problem", stage, nice[[as.character(id)]], quoted(id),
+                 " shows ", show_count(pairs), " pairs, but its exact keys yield ",
+                 show_count(nrow(link$pairs)), ".")
+        } else if (any(pairs < matched[known]) ||
+                   (pairs > 0 && any(matched[known] == 0)) ||
+                   (all(known) && pairs > prod(matched))) {
+          report("problem", stage, nice[[as.character(id)]], quoted(id),
+                 " shows ", show_count(pairs), " pairs, which is incompatible with ",
+                 and_list(show_count(matched[known])), " matched records from ",
+                 and_list(quoted(src[known])), ".")
+        }
+      }
+      next
+    }
 
     if (type == "copy") {
       for (i in seq_along(ids)) {

@@ -49,6 +49,8 @@ the box it copies.
 An outcome drawn once for several branches (\code{\link[=flow_outcome]{flow_outcome()}}) is a
 measurement, not a pool: its count may be of all the branches together or
 that of each branch, and any other count gives a note, never a problem.
+For \code{\link[=flow_link]{flow_link()}}, each source's matched records are compared with the
+records left after exclusions. The linked pair count has its own check.
 
 Counts are never compared across a change of unit: where a box counts
 something else than the box above it (\verb{unit =} on the verbs, see

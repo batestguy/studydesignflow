@@ -389,7 +389,7 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
   # under them, once the sources have positions in `pos`.
   place_joined <- function(m, pos, acc) {
     src <- as.character(ed$from[ed$to == m])
-    if (ed$kind[match(m, ed$to)] %in% c("pool", "measure")) {
+    if (ed$kind[match(m, ed$to)] %in% c("pool", "measure", "link")) {
       # pool and measurement lines leave the sources' centres
       left <- min(pos[src])
       right <- max(pos[src])
@@ -589,7 +589,7 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
   # from each source's centre to a shared horizontal line (below any
   # exclusion rows under the sources), then one arrow into the top of the
   # pooled or measured box
-  for (m in unique(ed$to[ed$kind %in% c("pool", "measure")])) {
+  for (m in unique(ed$to[ed$kind %in% c("pool", "measure", "link")])) {
     kind <- ed$kind[match(m, ed$to)]
     sb <- b(ed$from[ed$to == m])
     mb <- b(m)
