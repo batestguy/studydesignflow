@@ -63,6 +63,7 @@ empty_side <- function() {
 #' reached by an arrow, bracket, pool, measurement or linkage line, and every
 #' edge points at real boxes and is of a known kind. Pools and shared outcomes
 #' have at least two sources. A linkage has exactly two distinct sources.
+#' Loop annotations point to an earlier box upstream of their source.
 #' Counts are never checked.
 #'
 #' @param x A `studydesignflow` object.
@@ -176,6 +177,7 @@ validate_studydesignflow <- function(x) {
   check_details_store(x$details, st$id, nd$id, (sd %||% empty_side())$id)
   # kinds of step (R/kind.R), present only when given
   check_kind_store(x$kind, st$id, nd$id, (sd %||% empty_side())$id)
+  check_loop_store(x)
   invisible(x)
 }
 

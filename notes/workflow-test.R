@@ -39,10 +39,10 @@ try_one("linkage", flow_start(c("Hospital register", "Death register"), n = c(50
 try_one("overlap", flow_start("Cells", n = 100) |> flow_split("Group", c("A", "B", "C"), n = c(30, 30, 40)) |>
   flow_pool("Analysis", c("A with B", "B with C"), n = c(60, 70),
             groups = list(c("A", "B"), c("B", "C"))))
-# repeat until done (loop): no verb for it
+# repeat until the responses pass the check
 try_one("loop", flow_start("Prompt set", n = 200) |> flow_apply("Model run", "Responses", n = 1000) |>
   flow_split("Check", c("Pass", "Fail"), n = c(900, 100)) |>
-  flow_apply("Retry", "Responses", n = 100, from = "Fail") |> flow_pool("Scored", "All responses", n = 1000))
+  flow_loop("Fail", "Responses", until = "all responses pass the check", rounds = 3))
 # panel survey: three waves, refreshment sample joins at wave 2
 try_one("panel", flow_start(c("Baseline sample", "Refreshment sample"), n = c(1000, 200)) |>
   flow_apply("Wave 1", "Interviewed", n = 900, from = "Baseline sample") |>

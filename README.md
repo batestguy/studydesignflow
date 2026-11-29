@@ -106,6 +106,20 @@ flow_data(d, "Linked records", pairs = TRUE)
 To document a linkage done elsewhere, supply `n`, `matched`, and `unmatched`
 in place of the keys. Give any known linkage error estimates in `errors`.
 
+## Show a retry or review loop
+
+Add a return arrow from a later step to an earlier step on the same path.
+The arrow labels the stopping rule and any recorded rounds. Use the usual
+flow steps to report the counts.
+
+```r
+flow_start("Records to review", n = 50) |>
+  flow_apply("Labelling", "Labelled records", n = 50) |>
+  flow_apply("Review", "Checked labels", n = 50) |>
+  flow_loop(from = "Checked labels", to = "Labelled records",
+            until = "all labels pass review", rounds = 3)
+```
+
 ## Copies: every branch gets all of them
 
 `flow_split()` divides units between boxes. When every box gets all of

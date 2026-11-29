@@ -12,7 +12,8 @@
 #' outcome drawn once for several branches (see [flow_outcome()]) as "Z is
 #' measured in every branch, drawn as one box joined from ...". Linkage
 #' ([flow_link()]) names both sources and reports the counts for pairs,
-#' matched records and unmatched records. Step details
+#' matched records and unmatched records. [flow_loop()] adds one sentence
+#' per loop with its endpoints, stopping rule, and any recorded rounds. Step details
 #' (see [step_details()]) follow the sentence of their step, e.g. "Done by
 #' trained enumerators, with tablet questionnaire (CSPro), March to May 2025,
 #' in Kaduna State; how: two visits per household.", and "For Village B:
@@ -153,6 +154,7 @@ flow_describe <- function(x) {
     sentences <- c(sentences, paste0(head, ": ", body, "."),
                    describe_details(x, st$id[s], name, flat))
   }
+  sentences <- c(sentences, describe_loops(x, flat))
   # steps done to physical things or to data (R/kind.R)
   sentences <- c(sentences, describe_kind(x, name, flat))
   if (has_data(x)) sentences <- c(sentences, describe_data(x))

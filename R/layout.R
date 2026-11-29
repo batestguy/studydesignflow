@@ -88,6 +88,9 @@
 #'   `text`, `size`, left edge `x`, centre `y`, width `w`, the sample box
 #'   `sxmin` to `symax` with its `linetype`, and the rectangle of the whole
 #'   line `xmin` to `ymax`).
+#'   With [flow_loop()] annotations, `loops` contains ordered path points
+#'   (`loop`, `x`, `y`) and `loop_labels` contains the margin text and its
+#'   bounds, including whether each path could attach to both boxes.
 #' @export
 #' @examples
 #' lay <- flow_start("Cultures", n = 100) |>
@@ -693,6 +696,7 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
     out$size <- c(width = xmax - xmin, height = ymax - ymin)
     out$key <- key
   }
+  if (!is.null(x$loops)) out <- add_loop_layout(x, out, measure_family)
   structure(out, class = "studydesignflow_layout")
 }
 
