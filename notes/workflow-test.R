@@ -34,8 +34,7 @@ try_one("crossover", flow_start("Randomised", n = 60) |>
   flow_outcome("Analysis", "Analysed", n = c(28, 30)))
 # linkage of two registers: matched / unmatched from each side
 try_one("linkage", flow_start(c("Hospital register", "Death register"), n = c(5000, 900)) |>
-  flow_exclude("Not linked", n = c(4200, 100)) |>
-  flow_pool("Linked", "Linked records", n = 800))
+  flow_link(n = 800, matched = c(800, 800), unmatched = c(4200, 100)))
 # one box feeding two later analyses
 try_one("overlap", flow_start("Cells", n = 100) |> flow_split("Group", c("a", "b", "c"), n = c(30, 30, 40)) |>
   flow_pool("Analysis", "Pair", groups = list(c("a", "b"), c("b", "c"))))

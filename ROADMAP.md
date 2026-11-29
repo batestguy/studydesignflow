@@ -23,7 +23,7 @@ milestone step; the progress log at the bottom is append-only.
 | 5 | Machine-learning designs, including time series | ✅ built, reviewed, merged into `main` | 2026-11-24 |
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
-| 7 | Check numbers, then describe any collection step | ⏳ 7-0, 7i, 7a (copies, approved 2026-11-26) 7j (one measurement box), 7b (units), 7c (step details) and 7d (physical and data steps), approved 2026-11-27, merged into `main`; 7e linking next | — |
+| 7 | Check numbers, then describe any collection step | ⏳ 7-0, 7i and 7a (copies) approved 2026-11-26; 7j (one measurement box), 7b (units), 7c (step details) and 7d (physical and data steps) approved 2026-11-27; 7e (linking) approved 2026-11-29. Next: 7f shared groups. | — |
 | 8 | Explain (long description, exports) | ⬜ | — |
 | 9 | Time | ⬜ | — |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
@@ -281,7 +281,7 @@ correctly. Names below are proposals, settled in the design of each part.
 | 7b Units (✅ done, approved 2026-11-27) | What each number counts | `unit =` on every verb; "(40 sites)" in place of "(n = 40)" | Default output must not change; `count =` in data mode |
 | 7c Step details (✅ done, approved 2026-11-27) | Tool or instrument, who, dates, method | `step_details(who, tool, when, where, how)` given to `details =` on every verb and `flow_edit()`; per step, or per box where it differs (user, 2026-11-27); drawn as a numbered key (user, 2026-11-27); always in the description | Long text; layout height |
 | 7d Physical and data steps (✅ done, approved 2026-11-27) | A step is done to things or to data | `kind =` per step, per box where it differs; data boxes get a dashed edge, lines stay solid; key explains dashed only (user, 2026-11-27) | Never colour alone; dashed already means gap in grids |
-| 7e Linking | Two sources joined record by record | `flow_link()`: linked box plus unmatched from each side; from data by key | Read GUILD first; one-to-many links; matching errors are typed |
+| 7e Linking (✅ approved 2026-11-29) | Two sources joined record by record | `flow_link()`: linked pairs plus unmatched from each side; typed counts or exact keys | GUILD read; one-to-many links; user-entered matching-error estimates |
 | 7f Shared groups | One group in two analyses | lift "one pool per box per call" | The layout is a tree today: highest risk, do it on its own branch with the stress test extended first |
 | 7g Loops | Repeat until (label, check, improve; retries) | a back arrow in the side margin with its rule and number of rounds | Counts are never recomputed round a loop; description must not loop |
 | 7h Planned and actual | One diagram for protocol and report | `planned =`; "(planned 100; n = 92)" | Data mode fills the actual number |
@@ -1389,3 +1389,47 @@ what is still open.
   `survey_kind_details.png`, `trial_kind.png`. Merged (`7534edb`), pushed;
   CI run 45963540161 green on all 5 platforms. A cross-family review is still advised before the first
   release. Next: 7e linking.
+
+### 2026-11-29 — Part 7e: record linking started
+
+- Read [GUILD](https://doi.org/10.1093/pubmed/fdx037), Table 1, items 2a–2d.
+  Report matched and unmatched records for each source, the linkage method,
+  and how multiple matches were handled. Treat linkage-error estimates as
+  separately reported evidence. Counting unmatched rows cannot establish
+  how many true matches were missed.
+- Added internal exact-key matching with paired row positions and unmatched
+  rows from each source. One-to-many pairs may share a source row. Missing
+  keys stay unmatched. Keys repeated on both sides require resolution before
+  documenting the link.
+- The 25 focused checks and the full package test suite passed. An independent
+  comparison against direct matching passed on 250 generated composite-key
+  examples.
+- Open: public verb and typed counts, linkage diagram and description, row
+  provenance in the resulting flow, and picture approval. The linked box
+  should label the pair count and identify the distinct matches per source.
+
+### 2026-11-29 — Part 7e: record linking built
+
+- Added `flow_link()` for typed counts or exact keys. The diagram shows
+  each source's unmatched records, the number of matched records from
+  each source, and a separate count of linked pairs. The description names
+  the method and any reported linkage errors. `flow_check()` compares
+  source totals and checks whether the pair count is possible.
+- `flow_data(..., pairs = TRUE)` returns original row numbers for the pairs.
+  `flow_data()` can also return the original matched or unmatched records.
+  Data-backed steps on the pairs start from a flow built with the joined data.
+- Checked 323 saved designs against the previous version. Objects,
+  descriptions, and layouts for both connector styles matched. Independent
+  review checked geometry on 32 varied linkage designs and found no overlaps
+  or lines through boxes. The exact-key example and the hospital and death
+  register reference were rendered and inspected.
+- Full package check passed with zero errors, warnings, or notes after
+  selecting a UTF-8 locale supported by this Windows installation.
+- Open: picture approval. Previews are `dev/m7e/linkage.png` and
+  `dev/m7e/hospital-linkage.png`. The milestone changes are local.
+
+### 2026-11-29 — Part 7e: picture approval
+
+- The user approved the exact-key one-to-many preview and the hospital and
+  death register preview and gave the go-ahead to merge. Next: 7f shared
+  groups.

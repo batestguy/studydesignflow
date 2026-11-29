@@ -84,6 +84,24 @@ example the cells of a factorial design pooled per drug group), and
 `groups = list(...)` lists the boxes of each pool. See
 `flow_example("review")` and `flow_example("factorial")`.
 
+## Link records from two sources
+
+`flow_link()` shows the unmatched records from each source and the number
+of linked pairs. In a one-to-many link, a source record can appear in several
+pairs. The linked box shows the number of distinct records matched in each
+source as well.
+
+```r
+registry <- data.frame(id = c("A", "B", "C"))
+visits <- data.frame(person = c("A", "A", "B", "D"))
+d <- flow_start(c("Registry", "Visits"), data = list(registry, visits)) |>
+  flow_link(by = "id", right_by = "person")
+flow_data(d, "Linked records", pairs = TRUE)
+```
+
+To document a linkage done elsewhere, supply `n`, `matched`, and `unmatched`
+in place of the keys. Give any known linkage error estimates in `errors`.
+
 ## Copies: every branch gets all of them
 
 `flow_split()` divides units between boxes. When every box gets all of

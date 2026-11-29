@@ -4,7 +4,7 @@
 \alias{flow_data}
 \title{The rows of data behind a box}
 \usage{
-flow_data(x, box, excluded = FALSE)
+flow_data(x, box, excluded = FALSE, pairs = FALSE)
 }
 \arguments{
 \item{x}{A \code{studydesignflow} with data, or a fold grid from \code{\link[=flow_folds]{flow_folds()}} made
@@ -15,6 +15,11 @@ exactly one box.}
 
 \item{excluded}{If \code{TRUE}, \code{box} names an exclusion box (an id from
 \code{x$side$id}, or its label) instead of a flow box.}
+
+\item{pairs}{If \code{TRUE}, retrieve exact-key pairs for a box made with
+\code{\link[=flow_link]{flow_link()}}. This returns a two-column data frame of original row
+numbers in the left and right inputs, with their data frame names in
+the \code{sources} attribute.}
 }
 \value{
 If the flow was started from one data frame, a data frame: the

@@ -288,6 +288,10 @@ typed_counts <- function(x) {
     keep <- vapply(seq_len(nrow(tab)), function(i) {
       if (is.na(tab$n[i])) return(FALSE)
       if (tab$id[i] %in% ed) return(TRUE)
+      if (what == "nodes") {
+        pairs <- x$links[[as.character(tab$id[i])]]$pairs
+        if (!is.null(pairs)) return(!identical(tab$n[i], format_n(nrow(pairs))))
+      }
       r <- rows_of(tab$id[i])
       is.null(r) ||
         !identical(tab$n[i], format_n(count_rows(x, r, col_of(i))))

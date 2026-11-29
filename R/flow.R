@@ -12,8 +12,8 @@
 #     single-parent nodes, the lowest common ancestor of its sources for
 #     brackets and pools). NA for the top boxes (all on the first stage), and
 #     for a pool whose sources come from different starting streams.
-# * edges: from, to, kind ("arrow", "bracket", "pool" or "measure": an
-#     outcome measured in every branch, drawn once, see flow_outcome()).
+# * edges: from, to, kind ("arrow", "bracket", "pool", "measure" for a shared
+#     outcome, or "link" for paired records).
 # * side: exclusion side boxes. Each sits on its own "exclude" stage row,
 #     to the right of the line leaving its parent box. Side boxes never
 #     change `leaves`: the flow continues below the parent.
@@ -27,11 +27,11 @@
 # * kind (only when given, see R/kind.R): steps done to physical things or
 #     to data, per step (stage id) or per box.
 
-edge_kinds <- c("arrow", "bracket", "pool", "measure")
+edge_kinds <- c("arrow", "bracket", "pool", "measure", "link")
 
 stage_types <- c(
   "start", "select", "cluster", "split", "assign",
-  "apply", "pool", "exclude", "outcome", "partition", "copy"
+  "apply", "pool", "exclude", "outcome", "partition", "copy", "link"
 )
 
 new_studydesignflow <- function(stages, nodes, edges, side, leaves,
@@ -60,10 +60,10 @@ empty_side <- function() {
 #'
 #' Checks structure only: every stage has a known type, there is at least
 #' one top box and every top box is on the first stage, every other box is
-#' reached by an arrow, bracket, pool or measurement line, every edge points
-#' at real boxes and is of a known kind, pools have at least two sources, and
-#' an outcome measured in every branch (see [flow_outcome()]) is joined from at
-#' least two boxes. Counts are never checked.
+#' reached by an arrow, bracket, pool, measurement or linkage line, and every
+#' edge points at real boxes and is of a known kind. Pools and shared outcomes
+#' have at least two sources. A linkage has exactly two distinct sources.
+#' Counts are never checked.
 #'
 #' @param x A `studydesignflow` object.
 #' @return `x`, invisibly. Signals an error describing the first problem found.
@@ -104,6 +104,14 @@ validate_studydesignflow <- function(x) {
       stop("A box measured in every branch must be an outcome box joined ",
            "from at least two boxes (box \"", nd$label[nd$id == id], "\").",
            call. = FALSE)
+    }
+  }
+  link_boxes <- nd$id[nd$stage %in% st$id[st$type == "link"]]
+  for (id in union(link_boxes, ed$to[ed$kind == "link"])) {
+    incoming <- ed[ed$to == id, , drop = FALSE]
+    if (!id %in% link_boxes || nrow(incoming) != 2L ||
+        anyDuplicated(incoming$from) || any(incoming$kind != "link")) {
+      stop("A linked box must have two distinct sources.", call. = FALSE)
     }
   }
   root <- nd$id[nd$stage == st$id[1]]
