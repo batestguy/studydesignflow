@@ -180,8 +180,6 @@ test_that("flow_pool refuses pools that are not pools", {
   expect_error(flow_pool(base, "P", "m", over = "Arm"),
                "at least two boxes")
   expect_error(flow_pool(base, "P", "m", from = "B"), "at least two boxes")
-  expect_error(flow_pool(base, "P", "m", groups = list(c(4, 5), c(5, 3))),
-               "only one pool per call")
   expect_error(flow_pool(base, "P", "m", groups = list(c(4, 5)),
                          over = "Arm"), "not both")
   expect_error(flow_pool(base, "P", "m", groups = c(4, 5)), "must be a list")

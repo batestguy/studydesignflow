@@ -51,6 +51,9 @@ measurement, not a pool: its count may be of all the branches together or
 that of each branch, and any other count gives a note, never a problem.
 For \code{\link[=flow_link]{flow_link()}}, each source's matched records are compared with the
 records left after exclusions. The linked pair count has its own check.
+When sources of a pool may hold records from the same earlier pool input,
+the reported count is compared with the largest source count and an
+upper bound that accounts for shared sources where possible.
 
 Counts are never compared across a change of unit: where a box counts
 something else than the box above it (\verb{unit =} on the verbs, see

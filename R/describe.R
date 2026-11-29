@@ -123,6 +123,21 @@ flow_describe <- function(x) {
                         "copies of the same units")
                })
       }, ""), collapse = "; ")
+      sources <- unlist(srcs, use.names = FALSE)
+      reused <- unique(sources[duplicated(sources)])
+      if (length(reused)) {
+        involved <- unique(c(sources, ids))
+        labels <- name(involved)
+        same <- duplicated(labels) | duplicated(labels, fromLast = TRUE)
+        labels[same] <- paste0(labels[same], " (box ", involved[same], ")")
+        names(labels) <- involved
+        sharing <- vapply(reused, function(p) {
+          pools <- ids[vapply(srcs, function(src) p %in% src, logical(1))]
+          paste0(labels[[as.character(p)]], " contributes to each of ",
+                 and_list(labels[as.character(pools)]))
+        }, "")
+        body <- paste(body, paste(sharing, collapse = "; "), sep = "; ")
+      }
     } else if (type == "outcome" &&
                any(ed$kind[ed$to %in% ids] == "measure")) {
       body <- describe_measure(x, s, ids, srcs, say, name, whole_row)
