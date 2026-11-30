@@ -15,7 +15,8 @@ flow_link(
   matched = NULL,
   unmatched = NULL,
   method = NULL,
-  errors = NULL
+  errors = NULL,
+  planned = NULL
 )
 }
 \arguments{
@@ -43,6 +44,8 @@ context to the exact-key method when \code{by} is supplied.}
 
 \item{errors}{Optional text reporting linkage error estimates and how they
 were obtained.}
+
+\item{planned}{Optional planned number of linked pairs (see \code{\link[=flow_split]{flow_split()}}).}
 }
 \value{
 A \code{studydesignflow} object. For key-based linkage, \code{\link[=flow_data]{flow_data()}}

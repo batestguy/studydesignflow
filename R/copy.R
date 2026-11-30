@@ -52,7 +52,7 @@
 flow_copy <- function(.flow, stage, labels = NULL, n = NULL, note = NULL,
                       from = NULL, row_label = NULL, events = NULL,
                       by = NULL, unit = NULL, count = NULL, details = NULL,
-                      kind = NULL) {
+                      kind = NULL, planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   check_count_col(.flow, count)
@@ -103,7 +103,7 @@ flow_copy <- function(.flow, stage, labels = NULL, n = NULL, note = NULL,
   }
   x <- split_boxes(.flow, stage, labels, n, note, targets,
                    pick_row_label(row_label, stage), "copy", "all",
-                   unit = unit, count = count)
+                   unit = unit, count = count, planned = planned)
   ids <- x$nodes$id[x$nodes$stage == max(x$stages$id)]
   if (has_data(x)) x <- set_rows(x, ids, child_rows)
   # typed events after the rows, so that typed values win

@@ -46,6 +46,8 @@
 #'   one value for that step. With `box`: one value for all chosen boxes, or
 #'   one per box; a box's own kind is for where it differs from its step.
 #'   `NA` removes the kind (of the step, or of the boxes).
+#' @param planned New planned count: one value for all chosen boxes, or one
+#'   per box. `NULL` leaves it as is and `NA` clears it.
 #' @param excluded If `TRUE`, `box` names exclusion boxes.
 #' @return The updated `studydesignflow`.
 #' @export
@@ -65,13 +67,16 @@
 flow_edit <- function(.flow, box = NULL, label = NULL, n = NULL, note = NULL,
                       stage = NULL, row_label = NULL, excluded = FALSE,
                       events = NULL, unit = NULL, details = NULL,
-                      kind = NULL) {
+                      kind = NULL, planned = NULL) {
   if (inherits(.flow, "studydesignflow_grid")) {
     if (!is.null(details)) {
       stop("Fold grids do not take step details.", call. = FALSE)
     }
     if (!is.null(kind)) {
       stop("Fold grids do not take a kind of step.", call. = FALSE)
+    }
+    if (!is.null(planned)) {
+      stop("Fold grids do not take planned counts.", call. = FALSE)
     }
     return(grid_edit(.flow, box, label, n))
   }
@@ -83,7 +88,7 @@ flow_edit <- function(.flow, box = NULL, label = NULL, n = NULL, note = NULL,
     }
     given <- c(label = !is.null(label), n = !is.null(n),
                note = !is.null(note), events = !is.null(events),
-               unit = !is.null(unit))
+               unit = !is.null(unit), planned = !is.null(planned))
     if (any(given)) {
       stop("`stage` changes a row label, the details or the kind of a ",
            "step only; ",
@@ -142,7 +147,7 @@ flow_edit <- function(.flow, box = NULL, label = NULL, n = NULL, note = NULL,
       length(details) > 1
     if (length(many) > 0 && (per_box(label) || per_box(n) || per_box(note) ||
                              per_box(events) || per_box(unit) ||
-                             per_box(kind) || per_box_details)) {
+                             per_box(kind) || per_box(planned) || per_box_details)) {
       stop("The label \"", many[1], "\" matches ", max(lengths(hits)),
            " boxes, so one value per box is ambiguous. Give box ids ",
            "(see flow_nodes()) to set different values.", call. = FALSE)
@@ -195,6 +200,9 @@ flow_edit <- function(.flow, box = NULL, label = NULL, n = NULL, note = NULL,
     tab$note[rows] <- recycle_values(as.character(note), k, "note")
   }
   .flow[[what]] <- tab
+  if (!is.null(planned)) {
+    .flow <- set_planned(.flow, ids, planned, side = isTRUE(excluded))
+  }
   if (!is.null(unit)) {
     store <- if (isTRUE(excluded)) "side_units" else "units"
     u <- .flow[[store]] %||% character()

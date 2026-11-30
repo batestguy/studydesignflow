@@ -18,7 +18,8 @@ flow_outcome(
   unit = NULL,
   count = NULL,
   details = NULL,
-  kind = NULL
+  kind = NULL,
+  planned = NULL
 )
 }
 \arguments{
@@ -56,7 +57,8 @@ decides as described in Details; \code{FALSE} always draws one box per
 branch; \code{TRUE} always joins, also for copies of the same units (the
 description then says that each unit is measured in several branches),
 and is an error when the branches would get different labels, counts,
-events or notes.}
+events or notes. With \code{planned}, each branch has its own target by
+default. Use \code{join = TRUE} and one planned count for the shared box.}
 
 \item{unit}{Optional text saying what the counts of the new boxes count,
 e.g. \code{"households"}: one value for all, or one per box, recycled like
@@ -99,6 +101,12 @@ with a dashed edge, and a key under the diagram says what the edges
 mean (see \code{show_kind_key} in \code{\link[=flow_layout]{flow_layout()}}); \code{\link[=flow_describe]{flow_describe()}} names
 the steps. \code{NULL} (the default) sets nothing, and a flow without kinds
 is drawn as before. Change it later with \code{\link[=flow_edit]{flow_edit()}}.}
+
+\item{planned}{Optional planned count of each new box, in the same unit
+as its actual count. Use a number or text, with the same shape as \code{n}
+for that verb. Use \code{NA} for a box without a plan. Planned counts are
+explicitly set for each box and can be shown before actual data are
+available. They can be added, changed or cleared with \code{\link[=flow_edit]{flow_edit()}}.}
 }
 \description{
 Adds the outcome or measurement taken after the current end boxes (or the

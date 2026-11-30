@@ -18,7 +18,8 @@ flow_apply(
   unit = NULL,
   count = NULL,
   details = NULL,
-  kind = NULL
+  kind = NULL,
+  planned = NULL
 )
 }
 \arguments{
@@ -93,6 +94,12 @@ with a dashed edge, and a key under the diagram says what the edges
 mean (see \code{show_kind_key} in \code{\link[=flow_layout]{flow_layout()}}); \code{\link[=flow_describe]{flow_describe()}} names
 the steps. \code{NULL} (the default) sets nothing, and a flow without kinds
 is drawn as before. Change it later with \code{\link[=flow_edit]{flow_edit()}}.}
+
+\item{planned}{Optional planned count of each new box, in the same unit
+as its actual count. Use a number or text, with the same shape as \code{n}
+for that verb. Use \code{NA} for a box without a plan. Planned counts are
+explicitly set for each box and can be shown before actual data are
+available. They can be added, changed or cleared with \code{\link[=flow_edit]{flow_edit()}}.}
 }
 \description{
 Adds a box for a treatment, condition or task applied to the current

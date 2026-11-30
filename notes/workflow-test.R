@@ -44,8 +44,9 @@ try_one("loop", flow_start("Prompt set", n = 200) |> flow_apply("Model run", "Re
   flow_split("Check", c("Pass", "Fail"), n = c(900, 100)) |>
   flow_loop("Fail", "Responses", until = "all responses pass the check", rounds = 3))
 # panel survey: three waves, refreshment sample joins at wave 2
-try_one("panel", flow_start(c("Baseline sample", "Refreshment sample"), n = c(1000, 200)) |>
-  flow_apply("Wave 1", "Interviewed", n = 900, from = "Baseline sample") |>
+try_one("panel", flow_start(c("Baseline sample", "Refreshment sample"), n = c(1000, 200),
+                            planned = c(1100, 200)) |>
+  flow_apply("Wave 1", "Interviewed", n = 900, planned = 1000, from = "Baseline sample") |>
   flow_exclude("Lost", n = 150, from = "Interviewed") |>
   flow_pool("Wave 2", "Interviewed at wave 2", n = 950) |>
   flow_exclude("Lost after wave 2", n = 120) |> flow_outcome("Wave 3", "Interviewed at wave 3", n = 830))

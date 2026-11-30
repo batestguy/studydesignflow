@@ -173,6 +173,9 @@ validate_studydesignflow <- function(x) {
   check_unit_store(x$side_units, (sd %||% empty_side())$id,
                    "units of exclusion boxes")
   check_unit_store(x$data$counts, nd$id, "count columns of boxes")
+  check_unit_store(x$planned, nd$id, "planned counts of boxes")
+  check_unit_store(x$side_planned, (sd %||% empty_side())$id,
+                   "planned counts of exclusion boxes")
   # step details (R/details.R), present only when given
   check_details_store(x$details, st$id, nd$id, (sd %||% empty_side())$id)
   # kinds of step (R/kind.R), present only when given
@@ -191,7 +194,8 @@ validate_studydesignflow <- function(x) {
 #'   it by default), `n_edited` (`TRUE` if its count was changed with
 #'   [flow_edit()]), and `events` (outcome events, if any). In a flow where
 #'   some step was given a `unit`, also `unit`: what each box's count counts,
-#'   its own or taken from the box above (`NA` for none).
+#'   its own or taken from the box above (`NA` for none). If any main box
+#'   has a target, `planned` contains the planned counts (`NA` for none).
 #' @export
 #' @examples
 #' flow_start("Participants", n = 120) |>
@@ -213,6 +217,7 @@ flow_nodes <- function(x) {
     stringsAsFactors = FALSE
   )
   if (!is.null(x$units)) out$unit <- unname(box_units(x)[as.character(nd$id)])
+  if (!is.null(x$planned)) out$planned <- box_plans(x$planned, nd$id)
   out
 }
 
@@ -226,7 +231,8 @@ print.studydesignflow <- function(x, ...) {
       "\n", sep = "")
   if (!is.null(x$data)) {
     sizes <- vapply(x$data$sources, nrow, integer(1))
-    cat("  counts from data: ",
+    cat("  ", if (!is.null(x$planned) || !is.null(x$side_planned)) "actual ",
+        "counts from data: ",
         paste0(x$data$names, " (", sizes, " rows)", collapse = ", "),
         if (!is.null(x$data$count)) paste0("; counting distinct ",
                                            x$data$count),

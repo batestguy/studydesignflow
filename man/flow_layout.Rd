@@ -36,7 +36,9 @@ events (see \code{\link[=flow_start]{flow_start()}}) are added to the count as
 format has it. For a box with a unit (\verb{unit =} on the verbs, see
 \code{\link[=flow_split]{flow_split()}}), \code{"n = {n}"} reads \code{"{n} {unit}"}, as in
 "(50 cultures)"; \code{{unit}} is replaced by the unit, or by nothing for a
-box without one.}
+box without one. Planned counts appear before the actual count in
+the default format and on their own line with a custom format or
+when the actual count is unavailable.}
 
 \item{base_size}{Font size of box text, in points.}
 

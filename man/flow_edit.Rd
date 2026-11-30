@@ -16,7 +16,8 @@ flow_edit(
   events = NULL,
   unit = NULL,
   details = NULL,
-  kind = NULL
+  kind = NULL,
+  planned = NULL
 )
 }
 \arguments{
@@ -56,6 +57,9 @@ details (of the step, or of the boxes).}
 one value for that step. With \code{box}: one value for all chosen boxes, or
 one per box; a box's own kind is for where it differs from its step.
 \code{NA} removes the kind (of the step, or of the boxes).}
+
+\item{planned}{New planned count: one value for all chosen boxes, or one
+per box. \code{NULL} leaves it as is and \code{NA} clears it.}
 }
 \value{
 The updated \code{studydesignflow}.

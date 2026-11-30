@@ -51,7 +51,8 @@
 flow_pool <- function(.flow, stage, label, n = NULL, note = NULL,
                       groups = NULL, over = NULL, from = NULL,
                       row_label = NULL, events = NULL, unit = NULL,
-                      count = NULL, details = NULL, kind = NULL) {
+                      count = NULL, details = NULL, kind = NULL,
+                      planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   check_details_arg(details)
@@ -79,7 +80,7 @@ flow_pool <- function(.flow, stage, label, n = NULL, note = NULL,
   x <- attach_per_group(.flow, stage, label, n, note, over, NULL, "pool",
                         "all", pick_row_label(row_label, stage),
                         groups = groups, join = "pool", events = events,
-                        unit = unit, count = count)
+                        unit = unit, count = count, planned = planned)
   add_kind(add_details(x, details), kind)
 }
 

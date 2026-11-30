@@ -25,7 +25,7 @@ flow_assign <- function(.flow, stage, labels = NULL, n = NULL, note = NULL,
                         method = "random", from = NULL, row_label = NULL,
                         display = "all", summary = "{k} {stage}",
                         by = NULL, unit = NULL, count = NULL,
-                        details = NULL, kind = NULL) {
+                        details = NULL, kind = NULL, planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   display <- check_display(display, summary_ok = TRUE)
@@ -34,7 +34,7 @@ flow_assign <- function(.flow, stage, labels = NULL, n = NULL, note = NULL,
   x <- split_boxes(.flow, stage, labels, n, note, from,
                    pick_row_label(row_label, stage), "assign", display,
                    method = check_method(method), summary = summary, by = by,
-                   unit = unit, count = count)
+                   unit = unit, count = count, planned = planned)
   add_kind(add_details(x, details), kind)
 }
 
@@ -110,7 +110,7 @@ check_method <- function(method) {
 flow_exclude <- function(.flow, label = "Excluded", n = NULL, reasons = NULL,
                          note = NULL, stage = NULL, from = NULL,
                          where = NULL, unit = NULL, details = NULL,
-                         kind = NULL) {
+                         kind = NULL, planned = NULL) {
   check_flow(.flow)
   check_details_arg(details)
   check_kind_arg(kind)
@@ -207,6 +207,7 @@ flow_exclude <- function(.flow, label = "Excluded", n = NULL, reasons = NULL,
     }
   }
   if (!is.null(unit_vals)) x <- set_units(x, ids, unit_vals, "side_units")
+  if (!is.null(planned)) x <- set_planned(x, ids, planned, side = TRUE)
   x <- add_details(validate_studydesignflow(x), details, side = TRUE)
   add_kind(x, kind, side = TRUE)
 }
