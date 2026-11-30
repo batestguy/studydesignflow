@@ -9,3 +9,16 @@ panel -> drawn (4.1 x 4.7 in)
 abtest -> drawn (3.8 x 3.4 in) 
 testing -> drawn (5.1 x 2.9 in) 
 qualitative -> drawn (3.5 x 4.8 in) 
+
+Run 2026-11-30 after part 7h
+All ten drawings passed the count and box-crossing checks.
+scraping -> drawn (6.9 x 7.8 in)
+annotation -> drawn (6.9 x 6.3 in)
+crossover -> drawn (4.7 x 6.9 in)
+linkage -> drawn (8.0 x 2.5 in)
+overlap -> drawn (3.7 x 3.0 in)
+loop -> drawn (5.0 x 3.2 in)
+panel -> drawn (5.9 x 5.4 in)
+abtest -> drawn (6.2 x 4.6 in)
+testing -> drawn (6.4 x 3.0 in)
+qualitative -> drawn (3.9 x 5.6 in)
