@@ -23,7 +23,7 @@ milestone step; the progress log at the bottom is append-only.
 | 5 | Machine-learning designs, including time series | ✅ built, reviewed, merged into `main` | 2026-11-24 |
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
-| 7 | Check numbers, then describe any collection step | ⏳ 7-0, 7i and 7a (copies) approved 2026-11-26; 7j (one measurement box), 7b (units), 7c (step details) and 7d (physical and data steps) approved 2026-11-27; 7e (linking) and 7f (shared groups) approved 2026-11-29; 7g (loops) approved 2026-11-30; 7h (planned and actual counts) built, awaiting picture approval. | — |
+| 7 | Check numbers, then describe any collection step | ⏳ All feature parts approved through 7h (planned and actual counts) on 2026-11-30. Workflow audit and textbook regrading remain. | — |
 | 8 | Explain (long description, exports) | ⬜ | — |
 | 9 | Time | ⬜ | — |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
@@ -284,7 +284,7 @@ correctly. Names below are proposals, settled in the design of each part.
 | 7e Linking (✅ approved 2026-11-29) | Two sources joined record by record | `flow_link()`: linked pairs plus unmatched from each side; typed counts or exact keys | GUILD read; one-to-many links; user-entered matching-error estimates |
 | 7f Shared groups (✅ approved 2026-11-29) | One group in two analyses | `flow_pool(groups = ...)` accepts groups that share source boxes | Matching references identify shared pool membership; separate pools retain their lines |
 | 7g Loops (✅ approved 2026-11-30) | Repeat until (label, check, improve; retries) | `flow_loop()` draws a return arrow, stopping rule, and reported rounds | Loop annotations preserve counts and source rows; one sentence per loop |
-| 7h Planned and actual (🟡 built 2026-11-30) | One diagram for protocol and report | `planned =`; "(planned 100; n = 92)" | Data mode fills the actual number |
+| 7h Planned and actual (✅ approved 2026-11-30) | One diagram for protocol and report | `planned =`; "(planned 100; n = 92)" | Data mode fills the actual number |
 | 7i Method in the picture ✅ (added 2026-11-25, second; default on, user 2026-11-26) | How units were assigned or sampled, shown in the figure and not only in the description | `show_method =` on the layout, on by default | Changed four approved pictures (trial, survey, factorial, trial_data); reviewed and accepted |
 
 | 7j One measurement box (added 2026-11-26 by the user; ✅ done, approved 2026-11-27) | When the same outcome is measured at the end of every branch, draw it once: one box, with arrows from every branch pointing into it, instead of the same box repeated under each branch (seen in D06: eight "Decrease in volume" boxes) | automatic in `flow_outcome()` (user, 2026-11-26: "the only time it shouldn't go to [one box] are repeated measurements and MANOVA"); repeated measurements detected from copies above, several outcomes declared by the user; branches with their own different counts kept separate until the user has seen pictures; converging arrows as in pools, but a measurement, not a pooling of units (own edge kind, described as "measured in every branch", not counted as a pool by `flow_check()`) | Not for designs where the measurement itself differs: repeated measurements of the same units (visits, periods, ages) and several outcomes on the same units (MANOVA) need a different picture: which units, how many times or how many outcomes. Recorded here; designed with 7b units and milestone 9 (time). The lab reference photo draws "600 each" under every branch: keep that possible |
@@ -1499,3 +1499,10 @@ what is still open.
   the optional snapshot package available.
 - Inspected `dev/m7h/protocol.png`, `dev/m7h/report.png`, and the lab
   reference. The two new previews await user approval.
+
+### 2026-11-30 — Part 7h: picture approval
+
+- The user gave the go-ahead to commit, push, and move on after seeing the
+  protocol and report previews. Implementation commit: `63f0774`.
+- Next: audit all ten workflows and revisit the affected core textbook
+  designs before closing milestone 7.
