@@ -23,8 +23,8 @@ milestone step; the progress log at the bottom is append-only.
 | 5 | Machine-learning designs, including time series | ✅ built, reviewed, merged into `main` | 2026-11-24 |
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
-| 7 | Check numbers, then describe any collection step | 🟡 All feature parts approved through 7h on 2026-11-30. Workflow audit and targeted core textbook regrading completed. Final pictures await approval. | — |
-| 8 | Explain (long description, exports) | ⬜ | — |
+| 7 | Check numbers, then describe any collection step | ✅ Features, workflow audit and targeted textbook regrading approved. | 2026-11-30 |
+| 8 | Explain (long description, exports) | ⏳ Documentation checks first, then long descriptions and exports. | — |
 | 9 | Time | ⬜ | — |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
 | 11 | No-code: spreadsheet, then web form | ⬜ | — |
@@ -267,7 +267,7 @@ list) and `-output.txt`.
 **Done when:** all 117 have a grade, or "source not read", and the user has
 seen the core pictures.
 
-### Milestone 7 — Check numbers, then describe any collection step 🟡
+### Milestone 7 — Check numbers, then describe any collection step ✅
 
 **Delivers:** every step can say what went in and in what unit, what was done,
 who or what did it, when, and what came out or was lost. Built in this order,
@@ -303,7 +303,7 @@ independent review.
 steps, the core textbook designs that 7a to 7h were meant to fix are graded
 again (milestone 6b), and the user approves the pictures.
 
-### Milestone 8 — Explain ⬜
+### Milestone 8 — Explain ⏳
 
 **Delivers:**
 1. `flow_check()` extended (its number check moved to 7-0): missing units,
@@ -1520,3 +1520,10 @@ what is still open.
   Results are in `notes/milestone-7-audit-2026-11-30.md`.
 - The workflow and textbook pictures await user approval. Milestone 8
   follows this review.
+
+### 2026-11-30 — Milestone 7 approved
+
+- The user asked to document the work and proceed after reviewing the
+  workflow and textbook previews. The milestone 7 audit and its
+  reproduction instructions are in `notes/milestone-7-audit-2026-11-30.md`.
+- Next: milestone 8, beginning with missing documentation checks.
