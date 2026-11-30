@@ -226,8 +226,10 @@ theme_studydesignflow <- function(base_size = 9, base_family = "") {
 
 #' Save a flow diagram to PDF, PNG or another format
 #'
-#' A thin wrapper on [ggplot2::ggsave()] that uses the diagram's natural size
-#' unless you give one.
+#' Uses the diagram's natural size unless you give one. SVG files include
+#' an accessible title and a text description from the plot's alternative
+#' text. When you use the file as an image on a web page, provide alternative
+#' text on the image itself and put [flow_long_description()] alongside it.
 #'
 #' @param x A `studydesignflow` object, a fold grid from [flow_folds()], or a plot
 #'   made from either.
@@ -269,10 +271,54 @@ flow_save <- function(x, filename, width = NULL, height = NULL, dpi = 300,
     stop("Give `width` and `height`; this plot has no natural size.",
          call. = FALSE)
   }
-  do.call(ggplot2::ggsave, c(list(filename = filename, plot = p,
-                                  width = width, height = height,
-                                  units = "in", dpi = dpi, bg = bg,
-                                  device = device),
-                             dots))
+  saved <- do.call(ggplot2::ggsave, c(list(filename = filename, plot = p,
+                                          width = width, height = height,
+                                          units = "in", dpi = dpi, bg = bg,
+                                          device = device),
+                                     dots))
+  svg_device <- identical(device, "svg") || identical(device, grDevices::svg)
+  svg_filename <- grepl("\\.svg$", saved, ignore.case = TRUE)
+  if (svg_device || (svg_filename && (is.null(device) || is.function(device)))) {
+    svg_description(saved, p)
+  }
   invisible(filename)
+}
+
+svg_description <- function(path, plot) {
+  if (!file.exists(path) && grepl("%", path, fixed = TRUE)) {
+    # Some devices expand page placeholders in the filename.
+    path <- tryCatch(sprintf(path, 1L), error = function(e) path)
+  }
+  if (!file.exists(path)) return(invisible(NULL))
+  # Standard SVG devices start with an optional XML declaration, then the
+  # root tag. Check the header first since a custom device can override
+  # the SVG extension.
+  header <- suppressWarnings(readLines(path, n = 12L, encoding = "UTF-8"))
+  start <- grep("^\\s*<svg[[:space:]>]", header)[1L]
+  if (is.na(start)) return(invisible(NULL))
+  lines <- readLines(path, encoding = "UTF-8", warn = FALSE)
+  after <- which(seq_along(lines) >= start & grepl(">", lines, fixed = TRUE))[1L]
+  if (is.na(after)) return(invisible(NULL))
+  title <- plot$labels$title
+  if (!is.character(title) || !length(title) || is.na(title[1L]) || !nzchar(title[1L])) {
+    title <- "Study design diagram"
+  }
+  description <- ggplot2::get_alt_text(plot)
+  if (!length(description) || all(is.na(description))) description <- title
+  # Explicit relationships help browsers expose the title and description.
+  root <- sub("<svg", paste0('<svg role="img" aria-labelledby="studydesignflow-title"',
+                             ' aria-describedby="studydesignflow-desc"'),
+              lines[start], fixed = TRUE)
+  lines[start] <- root
+  end <- regexpr(">", lines[after], fixed = TRUE)[1L]
+  tail <- substring(lines[after], end + 1L)
+  lines[after] <- substr(lines[after], 1L, end)
+  metadata <- c(
+    paste0('<title id="studydesignflow-title">', description_xml(title[1L]), "</title>"),
+    paste0('<desc id="studydesignflow-desc">',
+           description_xml(paste(description[!is.na(description)], collapse = " ")),
+           "</desc>"),
+    if (nzchar(tail)) tail)
+  writeLines(enc2utf8(append(lines, metadata, after = after)), path, useBytes = TRUE)
+  invisible(NULL)
 }

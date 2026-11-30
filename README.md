@@ -147,7 +147,7 @@ The method given to `flow_assign()`, `flow_cluster()` or `flow_select()`
 in italics under the row label, and always in the description. Turn it off
 with `plot(design, show_method = FALSE)`.
 
-## Checking the numbers
+## Checking counts and documentation
 
 `flow_check()` reports counts that cannot all be right (boxes of a split
 that do not add up to the box above, reasons that do not add up to their
@@ -162,6 +162,40 @@ flow_start("Assessed", n = 500) |>
   flow_assign("Allocation", c("Drug", "Placebo"), n = c(200, 190)) |>
   flow_check()
 ```
+
+Use `required =` to check for a count unit, a date or time frame, or a tool.
+For example, check only the interview step for a tool and time frame.
+
+```r
+flow_start("Participants", n = 40, unit = "people") |>
+  flow_outcome("Follow-up", "Interview",
+               details = step_details(tool = "Telephone questionnaire")) |>
+  flow_check(required = c("when", "tool"), stages = "Follow-up")
+```
+
+This reports the missing `when` field. A field supplied through
+`step_details()` on the step applies to its boxes. Each box can also
+supply a field through `flow_edit()`.
+
+## Long descriptions and exports
+
+`flow_long_description()` lists each stage, its boxes and the connections
+between them. Use the text or Markdown version in documents. Put the HTML
+version next to the figure so readers can navigate its lists. Saved SVGs
+have a title and a text description. [W3C guidance for complex images](https://www.w3.org/WAI/tutorials/images/complex/)
+
+```r
+cat(flow_long_description(design, "markdown"))
+flow_save(design, "design.svg", device = grDevices::svg)
+flow_export(design, "csv", file = "design-steps.csv")
+flow_export(design, "methods", file = "design-methods.txt")
+```
+
+The step table records how each count was supplied. Use the methods text as
+a draft. `flow_export(design, "croissant")` returns the collection text
+recorded in the starting step as a named list for use in a dataset's
+metadata. Pass `collection_stages =` to select other collection steps.
+[MLCommons Croissant RAI specification](https://docs.mlcommons.org/croissant/docs/croissant-rai-spec.html)
 
 ## Counts computed from data
 

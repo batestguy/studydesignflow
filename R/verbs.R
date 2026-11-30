@@ -738,6 +738,11 @@ attach_per_group <- function(x, stage, label, n, note, over, from, type,
   x <- set_count_col(x, a$ids, count)
   if (!is.null(planned)) x <- set_planned(x, a$ids, planned)
   if (!is.null(group_rows)) x <- set_rows(x, a$ids, group_rows)
+  # These verbs can use the same rows for either a typed or a computed count.
+  # Record the distinction even if both counts would display the same value.
+  if (has_data(x) && type %in% c("apply", "outcome", "pool")) {
+    x$data$n_origins[as.character(a$ids)] <- if (is.null(n)) "computed" else "typed"
+  }
   if (!is.null(events)) x <- set_events(x, a$ids, events)
   # each group's boxes are replaced by the one new box, at the first position
   new_by_target <- rep(list(integer()), length(targets))

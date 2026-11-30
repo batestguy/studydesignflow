@@ -2,12 +2,18 @@
 % Please edit documentation in R/check.R
 \name{flow_check}
 \alias{flow_check}
-\title{Check whether the numbers in a flow add up}
+\title{Check a flow's counts and required documentation}
 \usage{
-flow_check(x)
+flow_check(x, required = character(), stages = NULL)
 }
 \arguments{
 \item{x}{A \code{studydesignflow} object.}
+
+\item{required}{Character vector of documentation fields to check:
+\code{"unit"}, \code{"when"}, or \code{"tool"}. By default only numbers are checked.}
+
+\item{stages}{Optional stage names to limit the documentation check.
+The number check always covers the whole flow.}
 }
 \value{
 A data frame (class \code{studydesignflow_check}) with one row per
@@ -70,6 +76,13 @@ typed or edited. Fold grids are not checked.
 
 A clean result means only that the numbers fit each other. It does not mean
 that they are the right numbers.
+
+Use \code{required} to look for missing documentation. \code{"unit"} checks boxes
+with an actual, planned, event or exclusion-reason count. A named unit
+inherited from a source counts as documented. \code{"when"} and \code{"tool"}
+check the corresponding fields of \code{\link[=step_details]{step_details()}} on each selected box
+or its own step. The check reads these fields as text and does not infer
+them from labels or notes. Missing fields are reported as notes.
 }
 \examples{
 flow_start("Assessed", n = 500) |>
@@ -78,4 +91,8 @@ flow_start("Assessed", n = 500) |>
   flow_split("Randomised", "Randomised", n = 400) |>
   flow_assign("Allocation", c("Drug", "Placebo"), n = c(200, 190)) |>
   flow_check()
+
+flow_start("People", n = 40, unit = "people") |>
+  flow_outcome("Follow-up", "Interview") |>
+  flow_check(required = c("when", "tool"), stages = "Follow-up")
 }

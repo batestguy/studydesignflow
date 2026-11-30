@@ -241,3 +241,51 @@ test_that("one box with fewer and no exclusion is a note in every verb", {
   expect_match(problems(flow_exclude(base, "Out", n = 50) |>
                           flow_split("R", "Randomised", n = 400)), "not 450")
 })
+test_that("documentation checks report only planted omissions", {
+  x <- flow_start("People", n = 40, unit = "people") |>
+    flow_split("Sites", c("North", "South"), n = 20) |>
+    flow_outcome(
+      "Interview", "Survey", n = 20,
+      details = list(step = step_details(when = "May 2025"),
+                     Survey = step_details(who = "Interviewer"))
+    )
+  box <- flow_nodes(x)$id[flow_nodes(x)$stage == "Interview"]
+  x <- flow_edit(x, box[1], details = step_details(tool = "Questionnaire"))
+  old <- flow_check(x)
+  report <- flow_check(x, required = c("unit", "tool", "when"),
+                       stages = "Interview")
+  expect_equal(report$level, "note")
+  expect_equal(report$stage, "Interview")
+  expect_match(report$box, "South")
+  expect_match(report$message, "is missing tool.", fixed = TRUE)
+  expect_identical(flow_check(x), old)
+  expect_identical(attr(report, "compared"), attr(old, "compared"))
+  expect_output(print(report), "Documentation check: 1 note")
+  expect_null(attr(report[1, ], "documentation"))
+
+  complete <- flow_edit(x, box[2], details = step_details(tool = "Paper form"))
+  check <- flow_check(complete, required = c("unit", "tool", "when"),
+                      stages = "Interview")
+  expect_equal(nrow(check), 0L)
+  expect_output(print(check), "Documentation check: 0 notes")
+})
+
+test_that("unit requirements cover planned and exclusion counts", {
+  x <- flow_start(c("People", "Protocol", "Background"), n = c(40, NA, NA),
+                  planned = c(NA, 50, NA), unit = c("people", NA, NA)) |>
+    flow_exclude("Declined", n = 5, from = "People",
+                 details = step_details(when = "Recruitment"),
+                 unit = "")
+  findings <- flow_check(x, required = "unit")
+  expect_setequal(findings$box, c("Protocol", "Declined after People"))
+  expect_equal(nrow(flow_check(x, required = "when",
+                              stages = "Declined")), 0L)
+  expect_error(flow_check(x, required = "date"), "`required`")
+  expect_error(flow_check(x, required = "tool", stages = "Missing"),
+               "`stages`")
+
+  other_counts <- flow_start("Participants", events = 2) |>
+    flow_exclude("Excluded", reasons = c("Unavailable" = 1))
+  expect_setequal(flow_check(other_counts, required = "unit")$box,
+                  c("Participants", "Excluded after Participants"))
+})

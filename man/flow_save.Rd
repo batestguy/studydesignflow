@@ -38,8 +38,10 @@ otherwise to \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}.}
 \code{filename}, invisibly.
 }
 \description{
-A thin wrapper on \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}} that uses the diagram's natural size
-unless you give one.
+Uses the diagram's natural size unless you give one. SVG files include
+an accessible title and a text description from the plot's alternative
+text. When you use the file as an image on a web page, provide alternative
+text on the image itself and put \code{\link[=flow_long_description]{flow_long_description()}} alongside it.
 }
 \examples{
 d <- flow_start("Cultures", n = 100) |>

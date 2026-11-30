@@ -1,6 +1,6 @@
 # Number check: reports, never changes the flow --------------------------------
 
-#' Check whether the numbers in a flow add up
+#' Check a flow's counts and required documentation
 #'
 #' Compares the counts of neighbouring boxes and reports what does not fit.
 #' Nothing is changed and drawing is never blocked: counts are drawn as typed
@@ -54,7 +54,18 @@
 #' A clean result means only that the numbers fit each other. It does not mean
 #' that they are the right numbers.
 #'
+#' Use `required` to look for missing documentation. `"unit"` checks boxes
+#' with an actual, planned, event or exclusion-reason count. A named unit
+#' inherited from a source counts as documented. `"when"` and `"tool"`
+#' check the corresponding fields of [step_details()] on each selected box
+#' or its own step. The check reads these fields as text and does not infer
+#' them from labels or notes. Missing fields are reported as notes.
+#'
 #' @param x A `studydesignflow` object.
+#' @param required Character vector of documentation fields to check:
+#'   `"unit"`, `"when"`, or `"tool"`. By default only numbers are checked.
+#' @param stages Optional stage names to limit the documentation check.
+#'   The number check always covers the whole flow.
 #' @return A data frame (class `studydesignflow_check`) with one row per
 #'   finding: `level` (`"problem"` or `"note"`), `stage`, `box` (the box the
 #'   numbers belong to) and `message`. Notes of the same sort in one row of
@@ -68,13 +79,26 @@
 #'   flow_split("Randomised", "Randomised", n = 400) |>
 #'   flow_assign("Allocation", c("Drug", "Placebo"), n = c(200, 190)) |>
 #'   flow_check()
-flow_check <- function(x) {
+#'
+#' flow_start("People", n = 40, unit = "people") |>
+#'   flow_outcome("Follow-up", "Interview") |>
+#'   flow_check(required = c("when", "tool"), stages = "Follow-up")
+flow_check <- function(x, required = character(), stages = NULL) {
   if (inherits(x, "studydesignflow_grid")) {
     stop("`flow_check()` checks flow diagrams; fold grids are not checked.",
          call. = FALSE)
   }
   validate_studydesignflow(x)
   st <- x$stages
+  if ((!is.null(required) && !is.character(required)) ||
+      !all(required %in% c("unit", "when", "tool"))) {
+    stop("`required` must contain only \"unit\", \"when\", or \"tool\".",
+         call. = FALSE)
+  }
+  stages <- stages %||% st$name
+  if (!is.character(stages) || !all(stages %in% st$name)) {
+    stop("`stages` must contain names of existing stages.", call. = FALSE)
+  }
   nd <- x$nodes
   ed <- x$edges
   shared <- shared_pool_edges(x)
@@ -535,12 +559,56 @@ flow_check <- function(x) {
   out <- group_notes(out)
   out <- out[order(out$level != "problem"),
              c("level", "stage", "box", "message"), drop = FALSE]
+  if (length(required)) {
+    before <- nrow(out)
+    out <- rbind(out, documentation_notes(x, unique(required), stages,
+                                          units, s_units, nice, flat))
+    attr(out, "documentation") <- before + seq_len(nrow(out) - before)
+  }
   rownames(out) <- NULL
   attr(out, "compared") <- made
   attr(out, "not_compared") <- unknown
   attr(out, "found") <- nrow(out)
   class(out) <- c("studydesignflow_check", "data.frame")
   out
+}
+
+# Check the fields recorded for each box or for the step it belongs to.
+documentation_notes <- function(x, required, stages, units, side_units,
+                                box_names, flat) {
+  one_table <- function(tab, part, units, plans, extra_counts, labels) {
+    stage <- x$stages$name[match(tab$stage, x$stages$id)]
+    fields <- setdiff(required, "unit")
+    has_count <- !is.na(tab$n) | !is.na(plans) | tab$id %in% extra_counts
+    lapply(which(stage %in% stages), function(i) {
+      id <- as.character(tab$id[i])
+      sid <- as.character(tab$stage[i])
+      details <- c(names(x$details$steps[[sid]]),
+                   names(x$details[[part]][[id]]))
+      missing <- setdiff(fields, details)
+      unit <- units[[id]]
+      if ("unit" %in% required && has_count[i] &&
+          (is.na(unit) || !nzchar(trimws(unit)))) {
+        missing <- c("unit", missing)
+      }
+      if (!length(missing)) return(NULL)
+      data.frame(level = "note", stage = stage[i], box = labels[i],
+                 message = paste0("\"", labels[i], "\" is missing ",
+                                  and_list(missing), "."),
+                 stringsAsFactors = FALSE)
+    })
+  }
+  sd <- x$side %||% empty_side()
+  reasons <- x$reasons %||% empty_reasons()
+  side_names <- if (nrow(sd)) {
+    paste(flat(sd$label), "after", box_names[as.character(sd$parent)])
+  }
+  do.call(rbind, c(
+    one_table(x$nodes, "boxes", units, box_plans(x$planned, x$nodes$id),
+              names(x$events)[!is.na(x$events)], box_names),
+    one_table(sd, "side", side_units, box_plans(x$side_planned, sd$id),
+              reasons$side[!is.na(reasons$n)], side_names)
+  ))
 }
 
 # For a pool of `src` on row `r`: the most and the fewest different units it
@@ -622,7 +690,9 @@ differs <- function(a, b) abs(a - b) > 1e-8
 #' @export
 `[.studydesignflow_check` <- function(x, ...) {
   class(x) <- "data.frame"
-  for (a in c("compared", "not_compared", "found")) attr(x, a) <- NULL
+  for (a in c("compared", "not_compared", "found", "documentation")) {
+    attr(x, a) <- NULL
+  }
   x[...]
 }
 
@@ -642,7 +712,8 @@ print.studydesignflow_check <- function(x, ...) {
     return(invisible(NextMethod()))
   }
   p <- which(x$level == "problem")
-  k <- which(x$level == "note")
+  docs <- attr(x, "documentation")
+  k <- setdiff(which(x$level == "note"), docs)
   cat("Number check: ", count(length(p), "problem"), ", ",
       count(length(k), "note"), " (", count(made, "comparison"), " made",
       if (unknown > 0) paste0(", ", unknown, " not possible: a count is ",
@@ -658,6 +729,10 @@ print.studydesignflow_check <- function(x, ...) {
   }
   if (made > 0 && length(p) == 0) {
     cat("\nThe numbers fit each other. That does not show they are right.\n")
+  }
+  if (!is.null(docs)) {
+    cat("\nDocumentation check: ", count(length(docs), "note"), "\n", sep = "")
+    bullets(docs)
   }
   invisible(x)
 }

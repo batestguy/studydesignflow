@@ -297,7 +297,9 @@ typed_counts <- function(x) {
       if (is.na(tab$n[i])) return(FALSE)
       if (tab$id[i] %in% ed) return(TRUE)
       if (what == "nodes") {
-        pairs <- x$links[[as.character(tab$id[i])]]$pairs
+        key <- as.character(tab$id[i])
+        if (identical(unname(x$data$n_origins[key]), "typed")) return(TRUE)
+        pairs <- x$links[[key]]$pairs
         if (!is.null(pairs)) return(!identical(tab$n[i], format_n(nrow(pairs))))
       }
       r <- rows_of(tab$id[i])

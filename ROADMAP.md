@@ -24,7 +24,7 @@ milestone step; the progress log at the bottom is append-only.
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
 | 7 | Check numbers, then describe any collection step | ✅ Features, workflow audit and targeted textbook regrading approved. | 2026-11-30 |
-| 8 | Explain (long description, exports) | ⏳ Documentation checks first, then long descriptions and exports. | — |
+| 8 | Explain (long description, exports) | 🟡 Documentation checks, long descriptions and exports are built. Screen-reader review remains open. | — |
 | 9 | Time | ⬜ | — |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
 | 11 | No-code: spreadsheet, then web form | ⬜ | — |
@@ -303,7 +303,7 @@ independent review.
 steps, the core textbook designs that 7a to 7h were meant to fix are graded
 again (milestone 6b), and the user approves the pictures.
 
-### Milestone 8 — Explain ⏳
+### Milestone 8 — Explain 🟡
 
 **Delivers:**
 1. `flow_check()` extended (its number check moved to 7-0): missing units,
@@ -1527,3 +1527,23 @@ what is still open.
   workflow and textbook previews. The milestone 7 audit and its
   reproduction instructions are in `notes/milestone-7-audit-2026-11-30.md`.
 - Next: milestone 8, beginning with missing documentation checks.
+
+### 2026-11-30 — Milestone 8: documentation checks, descriptions and exports
+
+- `flow_check(required =, stages =)` reports missing units, dates or tools
+  as notes. The number check still covers the full flow.
+- `flow_long_description()` writes nested text, Markdown, or HTML for flows
+  and fold grids. Saved SVGs carry a title and text description.
+- `flow_export()` produces a CSV step table, editable methods text, or a
+  Croissant RAI collection-description fragment. New data-backed steps
+  record whether a matching count was typed or computed. Older ambiguous
+  counts are marked unknown.
+- The planted documentation omissions were all found and the complete
+  examples reported none. All 323 regression designs kept their existing
+  layouts and short descriptions. The three planned screen-reader examples
+  have verified SVG metadata and HTML list structure.
+- The Windows package check finished with zero errors, warnings or notes,
+  including the full test suite.
+- Implementation and reproduction notes are in
+  `notes/milestone-8-explain-2026-11-30.md`. The screen-reader check remains
+  open at `dev/m8/review/index.html`.
