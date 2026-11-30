@@ -23,7 +23,7 @@ milestone step; the progress log at the bottom is append-only.
 | 5 | Machine-learning designs, including time series | ✅ built, reviewed, merged into `main` | 2026-11-24 |
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
-| 7 | Check numbers, then describe any collection step | ⏳ All feature parts approved through 7h (planned and actual counts) on 2026-11-30. Workflow audit and textbook regrading remain. | — |
+| 7 | Check numbers, then describe any collection step | 🟡 All feature parts approved through 7h on 2026-11-30. Workflow audit and targeted core textbook regrading completed. Final pictures await approval. | — |
 | 8 | Explain (long description, exports) | ⬜ | — |
 | 9 | Time | ⬜ | — |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
@@ -267,7 +267,7 @@ list) and `-output.txt`.
 **Done when:** all 117 have a grade, or "source not read", and the user has
 seen the core pictures.
 
-### Milestone 7 — Check numbers, then describe any collection step ⏳
+### Milestone 7 — Check numbers, then describe any collection step 🟡
 
 **Delivers:** every step can say what went in and in what unit, what was done,
 who or what did it, when, and what came out or was lost. Built in this order,
@@ -1506,3 +1506,17 @@ what is still open.
   protocol and report previews. Implementation commit: `63f0774`.
 - Next: audit all ten workflows and revisit the affected core textbook
   designs before closing milestone 7.
+
+### 2026-11-30 — Milestone 7: workflow and textbook review
+
+- Merged 7h into `main` and pushed through `992951d`. All five jobs in
+  GitHub Actions run `46370534371` passed.
+- Updated the ten illustrative workflows to use the milestone's verbs.
+  All ten rendered and passed the count and box-crossing checks.
+- Redrew 26 core designs, including all 13 with previously missing method
+  labels. Separate picture-only and description-only readers revisited the
+  17 revised cases. The description read caught a reversed assignment
+  direction in the trainee example. Corrected the example and rerendered it.
+  Results are in `notes/milestone-7-audit-2026-11-30.md`.
+- The workflow and textbook pictures await user approval. Milestone 8
+  follows this review.
