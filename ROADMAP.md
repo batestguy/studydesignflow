@@ -23,7 +23,7 @@ milestone step; the progress log at the bottom is append-only.
 | 5 | Machine-learning designs, including time series | ✅ built, reviewed, merged into `main` | 2026-11-24 |
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
-| 7 | Check numbers, then describe any collection step | ⏳ 7-0, 7i and 7a (copies) approved 2026-11-26; 7j (one measurement box), 7b (units), 7c (step details) and 7d (physical and data steps) approved 2026-11-27; 7e (linking) and 7f (shared groups) approved 2026-11-29. Next: 7g loops. | — |
+| 7 | Check numbers, then describe any collection step | ⏳ 7-0, 7i and 7a (copies) approved 2026-11-26; 7j (one measurement box), 7b (units), 7c (step details) and 7d (physical and data steps) approved 2026-11-27; 7e (linking) and 7f (shared groups) approved 2026-11-29; 7g (loops) built, awaiting picture approval. | — |
 | 8 | Explain (long description, exports) | ⬜ | — |
 | 9 | Time | ⬜ | — |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
@@ -283,7 +283,7 @@ correctly. Names below are proposals, settled in the design of each part.
 | 7d Physical and data steps (✅ done, approved 2026-11-27) | A step is done to things or to data | `kind =` per step, per box where it differs; data boxes get a dashed edge, lines stay solid; key explains dashed only (user, 2026-11-27) | Never colour alone; dashed already means gap in grids |
 | 7e Linking (✅ approved 2026-11-29) | Two sources joined record by record | `flow_link()`: linked pairs plus unmatched from each side; typed counts or exact keys | GUILD read; one-to-many links; user-entered matching-error estimates |
 | 7f Shared groups (✅ approved 2026-11-29) | One group in two analyses | `flow_pool(groups = ...)` accepts groups that share source boxes | Matching references identify shared pool membership; separate pools retain their lines |
-| 7g Loops | Repeat until (label, check, improve; retries) | a back arrow in the side margin with its rule and number of rounds | Counts are never recomputed round a loop; description must not loop |
+| 7g Loops (🟡 built 2026-11-29) | Repeat until (label, check, improve; retries) | `flow_loop()` draws a return arrow, stopping rule, and reported rounds | Loop annotations preserve counts and source rows; one sentence per loop |
 | 7h Planned and actual | One diagram for protocol and report | `planned =`; "(planned 100; n = 92)" | Data mode fills the actual number |
 | 7i Method in the picture ✅ (added 2026-11-25, second; default on, user 2026-11-26) | How units were assigned or sampled, shown in the figure and not only in the description | `show_method =` on the layout, on by default | Changed four approved pictures (trial, survey, factorial, trial_data); reviewed and accepted |
 
@@ -1459,3 +1459,20 @@ what is still open.
 
 - The user gave the go-ahead to merge the shared-groups implementation
   after reviewing the two previews. Next: 7g loops.
+
+### 2026-11-29 — Part 7g: return arrows for retries and repeated checks
+
+- Added `flow_loop(from, to, until, rounds)` on `part-7g-loops`. It stores
+  the return annotation separately. Counts, source rows, and the order of
+  later steps follow the original flow. A loop may return to an earlier box
+  on the same path, and the description narrates it once.
+- The dashed right-margin arrow attaches to both boxes when the arms are
+  clear. When a box or connector blocks the route, the margin arrow names
+  both endpoints. The label gives the stopping rule and reported rounds.
+- Independent review and 51 focused checks passed. Stress testing covered
+  72 designs and both connector styles with no boxes or labels crossed and
+  no overlaps. All 323 regression designs matched `main`.
+- Full package check passed with zero errors, warnings, or notes.
+- Both previews were inspected alongside the existing lab reference.
+  Picture approval remains open for `dev/m7g/retry.png` and
+  `dev/m7g/parallel-review.png`.

@@ -171,6 +171,21 @@ autoplot.studydesignflow <- function(object, ..., fill = "white", colour = "blac
       fontface = lay$key$face, hjust = 0, colour = colour
     )
   }
+  if (!is.null(lay$loops)) {
+    p <- p +
+      ggplot2::geom_path(
+        data = lay$loops,
+        ggplot2::aes(x = .data$x, y = .data$y, group = .data$loop),
+        colour = colour, linewidth = linewidth, linetype = "dashed", arrow = head,
+        arrow.fill = colour, linejoin = "mitre"
+      ) +
+      ggplot2::geom_text(
+        data = lay$loop_labels,
+        ggplot2::aes(x = .data$x, y = .data$y, label = .data$text),
+        size = ps$note_size, size.unit = "pt", family = ps$family,
+        hjust = 0, lineheight = 1.2, colour = colour
+      )
+  }
   p <- p +
     ggplot2::coord_fixed(xlim = ex[c("xmin", "xmax")],
                          ylim = ex[c("ymin", "ymax")],

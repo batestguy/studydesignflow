@@ -120,6 +120,9 @@ key of kinds is drawn, \code{kind_key} has one row per line of it (\code{kind},
 \code{text}, \code{size}, left edge \code{x}, centre \code{y}, width \code{w}, the sample box
 \code{sxmin} to \code{symax} with its \code{linetype}, and the rectangle of the whole
 line \code{xmin} to \code{ymax}).
+With \code{\link[=flow_loop]{flow_loop()}} annotations, \code{loops} contains ordered path points
+(\code{loop}, \code{x}, \code{y}) and \code{loop_labels} contains the margin text and its
+bounds, including whether each path could attach to both boxes.
 }
 \description{
 Turns a \code{studydesignflow} into coordinates, in inches, for every box, arrow,

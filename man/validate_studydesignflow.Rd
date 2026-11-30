@@ -18,5 +18,6 @@ one top box and every top box is on the first stage, every other box is
 reached by an arrow, bracket, pool, measurement or linkage line, and every
 edge points at real boxes and is of a known kind. Pools and shared outcomes
 have at least two sources. A linkage has exactly two distinct sources.
+Loop annotations point to an earlier box upstream of their source.
 Counts are never checked.
 }
