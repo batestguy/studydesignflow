@@ -14,7 +14,8 @@ flow_start(
   events = NULL,
   unit = NULL,
   details = NULL,
-  kind = NULL
+  kind = NULL,
+  planned = NULL
 )
 }
 \arguments{
@@ -75,6 +76,8 @@ where and how (see \code{\link[=step_details]{step_details()}}), given as in \co
 
 \item{kind}{Optional: was the top row done to physical things
 (\code{"physical"}) or to data (\code{"data"})? Given as in \code{\link[=flow_split]{flow_split()}}.}
+
+\item{planned}{Optional planned count, as in \code{\link[=flow_split]{flow_split()}}.}
 }
 \value{
 A \code{studydesignflow} object.

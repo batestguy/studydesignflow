@@ -303,7 +303,9 @@ describe_data <- function(x) {
                            x$stages$name[match(key$stage, x$stages$id)],
                            " row on, of distinct values of `", key$col, "`")))
   }
-  paste0("Counts were computed from the data frame",
+  counts <- if (is.null(x$planned) && is.null(x$side_planned)) "Counts" else
+    "Actual counts"
+  paste0(counts, " were computed from the data frame",
          if (length(each) > 1) "s", " ", and_list(each),
          if (!is.null(dd$count)) paste0(", as numbers of distinct values of `",
                                         dd$count, "`"),

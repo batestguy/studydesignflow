@@ -122,7 +122,7 @@ flow_partition <- function(.flow, stage = "Data split", labels = NULL,
                            n = NULL, note = NULL, by = NULL, group = NULL,
                            time = NULL, from = NULL, row_label = NULL,
                            events = NULL, unit = NULL, count = NULL,
-                           details = NULL, kind = NULL) {
+                           details = NULL, kind = NULL, planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   check_details_arg(details)
@@ -131,7 +131,8 @@ flow_partition <- function(.flow, stage = "Data split", labels = NULL,
   if (!is.null(time)) check_string(time, "time")
   x <- split_boxes(.flow, stage, labels, n, note, from,
                    pick_row_label(row_label, stage), "partition", "all",
-                   by = by, events = events, unit = unit, count = count)
+                   by = by, events = events, unit = unit, count = count,
+                   planned = planned)
   sid <- max(x$stages$id)
   ids <- x$nodes$id[x$nodes$stage == sid]
   checked <- has_data(x) && !is.null(by)

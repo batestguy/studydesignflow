@@ -210,6 +210,22 @@ A typed `n` always wins, and boxes made without data (typed labels) have no
 rows, so counts below them stay blank rather than guessed. See
 `flow_example("trial_data")`.
 
+## Planned and actual counts
+
+Use `planned =` for a box's target and `n =` for its actual count. When the
+flow counts from data, give the target and let the data supply the actual.
+Both appear in the diagram and its written description.
+
+```r
+enrolment <- data.frame(arm = rep(c("Exercise", "Usual care"), c(46, 46)))
+flow_start("Enrolled", data = enrolment, planned = 100) |>
+  flow_assign("Allocation", by = "arm", planned = 50)
+# Enrolled reads "(planned 100; n = 92)"
+```
+
+For a protocol, supply the plan on its own. Use `flow_edit()` with
+`planned = NA` to clear a target from an existing box.
+
 ## Machine-learning designs
 
 studydesignflow documents the split you made; it never splits data at random or

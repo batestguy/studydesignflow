@@ -21,7 +21,9 @@
 #'   format has it. For a box with a unit (`unit =` on the verbs, see
 #'   [flow_split()]), `"n = {n}"` reads `"{n} {unit}"`, as in
 #'   "(50 cultures)"; `{unit}` is replaced by the unit, or by nothing for a
-#'   box without one.
+#'   box without one. Planned counts appear before the actual count in
+#'   the default format and on their own line with a custom format or
+#'   when the actual count is unavailable.
 #' @param base_size Font size of box text, in points.
 #' @param family Font family (`""` is the device default sans-serif).
 #' @param hgap,vgap Horizontal gap between boxes and vertical gap between
@@ -186,6 +188,13 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
       grepl("{non_events}", count_format, fixed = TRUE)) {
     text <- box_text_events(nd, x$events, count_format, x$non_events, unit)
   }
+  if (!is.null(x$planned)) {
+    plans <- box_plans(x$planned, nd$id)
+    text <- vapply(seq_len(nrow(nd)), function(i) {
+      show_planned(text[i], nd$label[i], nd$n[i], plans[i], unit[i],
+                   count_format)
+    }, character(1))
+  }
   has_note <- !is.na(nd$note)
   note_size <- base_size * 0.85
   rl <- st$row_label
@@ -209,10 +218,13 @@ flow_layout <- function(x, count_format = "{label}\n(n = {n})",
   }
 
   # exclusion boxes: heading (with count) then one line per reason
+  side_plans <- box_plans(x$side_planned, sd$id)
   side_text <- vapply(seq_len(nrow(sd)), function(i) {
     head <- if (is.na(sd$n[i])) sd$label[i] else {
       fill_count(side_format, sd$label[i], sd$n[i], s_unit[i])
     }
+    head <- show_planned(head, sd$label[i], sd$n[i], side_plans[i], s_unit[i],
+                         side_format)
     r <- rs[rs$side == sd$id[i], ]
     lines <- ifelse(is.na(r$n), r$label,
                     paste0(r$label, " (", if (is.na(s_unit[i])) "n = ",

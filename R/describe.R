@@ -20,7 +20,8 @@
 #' done with paper forms." for a box with its own. Kinds of step (`kind =`
 #' on the verbs) are named after the steps, e.g. "Steps done to data (drawn
 #' with a dashed edge): Cleaning; Linkage.", with boxes whose own kind
-#' differs from their step's listed after. For a
+#' differs from their step's listed after. Planned counts appear with the
+#' counts for the boxes they belong to. For a
 #' flow with data, a last sentence names the data frame(s) the counts were
 #' computed from.
 #'
@@ -41,14 +42,20 @@ flow_describe <- function(x) {
   flat <- function(s) gsub("[[:space:]]*\n[[:space:]]*", " ", s)
   nice <- unique_names(x, flat)
   units <- box_units(x)
+  plans <- box_plans(x$planned, nd$id)
   # each = TRUE: the same text stands for several boxes, so "n = 36 each"
   # ("36 cultures each" with a unit)
   say <- function(id, each = FALSE) {
     i <- match(id, nd$id)
     out <- flat(nd$label[i])
     ev <- if (is.null(x$events)) NA else x$events[as.character(id)]
-    extra <- c(if (!is.na(nd$n[i])) {
-                 paste0(count_words(nd$n[i], units[[as.character(id)]]),
+    unit <- units[[as.character(id)]]
+    extra <- c(if (!is.na(plans[i])) {
+                 paste0(planned_words(flat(plans[i]), unit),
+                        if (each) " each")
+               },
+               if (!is.na(nd$n[i])) {
+                 paste0(count_words(nd$n[i], unit),
                         if (each) " each")
                },
                if (!is.na(ev)) paste0("events = ", ev, if (each) " each"),
@@ -274,9 +281,11 @@ describe_exclude <- function(x, stage_id, name, flat, units = box_units(x)) {
   s_units <- side_units(x, units)
   sd <- x$side[x$side$stage == stage_id, ]
   rs <- x$reasons %||% empty_reasons()
+  plans <- box_plans(x$side_planned, sd$id)
   parts <- vapply(seq_len(nrow(sd)), function(i) {
     u <- s_units[[as.character(sd$id[i])]]
-    extra <- c(if (!is.na(sd$n[i])) count_words(sd$n[i], u),
+    extra <- c(if (!is.na(plans[i])) planned_words(flat(plans[i]), u),
+               if (!is.na(sd$n[i])) count_words(sd$n[i], u),
                if (!is.na(sd$note[i])) flat_note(sd$note[i]))
     head <- paste0(flat(sd$label[i]),
                    if (length(extra)) paste0(" (", paste(extra, collapse = "; "),

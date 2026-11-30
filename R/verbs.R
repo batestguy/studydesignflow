@@ -207,6 +207,7 @@ replace_leaves <- function(leaves, targets, new_by_target) {
 #'   `"villages"`: one value, or one per label. The box then reads
 #'   "(40 villages)" instead of "(n = 40)", and the boxes below take the
 #'   same unit until a step gives another (see [flow_split()]).
+#' @param planned Optional planned count, as in [flow_split()].
 #' @param details Optional details of the top row: who, with what, when,
 #'   where and how (see [step_details()]), given as in [flow_split()].
 #' @param kind Optional: was the top row done to physical things
@@ -233,7 +234,8 @@ replace_leaves <- function(leaves, targets, new_by_target) {
 #'   flow_pool("Analysis", "Analysed together", n = 352)
 flow_start <- function(label, n = NULL, note = NULL, stage = NULL,
                        data = NULL, count = NULL, events = NULL,
-                       unit = NULL, details = NULL, kind = NULL) {
+                       unit = NULL, details = NULL, kind = NULL,
+                       planned = NULL) {
   check_details_arg(details)
   check_kind_arg(kind)
   if (!is.character(label) || length(label) == 0 || anyNA(label) ||
@@ -304,6 +306,7 @@ flow_start <- function(label, n = NULL, note = NULL, stage = NULL,
     x$data$events_na <- count_missing_outcome(x)
   }
   if (!is.null(unit_vals)) x <- set_units(x, a$ids, unit_vals)
+  if (!is.null(planned)) x <- set_planned(x, a$ids, planned)
   add_kind(add_details(validate_studydesignflow(x), details), kind)
 }
 
@@ -374,6 +377,11 @@ flow_start <- function(label, n = NULL, note = NULL, stage = NULL,
 #'   counting as the box above does. It does not set `unit`: give `unit` too
 #'   when the count column changes, so the picture says what is counted and
 #'   [flow_check()] does not compare the counts with those above.
+#' @param planned Optional planned count of each new box, in the same unit
+#'   as its actual count. Use a number or text, with the same shape as `n`
+#'   for that verb. Use `NA` for a box without a plan. Planned counts are
+#'   explicitly set for each box and can be shown before actual data are
+#'   available. They can be added, changed or cleared with [flow_edit()].
 #' @param details Optional details of this step: who did it, with what tool,
 #'   when, where and how (see [step_details()]). One `step_details()` is for
 #'   the whole step (one row of the diagram). For boxes whose details differ,
@@ -412,7 +420,7 @@ flow_split <- function(.flow, stage, labels = NULL, n = NULL, note = NULL,
                        display = "all", from = NULL, row_label = NULL,
                        summary = "{k} {stage}", by = NULL, events = NULL,
                        unit = NULL, count = NULL, details = NULL,
-                       kind = NULL) {
+                       kind = NULL, planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   display <- check_display(display, summary_ok = TRUE)
@@ -421,7 +429,7 @@ flow_split <- function(.flow, stage, labels = NULL, n = NULL, note = NULL,
   x <- split_boxes(.flow, stage, labels, n, note, from,
                    pick_row_label(row_label, stage), "split", display,
                    summary = summary, by = by, events = events, unit = unit,
-                   count = count)
+                   count = count, planned = planned)
   add_kind(add_details(x, details), kind)
 }
 
@@ -429,7 +437,8 @@ flow_split <- function(.flow, stage, labels = NULL, n = NULL, note = NULL,
 split_boxes <- function(.flow, stage, labels, n, note, from, row_label, type,
                         display, method = NA_character_,
                         summary = "{k} {stage}", by = NULL,
-                        events = NULL, unit = NULL, count = NULL) {
+                        events = NULL, unit = NULL, count = NULL,
+                        planned = NULL) {
   check_count_col(.flow, count)
   targets <- resolve_targets(.flow, from)
   child_rows <- NULL
@@ -497,6 +506,10 @@ split_boxes <- function(.flow, stage, labels, n, note, from, row_label, type,
                              split(a$ids, factor(anchors, levels = targets)))
   if (!is.null(unit_vals)) x <- set_units(x, a$ids, unit_vals)
   x <- set_count_col(x, a$ids, count)
+  if (!is.null(planned)) {
+    vals <- per_box_values(planned, format_planned, per_target, "planned", per)
+    x <- put_planned(x, a$ids, vals)
+  }
   if (!is.null(child_rows)) x <- set_rows(x, a$ids, child_rows)
   if (!is.null(events)) {
     x <- set_events(x, a$ids, events, per = per, per_target = per_target)
@@ -665,7 +678,8 @@ attach_per_group <- function(x, stage, label, n, note, over, from, type,
                              display, row_label = stage,
                              method = NA_character_, groups = NULL,
                              join = "bracket", where = NULL,
-                             events = NULL, unit = NULL, count = NULL) {
+                             events = NULL, unit = NULL, count = NULL,
+                             planned = NULL) {
   check_count_col(x, count)
   if (!is.null(groups)) {
     targets <- unique(unlist(groups))
@@ -722,6 +736,7 @@ attach_per_group <- function(x, stage, label, n, note, over, from, type,
   # after the lines, so the new boxes count what the boxes above them count
   if (!is.null(unit_vals)) x <- set_units(x, a$ids, unit_vals)
   x <- set_count_col(x, a$ids, count)
+  if (!is.null(planned)) x <- set_planned(x, a$ids, planned)
   if (!is.null(group_rows)) x <- set_rows(x, a$ids, group_rows)
   if (!is.null(events)) x <- set_events(x, a$ids, events)
   # each group's boxes are replaced by the one new box, at the first position
@@ -805,7 +820,8 @@ group_over <- function(x, targets, over) {
 flow_apply <- function(.flow, stage, label, n = NULL, note = NULL,
                        over = NULL, display = "all", from = NULL,
                        row_label = NULL, events = NULL, unit = NULL,
-                       count = NULL, details = NULL, kind = NULL) {
+                       count = NULL, details = NULL, kind = NULL,
+                       planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   display <- check_display(display)
@@ -813,7 +829,8 @@ flow_apply <- function(.flow, stage, label, n = NULL, note = NULL,
   check_kind_arg(kind)
   x <- attach_per_group(.flow, stage, label, n, note, over, from, "apply",
                         display, pick_row_label(row_label, stage),
-                        events = events, unit = unit, count = count)
+                        events = events, unit = unit, count = count,
+                        planned = planned)
   add_kind(add_details(x, details), kind)
 }
 
@@ -869,7 +886,8 @@ flow_apply <- function(.flow, stage, label, n = NULL, note = NULL,
 #'   branch; `TRUE` always joins, also for copies of the same units (the
 #'   description then says that each unit is measured in several branches),
 #'   and is an error when the branches would get different labels, counts,
-#'   events or notes.
+#'   events or notes. With `planned`, each branch has its own target by
+#'   default. Use `join = TRUE` and one planned count for the shared box.
 #' @export
 #' @examples
 #' # one box per branch
@@ -894,7 +912,8 @@ flow_apply <- function(.flow, stage, label, n = NULL, note = NULL,
 flow_outcome <- function(.flow, stage, label, n = NULL, note = NULL,
                          display = "all", from = NULL, row_label = NULL,
                          events = NULL, join = NULL, unit = NULL,
-                         count = NULL, details = NULL, kind = NULL) {
+                         count = NULL, details = NULL, kind = NULL,
+                         planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   display <- check_display(display)
@@ -904,11 +923,15 @@ flow_outcome <- function(.flow, stage, label, n = NULL, note = NULL,
   check_count_col(.flow, count)
   check_details_arg(details)
   check_kind_arg(kind)
+  if (isTRUE(join) && length(planned) > 1L) {
+    stop("With join = TRUE, give one planned count for the shared box.",
+         call. = FALSE)
+  }
   groups <- NULL
   if (!isFALSE(join)) {
     targets <- resolve_targets(.flow, from)
     if (outcome_joins(.flow, targets, label, n, note, events, join,
-                      unit = unit, count = count)) {
+                      unit = unit, count = count, planned = planned)) {
       groups <- list(targets)
       # every branch gets the same box: one value of each
       label <- label[1]
@@ -916,13 +939,14 @@ flow_outcome <- function(.flow, stage, label, n = NULL, note = NULL,
       if (!is.null(note)) note <- note[1]
       if (!is.null(events)) events <- events[1]
       if (!is.null(unit)) unit <- unit[1]
+      if (length(planned) > 1L) planned <- NULL  # only missing plans can join
     }
   }
   x <- attach_per_group(.flow, stage, label, n, note, NULL,
                         if (is.null(groups)) from, "outcome",
                         display, pick_row_label(row_label, stage),
                         groups = groups, join = "measure", events = events,
-                        unit = unit, count = count)
+                        unit = unit, count = count, planned = planned)
   add_kind(add_details(x, details), kind)
 }
 
@@ -932,17 +956,19 @@ flow_outcome <- function(.flow, stage, label, n = NULL, note = NULL,
 # too. `join = TRUE` joins copies of the same units as well, and is an error
 # when the boxes would differ.
 outcome_joins <- function(x, targets, label, n, note, events, join,
-                          unit = NULL, count = NULL) {
+                          unit = NULL, count = NULL, planned = NULL) {
   k <- length(targets)
   if (k < 2) return(FALSE)
-  # a typed count means "each": joined only on request (user, 2026-11-26)
-  if (is.null(join) && !is.null(n)) return(FALSE)
+  # Typed and planned counts are per branch unless a join is requested.
+  if (is.null(join) && (!is.null(n) || any(!is.na(format_planned(planned))))) {
+    return(FALSE)
+  }
   if (!is.character(label) || anyNA(label) || any(label == "")) {
     return(FALSE)  # attach_per_group() gives the error
   }
   # values that do not fit the boxes are left to attach_per_group()'s errors
   fits <- function(v) is.null(v) || (!is.list(v) && length(v) %in% c(1, k))
-  if (!all(vapply(list(label, n, note, events, unit), fits, NA))) {
+  if (!all(vapply(list(label, n, note, events, unit, planned), fits, NA))) {
     return(FALSE)
   }
   distinct <- function(v) length(unique(v)) > 1

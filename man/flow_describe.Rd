@@ -33,7 +33,8 @@ in Kaduna State; how: two visits per household.", and "For Village B:
 done with paper forms." for a box with its own. Kinds of step (\verb{kind =}
 on the verbs) are named after the steps, e.g. "Steps done to data (drawn
 with a dashed edge): Cleaning; Linkage.", with boxes whose own kind
-differs from their step's listed after. For a
+differs from their step's listed after. Planned counts appear with the
+counts for the boxes they belong to. For a
 flow with data, a last sentence names the data frame(s) the counts were
 computed from.
 }

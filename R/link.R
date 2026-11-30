@@ -20,6 +20,7 @@
 #' @param by,right_by Character vectors of matching key columns, in the same
 #'   order. `right_by` defaults to the same names as `by`.
 #' @param n Number of linked pairs in a reported linkage.
+#' @param planned Optional planned number of linked pairs (see [flow_split()]).
 #' @param matched,unmatched For a reported linkage, two counts each, in the
 #'   order of `from`. Use `NA_character_` for an unavailable count.
 #' @param method Optional text describing how records were linked, or adding
@@ -41,7 +42,7 @@
 flow_link <- function(.flow, stage = "Linkage", label = "Linked records",
                       from = NULL, by = NULL, right_by = by, n = NULL,
                       matched = NULL, unmatched = NULL, method = NULL,
-                      errors = NULL) {
+                      errors = NULL, planned = NULL) {
   check_flow(.flow)
   check_string(stage, "stage")
   check_string(label, "label")
@@ -98,7 +99,8 @@ flow_link <- function(.flow, stage = "Linkage", label = "Linked records",
   }
   x <- attach_per_group(x, stage, label, n, note, NULL, NULL, "link", "all",
                         method = method %||% NA_character_, groups = list(targets),
-                        join = "link", unit = "linked pairs")
+                        join = "link", unit = "linked pairs",
+                        planned = planned)
   id <- as.character(utils::tail(x$nodes$id, 1L))
   x$links[[id]] <- list(matched = matched, pairs = computed$pairs,
                         source = computed$source)
