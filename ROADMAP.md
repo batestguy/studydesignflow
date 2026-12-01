@@ -26,7 +26,7 @@ milestone step; the progress log at the bottom is append-only.
 | 7 | Check numbers, then describe any collection step | ✅ Features, workflow audit and targeted textbook regrading approved. | 2026-11-30 |
 | 8 | Explain (long description, exports) | 🟡 Pictures approved. Screen-reader review remains open. | 2026-12-01 (pictures) |
 | 9 | Time | ✅ Timeline and seven examples approved. | 2026-12-01 |
-| 10 | Textbook vignettes, then gallery of 25 workflows | ⏳ 10a examples and audit drafted. | — |
+| 10 | Textbook vignettes, then gallery of 25 workflows | ⏳ 20 workflow figures built, including six openly licensed studies. Five substitute papers await approval. | 2026-12-01 (10a examples and openly licensed papers from the original shortlist) |
 | 11 | No-code: spreadsheet, then web form | ⬜ | — |
 | 12 | Documentation, outside review, first release | ⬜ | — |
 | 13 | CRAN submission | ⏸ separate decision, later | — |
@@ -348,8 +348,8 @@ counts come from the data; then about 20 redrawn from published papers (the
 user approves a shortlist; every number traced to the paper). Written after
 the features they need (copies, time, explanation), in the plan's order.
 
-**Gate:** 10b and every redrawing from a published paper wait until 10a has
-the user's approval.
+**Gate:** The user approved the 10a examples on 2026-12-01. Each published
+paper still needs the user's shortlist approval before its workflow is drawn.
 
 **10b. Gallery.**
 
@@ -1606,3 +1606,66 @@ what is still open.
 - The broader examples page is at `dev/m10/examples/index.html`. Resume
   Milestone 10a with the remaining semantic review and review of the page.
   The Milestone 8 screen-reader check also remains open.
+
+### 2026-12-01 — Textbook examples approved and workflow gallery started
+
+- The user approved the full 30-example 10a gallery and asked to proceed.
+  This opens 10b. The [current textbook regrade](notes/milestone-10a-current-regrade-2026-12-01.md)
+  covers all 117 designs, with direct review of 79 current picture and
+  short-description pairs and exact carry-forward evidence for the other 38.
+  It documents remaining limits and three audit variants that need correction.
+  The gallery version of I06 now names the time to death or censoring.
+- The draft at `dev/m10/workflows/index.html` has all 25 workflow entries.
+  The original lab reference and 13 invented cases have figures, runnable
+  code, and written descriptions. All 14 passed count and layout or timeline
+  checks. The page was checked at desktop and phone widths.
+- The gallery exposed a failure in long descriptions for a plain ML
+  partition. Fixed it and added a regression check.
+- The [paper shortlist](notes/milestone-10b-paper-shortlist-2026-12-01.md)
+  identifies the proposed workflows, the source locations for reported
+  counts, and the limits of each redraw. Paper redraws start after shortlist
+  approval. The Milestone 8 screen-reader check remains open.
+
+### 2026-12-01 — Textbook audit corrections verified
+
+- Corrected F04 to count boxes, preparations, and tests separately. F11
+  now flags conflicting accounts of program assignment. H08 shows random
+  treatment allocation and leaves its scope by clinic open.
+- Rebuilt all 117 audit figures and descriptions. All passed the count
+  and layout checks, and 38 still exactly match their paired archived
+  results. Read the three corrected figures and descriptions against
+  their keys and updated the regrade.
+- Rebuilt the 14 finished workflow figures and their code and descriptions.
+  All 14 passed. The 11 published-study diagrams await shortlist approval.
+  The Milestone 8 review page is ready for a screen-reader user.
+- The full package suite passed 13,794 checks in a separate copy with
+  the tracked reference images present.
+
+### 2026-12-01 — Six openly licensed studies added to the workflow gallery
+
+- The user approved the original paper shortlist subject to openness.
+  Verified public full text and a Creative Commons Attribution licence
+  for six original papers. Recorded their licence evidence and the
+  source location of each displayed fact in the shortlist.
+- Built the nested ecological sampling, crossover trial, stepped-wedge
+  trial, interviews and focus groups, sequential mixed methods, and
+  systematic review figures with commented R scripts and descriptions.
+  The local gallery has 20 checked diagrams and links each published
+  example to its paper.
+- Five original papers lack a verified licence permitting adaptation.
+  The shortlist proposes five CC BY substitutes for the user's review,
+  including new sources for the same SEQC project and Nigeria survey.
+- The user paused work for a later session. The local handoff in
+  `CLAUDE.local.md` records the current branch, rebuild commands, and
+  verification results. Resume with the decision on the five substitutes.
+
+To resume from another checkout, build the preview with
+`Rscript --vanilla notes/workflow-gallery.R dev/m10/workflows` and open
+`dev/m10/workflows/index.html`. The
+[shortlist](notes/milestone-10b-paper-shortlist-2026-12-01.md#proposed-substitutes)
+contains the sources and approval status. After approval, add the five
+cases to [the gallery script](notes/workflow-gallery.R), record a source for
+each count, and show the completed pictures to the user. The
+[textbook audit](notes/milestone-10a-textbook-review-2026-12-01.md) and
+[screen-reader review](notes/milestone-8-explain-2026-11-30.md) have their own
+rebuild commands.

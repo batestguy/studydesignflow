@@ -38,6 +38,15 @@ test_that("HTML and Markdown preserve the outline and escape label markup", {
   expect_error(flow_long_description(d, "pdf"), "arg")
 })
 
+test_that("a plain partition has a long description without group or time metadata", {
+  d <- flow_start("Pages", n = 10) |>
+    flow_partition(labels = c("Training", "Test"), n = c(8, 2))
+
+  desc <- flow_long_description(d)
+  expect_match(desc, "- Training", fixed = TRUE)
+  expect_match(desc, "- Test", fixed = TRUE)
+})
+
 test_that("a grid long description includes every split and its blocks", {
   g <- flow_folds(k = 9)
   desc <- flow_long_description(g)

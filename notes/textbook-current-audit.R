@@ -67,6 +67,48 @@ strip_split <- flow_start("Replicates", n = length(unique(strips$rep)), unit = "
   flow_split("Planting method", c("Broadcast", "Transplanted"), n = as.integer(planting)) |>
   flow_outcome("Measured", "Subplot yield")
 
+polymer <- early$po
+polymer_boxes <- table(unique(polymer[c("lot", "box")])$box)
+polymer_preps <- table(unique(polymer[c("lot", "box", "prep")])$box)
+polymer_tests <- table(polymer$box)
+polymer_flow <- flow_start("Lots", n = early$po_lots, unit = "lots") |>
+  flow_apply("Boxes sampled", "Two boxes per lot", n = sum(polymer_boxes), unit = "boxes") |>
+  flow_split("Box within each lot", c("First box", "Second box"), n = as.integer(polymer_boxes)) |>
+  flow_apply("Preparations", c("Two per first box", "One per second box"),
+             n = as.integer(polymer_preps), unit = "preparations") |>
+  flow_apply("Strength tests", c("Two tests on one preparation\nOne test on the other",
+                                  "One test per preparation"),
+             n = as.integer(polymer_tests), unit = "tests") |>
+  flow_outcome("Measured", "Polymer strength")
+
+school_program <- table(early$f11$B, early$f11$A)
+stopifnot(all(school_program == early$f11_cell))
+program_flow <- flow_start("Public high schools") |>
+  flow_select("Schools selected", "Public high schools", n = nrow(school_program),
+              unit = "schools", method = "random") |>
+  flow_apply("Volunteers", "Ten juniors per school", n = sum(school_program), unit = "students") |>
+  flow_split("Program recorded", c("Computer-based", "Paper and pencil"),
+             n = as.integer(colSums(school_program)),
+             note = "Five students per program in every school.\nThe source gives conflicting assignment accounts.") |>
+  flow_outcome("Measured", "ACT score")
+
+clinic_counts <- later$pc[, c("A", "P")]
+clinic_flow <- flow_start("Patients", n = sum(clinic_counts), unit = "patients") |>
+  flow_assign("Treatment", c("Active", "Placebo"), n = as.integer(colSums(clinic_counts)),
+              method = "random", note = "Randomisation scope by clinic unreported") |>
+  flow_split("Clinic recorded", c("Clinic 1", "Clinic 2"),
+             n = lapply(seq_len(ncol(clinic_counts)), function(i) as.integer(clinic_counts[, i])),
+             note = "Patient numbers restart in each clinic") |>
+  flow_outcome("Measured", "Breathing status at baseline\nand at each of four visits")
+
+audit_revisions <- list(E05 = strip_split, F04 = polymer_flow, F11 = program_flow, H08 = clinic_flow)
+audit_evidence <- c(
+  E05 = "Revised schematic; field placement still requires a grid",
+  F04 = "Units named for boxes, preparations and tests within each lot",
+  F11 = "Observed school-program cells; assignment accounts conflict",
+  H08 = "Treatment randomisation shown without assuming assignment within clinic"
+)
+
 audit_one <- function(id) {
   rows <- grades[grades$id == id, ]
   # Prefer evidence from the same version, then the best observed picture.
@@ -75,17 +117,18 @@ audit_one <- function(id) {
                     rank(rows$picture), rank(rows$description))[1L], ]
   version <- row$version
   use_revision <- id %in% names(revised)
-  x <- if (id == "E05") strip_split else if (use_revision) revised[[id]] else objects[[id]][[version]]
+  use_audit_revision <- id %in% names(audit_revisions)
+  x <- if (use_audit_revision) audit_revisions[[id]] else if (use_revision) revised[[id]] else objects[[id]][[version]]
   method_only <- identical(row$why_picture, "method") && row$description %in% "T"
   limitations <- c(row$why_picture, row$why_description)
   limitations <- unique(limitations[!is.na(limitations) & nzchar(limitations)])
-  entry <- data.frame(id = id, current_version = if (id == "E05") "Strip and replicate units corrected"
+  entry <- data.frame(id = id, current_version = if (use_audit_revision) "Current audit revision"
                         else if (use_revision) "Milestone 7 revision" else version,
                       archived_version = version, archived_picture_code = row$code_picture,
                       archived_description_code = row$code_description, picture_grade = row$picture,
                       description_grade = row$description,
                       archived_limitations = paste(limitations, collapse = " | "),
-                      current_evidence = if (id == "E05") "Revised schematic; field placement still requires a grid"
+                      current_evidence = if (use_audit_revision) unname(audit_evidence[id])
                         else if (use_revision) "Focused milestone 7 review"
                         else if (method_only) "Method changed since blind review"
                         else if (row$picture %in% "T" && row$description %in% "T") "Paired historical true grades"
@@ -99,7 +142,7 @@ audit_one <- function(id) {
     size <- attr(plot, "studydesignflow_size")
     problems <- flow_check(x)
     layout <- flow_layout(x)
-    if (method_only && !use_revision && !any(!is.na(layout$row_labels$method))) {
+    if (method_only && !use_audit_revision && !use_revision && !any(!is.na(layout$row_labels$method))) {
       entry$current_evidence <- "Method still absent from row labels"
     }
     entry$width_inches <- round(size[["width"]], 2L)

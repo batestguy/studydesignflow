@@ -54,23 +54,22 @@ and short description separately against the selected archived version.
   layout checks, with semantic evidence and gaps recorded in the audit.
 - The examples page was opened at desktop and phone widths. The contents
   links, expandable code and descriptions, and all 30 images loaded.
-- User review of the 10a page precedes the workflow gallery and any redrawing
-  from a published paper.
+- The user approved the 10a page on 2026-12-01 and asked to proceed with the
+  workflow gallery. The published-paper shortlist has its own approval step.
 
-## Resume here
+## Approval and follow-up
 
 On 2026-12-01 the user approved the first example, A02 (`ISwR::energy`),
 after viewing its picture in chat. It compares 24-hour energy expenditure in
-13 lean and 9 obese women. The rest of the page remains open for review.
+13 lean and 9 obese women. The user then approved the whole 30-example page.
 
-Start with the current audit at `dev/m10/audit/audit.csv`. The 38 exact
-matches carry their archived paired true grade for the picture and short
-description. Continue reviewing the remaining 79 designs against their
-answer keys. Open the examples at `dev/m10/examples/index.html`. For a
-browser opened by the user, paste the local file address with `#A02` to
-jump to the approved example. Chat inline images worked when launched
-browser windows did not appear on the user's desktop.
+The [current regrade](milestone-10a-current-regrade-2026-12-01.md) records
+the direct review of 79 picture and short-description pairs and the 38
+exact matches that carry forward paired archived grades. The regrade lists
+the designs with remaining limits and the corrections to three audit
+cases. The distinct I06 gallery example now explicitly names the time to
+death or censoring in the figure and description.
 
-The first example's approval leaves the 10a approval gate in place.
+Milestone 10b can proceed with the gallery approval recorded.
 Milestone 8's human screen-reader check remains open. Milestone 9's seven
 timeline pictures were approved after the Windows package check passed.

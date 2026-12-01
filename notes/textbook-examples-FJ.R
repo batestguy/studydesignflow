@@ -154,7 +154,7 @@ example_case("I02", "Cases and controls were sampled separately, with exposure a
     flow_outcome("Recorded", "Alcohol, tobacco and age group")
 })
 
-example_case("I06", "Patients were randomly assigned to one of two regimens and followed until death or censoring.", {
+example_case("I06", "Patients were randomly assigned to one of two regimens. Follow-up recorded the time to death or censoring and the final status.", {
   source <- get_data("survival::veteran")
   # Recode the event status before counting events within the two arms.
   status <- factor(source$status, levels = c(1, 0), labels = c("Died", "Censored"))
@@ -162,7 +162,8 @@ example_case("I06", "Patients were randomly assigned to one of two regimens and 
   flow_start("Patients", n = nrow(source), unit = "patients") |>
     flow_assign("Regimen", c("Standard", "Test"), n = as.integer(rowSums(counts))) |>
     flow_split("Status at end of follow-up", colnames(counts),
-               n = lapply(seq_len(nrow(counts)), function(i) as.integer(counts[i, ])))
+               n = lapply(seq_len(nrow(counts)), function(i) as.integer(counts[i, ])),
+               details = step_details(how = "Record time to death or censoring"))
 })
 
 example_case("J01", "Counties were selected by simple random sampling and their agricultural acreage was recorded.", {

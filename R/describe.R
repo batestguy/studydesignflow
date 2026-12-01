@@ -427,7 +427,7 @@ flat_note <- function(s) {
 # other in time by date (older data for training, newer for testing)",
 # with "(not checked against data)" when they were only typed.
 describe_partition <- function(p) {
-  if (is.null(p)) return("")
+  if (is.null(p$group) && is.null(p$time)) return("")
   unchecked <- if (isTRUE(p$checked)) "" else " (not checked against data)"
   na <- p$na_group %||% 0
   paste0(
