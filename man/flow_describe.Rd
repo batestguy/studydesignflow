@@ -7,7 +7,8 @@
 flow_describe(x)
 }
 \arguments{
-\item{x}{A \code{studydesignflow} object, or a fold grid from \code{\link[=flow_folds]{flow_folds()}}.}
+\item{x}{A \code{studydesignflow} object, a fold grid from \code{\link[=flow_folds]{flow_folds()}}, or a
+study timeline from \code{\link[=flow_timeline]{flow_timeline()}}.}
 }
 \value{
 A single string (class \code{studydesignflow_description}). Printing it wraps

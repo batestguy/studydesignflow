@@ -4,12 +4,14 @@
 #' [flow_describe()]. A flow diagram is described in stage order, with
 #' boxes, their sources and any notes or exclusion reasons nested under
 #' the appropriate stage. A fold grid lists every split and its blocks.
+#' A study timeline lists named events, intervals, and gaps by lane.
 #'
 #' The HTML result is a fragment with nested lists. Place it next to the
 #' figure, for example in its caption or in a section linked from the
 #' figure. See the [W3C complex images tutorial](https://www.w3.org/WAI/tutorials/images/complex/).
 #'
-#' @param x A `studydesignflow` object, or a fold grid from [flow_folds()].
+#' @param x A `studydesignflow` object, a fold grid from [flow_folds()], or a
+#'   study timeline from [flow_timeline()].
 #' @param format One of `"text"`, `"markdown"` or `"html"`.
 #' @return A single character string. Use `cat()` to display its line breaks.
 #' @export
@@ -21,6 +23,8 @@ flow_long_description <- function(x, format = c("text", "markdown", "html")) {
   format <- match.arg(format)
   tree <- if (inherits(x, "studydesignflow_grid")) {
     grid_description_tree(x)
+  } else if (inherits(x, "studydesignflow_timeline")) {
+    timeline_description_tree(x)
   } else {
     validate_studydesignflow(x)
     flow_description_tree(x)

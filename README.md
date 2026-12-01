@@ -327,6 +327,27 @@ Plot, save and describe grids like flow diagrams; `flow_edit()` changes a
 block's text or count (marked as typed). See `flow_example("cv")` and
 `flow_example("forecast")`.
 
+## Study timelines
+
+Use `flow_timeline()` when the spacing between visits, phases or outages
+matters. Give each named item a lane, start and end. Use equal endpoints
+for an event and `kind = "gap"` for an interruption with a known duration.
+
+```r
+phases <- data.frame(
+  lane = "Sequence AB",
+  label = c("Treatment A", "Washout", "Treatment B"),
+  start = c(0, 14, 21),
+  end = c(14, 21, 42),
+  kind = c("interval", "gap", "interval")
+)
+timeline <- flow_timeline(phases, time_label = "Days since first treatment")
+plot(timeline)
+cat(flow_long_description(timeline))
+```
+
+Use `Date` for calendar dates or `POSIXct` for clock times displayed in UTC.
+
 ## What it does not do
 
 - Typed counts are drawn exactly as you type them. `flow_check()` reports
@@ -337,7 +358,6 @@ block's text or count (marked as typed). See `flow_example("cv")` and
 - Box sizes come from text measured with the PDF device's standard fonts. If
   you draw with a very different font, or much smaller than the natural size,
   text can spill out of boxes.
-- Only top-to-bottom flow diagrams, plus fold grids, are supported.
 - It does not split data or fit models: it draws and checks the split you
   made.
 

@@ -7,7 +7,8 @@
 flow_long_description(x, format = c("text", "markdown", "html"))
 }
 \arguments{
-\item{x}{A \code{studydesignflow} object, or a fold grid from \code{\link[=flow_folds]{flow_folds()}}.}
+\item{x}{A \code{studydesignflow} object, a fold grid from \code{\link[=flow_folds]{flow_folds()}}, or a
+study timeline from \code{\link[=flow_timeline]{flow_timeline()}}.}
 
 \item{format}{One of \code{"text"}, \code{"markdown"} or \code{"html"}.}
 }
@@ -19,6 +20,7 @@ Use the long description alongside the short alternative text from
 \code{\link[=flow_describe]{flow_describe()}}. A flow diagram is described in stage order, with
 boxes, their sources and any notes or exclusion reasons nested under
 the appropriate stage. A fold grid lists every split and its blocks.
+A study timeline lists named events, intervals, and gaps by lane.
 }
 \details{
 The HTML result is a fragment with nested lists. Place it next to the

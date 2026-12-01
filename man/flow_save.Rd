@@ -16,8 +16,8 @@ flow_save(
 )
 }
 \arguments{
-\item{x}{A \code{studydesignflow} object, a fold grid from \code{\link[=flow_folds]{flow_folds()}}, or a plot
-made from either.}
+\item{x}{A \code{studydesignflow} object, a fold grid from \code{\link[=flow_folds]{flow_folds()}}, a
+study timeline from \code{\link[=flow_timeline]{flow_timeline()}}, or a ggplot.}
 
 \item{filename}{File to write; the extension picks the format.}
 
@@ -30,9 +30,8 @@ made from either.}
 \item{device}{Optional device passed to \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}; by default
 it is chosen from the file extension.}
 
-\item{...}{Passed to \code{\link[=autoplot.studydesignflow]{autoplot.studydesignflow()}} (or
-\code{\link[=autoplot.studydesignflow_grid]{autoplot.studydesignflow_grid()}}) when \code{x} is a studydesignflow (or fold grid),
-otherwise to \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}.}
+\item{...}{Passed to \code{\link[=autoplot]{autoplot()}} for a flow, fold grid or study timeline,
+or to \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}} for a ggplot.}
 }
 \value{
 \code{filename}, invisibly.

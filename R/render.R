@@ -231,17 +231,16 @@ theme_studydesignflow <- function(base_size = 9, base_family = "") {
 #' text. When you use the file as an image on a web page, provide alternative
 #' text on the image itself and put [flow_long_description()] alongside it.
 #'
-#' @param x A `studydesignflow` object, a fold grid from [flow_folds()], or a plot
-#'   made from either.
+#' @param x A `studydesignflow` object, a fold grid from [flow_folds()], a
+#'   study timeline from [flow_timeline()], or a ggplot.
 #' @param filename File to write; the extension picks the format.
 #' @param width,height Size in inches. Defaults to the natural size.
 #' @param dpi Resolution for bitmap formats.
 #' @param bg Background colour.
 #' @param device Optional device passed to [ggplot2::ggsave()]; by default
 #'   it is chosen from the file extension.
-#' @param ... Passed to [autoplot.studydesignflow()] (or
-#'   [autoplot.studydesignflow_grid()]) when `x` is a studydesignflow (or fold grid),
-#'   otherwise to [ggplot2::ggsave()].
+#' @param ... Passed to [autoplot()] for a flow, fold grid or study timeline,
+#'   or to [ggplot2::ggsave()] for a ggplot.
 #' @return `filename`, invisibly.
 #' @export
 #' @examples
@@ -257,11 +256,14 @@ flow_save <- function(x, filename, width = NULL, height = NULL, dpi = 300,
   } else if (inherits(x, "studydesignflow_grid")) {
     p <- autoplot.studydesignflow_grid(x, ...)
     dots <- list()
+  } else if (inherits(x, "studydesignflow_timeline")) {
+    p <- autoplot.studydesignflow_timeline(x, ...)
+    dots <- list()
   } else if (inherits(x, "ggplot")) {
     p <- x
     dots <- list(...)
   } else {
-    stop("`x` must be a studydesignflow, a fold grid, or a plot made from one.",
+    stop("`x` must be a studydesignflow, fold grid, study timeline, or ggplot.",
          call. = FALSE)
   }
   size <- attr(p, "studydesignflow_size")

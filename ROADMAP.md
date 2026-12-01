@@ -24,9 +24,9 @@ milestone step; the progress log at the bottom is append-only.
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
 | 7 | Check numbers, then describe any collection step | ✅ Features, workflow audit and targeted textbook regrading approved. | 2026-11-30 |
-| 8 | Explain (long description, exports) | 🟡 Documentation checks, long descriptions and exports are built. Screen-reader review remains open. | — |
-| 9 | Time | ⬜ | — |
-| 10 | Textbook vignettes, then gallery of 25 workflows | ⬜ | — |
+| 8 | Explain (long description, exports) | 🟡 Pictures approved. Screen-reader review remains open. | 2026-12-01 (pictures) |
+| 9 | Time | ✅ Timeline and seven examples approved. | 2026-12-01 |
+| 10 | Textbook vignettes, then gallery of 25 workflows | ⏳ 10a examples and audit drafted. | — |
 | 11 | No-code: spreadsheet, then web form | ⬜ | — |
 | 12 | Documentation, outside review, first release | ⬜ | — |
 | 13 | CRAN submission | ⏸ separate decision, later | — |
@@ -319,7 +319,7 @@ again (milestone 6b), and the user approves the pictures.
 on the correct examples; a person using a screen reader can say what happened
 in three diagrams (automatic checks alone do not count).
 
-### Milestone 9 — Time ⬜
+### Milestone 9 — Time ✅
 
 **Delivers:** a third diagram type on a real time axis (calendar time, or time
 since entry): panel waves with refreshment and attrition, crossover periods
@@ -333,7 +333,7 @@ extension and the SPIRIT schedule figure; look at `swcrt` and `steppedwedge`.
 **Done when:** each design above draws on a correct axis checked as data, and
 the user approves.
 
-### Milestone 10 — Textbook vignettes, then gallery of 25 workflows ⬜
+### Milestone 10 — Textbook vignettes, then gallery of 25 workflows ⏳
 
 **10a. Textbook vignettes first.** Regrade all 117 textbook designs with the
 finished package; write ten vignettes, one per family A to J, from the core
@@ -1547,3 +1547,62 @@ what is still open.
 - Implementation and reproduction notes are in
   `notes/milestone-8-explain-2026-11-30.md`. The screen-reader check remains
   open at `dev/m8/review/index.html`.
+
+### 2026-12-01 — Milestone 9: time-axis references reviewed
+
+- [Schneeweiss et al.](https://research-portal.uu.nl/files/62996660/schneeweiss.pdf)
+  use cohort entry as day zero, with overlapping assessment windows on
+  separate rows and explicit endpoint rules. The package should preserve
+  real offsets and show the endpoint rules in the text when supplied.
+- The [CONSORT stepped-wedge figure](https://wrap.warwick.ac.uk/id/eprint/100551/7/WRAP-reporting-stepped-wedge-cluster-trials-elaboration-Lilford-2018.pdf#page=2)
+  separates cluster sequences, measurement periods, and transition periods.
+  A transition can have its own duration. The [SPIRIT 2025 schedule](https://www.bmj.com/content/389/bmj-2024-081477.full)
+  distinguishes discrete visits, acceptable visit windows, and continuous
+  interventions. These call for named events and intervals on the same axis.
+- `swcrt` draws a cluster-by-period design matrix and `steppedwedge` provides
+  a design plot alongside analysis tools. The package's timeline should also
+  represent irregular intervals and gaps at their actual dates or offsets.
+  [swcrt example](https://mjg211.github.io/swcrt/) ·
+  [steppedwedge reference](https://avi-kenny.github.io/steppedwedge/reference/index.html)
+- Validate the seven roadmap examples by comparing plotted events and
+  interval ends with their input dates or offsets. Include unequal visit
+  spacing, separate switch and transition times, a marked sensor outage,
+  and windows on both sides of day zero.
+
+### 2026-12-01 — Milestone 8 pictures approved and Milestone 9 timeline built
+
+- The user approved the three Milestone 8 pictures in chat. The separate
+  screen-reader review remains open.
+- `flow_timeline()` draws named events and intervals on a continuous axis
+  using calendar dates, UTC date-times, or numeric offsets. Named gaps keep
+  their duration. The long description lists the dates and offsets, plus any
+  supplied endpoint rules.
+- All seven roadmap examples rendered. Their plotted event positions and
+  interval boundaries match the input. Rebuild the preview gallery with
+  `Rscript --vanilla notes/timeline-review.R dev/m9/review`. The new pictures
+  await approval.
+- The Windows source-package check passed with zero errors, warnings or
+  notes. The test suite passed all 13,792 checks, including image comparisons.
+
+### 2026-12-01 — Milestone 9 approved and textbook examples drafted
+
+- The user approved the seven time-axis diagrams and directed work to proceed.
+- Milestone 10a has one examples page with 30 data-derived diagrams across
+  families A to J. All 117 archived designs were rendered with the current
+  package. The audit carries forward the archived picture and description
+  grades and records zero current count or layout problems.
+- The examples page awaits user review. The audit distinguishes past blind
+  readings from the current checks and the new twelve-example reads. Thirty-eight
+  current figures and short descriptions exactly reproduce paired true archive
+  results. The remaining current regrade is open. See
+  `notes/milestone-10a-textbook-review-2026-12-01.md` for reproduction details.
+  Milestone 10b and the published-paper redraws follow the 10a approval gate.
+
+### 2026-12-01 — First textbook example approved
+
+- The user approved A02, the two observed groups in `ISwR::energy`, after
+  seeing its figure in chat. Its 22 women are grouped as 13 lean and 9 obese,
+  with 24-hour energy expenditure recorded for both groups.
+- The broader examples page is at `dev/m10/examples/index.html`. Resume
+  Milestone 10a with the remaining semantic review and review of the page.
+  The Milestone 8 screen-reader check also remains open.

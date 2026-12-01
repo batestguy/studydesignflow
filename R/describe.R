@@ -25,7 +25,8 @@
 #' flow with data, a last sentence names the data frame(s) the counts were
 #' computed from.
 #'
-#' @param x A `studydesignflow` object, or a fold grid from [flow_folds()].
+#' @param x A `studydesignflow` object, a fold grid from [flow_folds()], or a
+#'   study timeline from [flow_timeline()].
 #' @return A single string (class `studydesignflow_description`). Printing it wraps
 #'   the text to the console width.
 #' @export
@@ -35,6 +36,13 @@
 #'   flow_describe()
 flow_describe <- function(x) {
   if (inherits(x, "studydesignflow_grid")) return(describe_grid(x))
+  if (inherits(x, "studydesignflow_timeline")) {
+    title <- x$title %||% "Study timeline"
+    summary <- paste0(description_line(title), ". Time axis: ",
+                      description_line(x$time_label), ". Rows: ",
+                      and_list(description_line(x$lanes)), ".")
+    return(structure(summary, class = "studydesignflow_description"))
+  }
   validate_studydesignflow(x)
   st <- x$stages
   nd <- x$nodes
