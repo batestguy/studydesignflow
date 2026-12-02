@@ -39,5 +39,5 @@ With the builder workflow on the default branch, run **Study design
 builder** in Actions. Open the URL from the successful deployment and
 try drawing and saving a diagram before sharing it with testers.
 
-Use the [usability task and notes](../notes/milestone-11-usability.md) for
-the five-person review.
+Use the [documentation checks](../notes/milestone-11-usability.md) to
+verify the published builder and walkthroughs.

@@ -1,38 +1,20 @@
-# Study design builder usability review
+# Builder documentation and verification
 
-Give the builder link to five people who do not code. Ask each person to
-work independently with a study they know. Run the same task for each
-person. If someone uses a screen reader, let them use their usual
-browser and screen reader. Record the setup and what happened.
+The user removed the five-person drawing requirement on 2026-12-02.
+Milestone 11 now uses reproducible documentation and builder checks.
 
-## Task to give participants
+- Start from a blank form and use the exact inputs in the
+  [trial walkthrough](study-builder-demo.md). Draw the diagram, open its
+  written description, view its R code, and download a PDF.
+- Run the documented R example in a fresh session. Compare stage labels,
+  box counts, count units, and connections with the browser result.
+- Run the published trial and review examples through the browser and
+  spreadsheet routes documented for them. Verify the blank, invalid and
+  completed form states. Check keyboard navigation and screen-reader
+  access to the form and diagram description.
+- Check the video, written steps and code against the published version.
+  Review mobile layout and captions, and check accessibility on the
+  documented screens. Publish the limits of the spreadsheet and builder.
 
-Pick a study you know. You can use invented names and counts for this
-exercise. Use the builder to draw where the study started, what happened
-to the people, records, or materials, and what ended up in the study.
-Check the result and save a copy if you can. Say what you expected
-whenever you get stuck.
-
-## What to record
-
-Start when the participant opens the builder. Observe their first
-attempt before offering help. If they stop or ask for help, record what
-happened and whether they completed the task with help afterwards.
-Ask the participant what they thought the diagram showed and whether
-it matches their study. Note any wrong counts or links even if the
-participant says they finished.
-
-| Participant | Device and access tools | Drew own study unaided | Diagram matches study | Saved a copy | What slowed or stopped them |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-
-## Findings and follow-up
-
-Record each issue with the step where it occurred and the participant's
-expected result. Record the fix or list the issue as open. Repeat the
-affected task after a fix. Milestone 11 requires five unaided drawings.
-As of 2026-12-02, the five sessions are pending.
+The [documentation plan](documentation-plan.md) defines the pages and
+worked examples that support these checks.

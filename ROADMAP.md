@@ -27,8 +27,8 @@ milestone step; the progress log at the bottom is append-only.
 | 8 | Explain (long description, exports) | 🟡 Pictures approved. Screen-reader review remains open. | 2026-12-01 (pictures) |
 | 9 | Time | ✅ Timeline and seven examples approved. | 2026-12-01 |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
-| 11 | No-code: spreadsheet, then web form | ⏳ Browser form built. Publishing and participant review open. | — |
-| 12 | Documentation, outside review, first release | ⬜ | — |
+| 11 | No-code: spreadsheet, browser form and demos | ⏳ Form and first demo built. Publishing and documentation checks open. | — |
+| 12 | Documentation, outside review, first release | ⏳ Documentation research and plan complete. Site and articles open. | — |
 | 13 | CRAN submission | ⏸ separate decision, later | — |
 
 Plan revised on 2026-11-24 to follow the goal above; the evidence is in
@@ -41,7 +41,7 @@ became part of the gallery, time-based designs became milestone 9).
 | # | Question | Decision |
 |---|---|---|
 | D1 | May the package check whether typed numbers add up? | Yes, as a separate `flow_check()` the user runs; it reports and never changes the picture |
-| D2 | Is the no-code route part of the project? | Yes; the user finds five testers who do not code |
+| D2 | Is the no-code route part of the project? | Yes. Teach the spreadsheet and browser routes with worked examples and point-and-click demos. Revised 2026-12-02. |
 | D3 | Start with the side-by-side test? | Yes; small, and may save building what exists |
 
 **Order set by the user (2026-11-25):** textbook designs are tested before any
@@ -380,22 +380,29 @@ web form that runs in the visitor's browser (Shinylive on GitHub Pages),
 showing the R code it used. Data stay on the visitor's computer. Keyboard and
 screen-reader use, zero axe violations on every view (WCAG 2.2 AA).
 
-**Done when:** five people who do not code each draw their own study unaided;
-what stopped them is written down and fixed or listed.
+**Done when:** the spreadsheet and published browser form reproduce the
+documented examples. The public guide includes a captioned point-and-click
+demo, its written steps, and runnable R for the same design. Verify the
+documented paths for drawing, reading, viewing code and downloading a
+diagram, and show which cases require R.
 
 The spreadsheet phase uses UTF-8 CSV, with a blank template and examples
 for a trial and a systematic review. The browser form uses the same flow
 functions and shows the exact R calls. See the
-[preview and publishing instructions](web/README.md) and
-[participant review](notes/milestone-11-usability.md).
+[preview and publishing instructions](web/README.md), the
+[trial walkthrough](notes/study-builder-demo.md), and the
+[builder documentation checks](notes/milestone-11-usability.md).
 
-### Milestone 12 — Documentation, outside review, first release ⬜
+### Milestone 12 — Documentation, outside review, first release ⏳
 
-**Delivers:** README, the textbook vignettes of 10a, a pkgdown website with
-the gallery, the comparison with other packages (pointing people to `selecta`,
-`consort`, `PRISMA2020` where they fit better), a published list of what is
-not supported, a cross-family review (OpenCode `ship-reviewer`), a tagged
-release.
+**Delivers:** a pkgdown website with Getting Started, task guides, worked
+vignettes, a single browsable textbook example gallery, the workflow and
+published-study gallery, a grouped function reference, and point-and-click
+demos linked to the R code for each compatible case. Keep the comparison
+with other packages and publish the current limits. The outside review
+(OpenCode `ship-reviewer`) and tagged release follow the documentation
+build and checks. The [documentation plan](notes/documentation-plan.md)
+sets the article order, coverage and acceptance checks.
 
 ### Milestone 13 — CRAN submission ⏸
 
@@ -1743,3 +1750,16 @@ what is still open.
 - The next Milestone 11 work is to publish the builder and complete the five
   independent sessions. Milestone 12 covers documentation, outside review,
   and the first release.
+
+### 2026-12-02 — Documentation becomes the next priority
+
+- The user removed the requirement for five people to draw studies
+  independently. The no-code milestone now uses verified walkthroughs
+  and demos with matching R examples to teach the supported paths.
+- Researched the teaching patterns in dplyr, ggplot2, gtsummary, table1,
+  consort and the Shiny gallery. The [documentation plan](notes/documentation-plan.md)
+  maps the existing example material onto the planned pkgdown site.
+- The [trial walkthrough](notes/study-builder-demo.md) now includes the R
+  translation and a matching spreadsheet. Running the published code and
+  reading the CSV produced identical flow objects, with the three losses
+  on the treatment branch. Public publishing remains open.

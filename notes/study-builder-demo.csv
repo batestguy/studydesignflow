@@ -1,0 +1,5 @@
+step,stage,labels,n,from,unit
+start,Recruitment,Participants,100,,participants
+assign,Allocation,Treatment | Control,50 | 50,,
+exclude,,Lost to follow-up,3,Treatment,
+outcome,Analysis,Analysed,47 | 50,,
