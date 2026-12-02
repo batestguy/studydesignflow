@@ -4,8 +4,8 @@ The user approved papers in the original shortlist on 2026-12-01 on the
 condition that they be open. The gallery uses public full text with an
 explicit licence permitting redistribution and adaptation. Each drawing uses
 the package's own layout and cites the paper and the locations of the facts.
-Six of the original papers meet the condition. Five proposed substitutes
-await approval.
+Six of the original papers meet the condition. On 2026-12-02 the user
+approved the five openly licensed substitutes below.
 
 ## Verified original papers
 
@@ -18,7 +18,7 @@ await approval.
 | Sequential mixed methods | McIlfatrick et al., [full text and copyright notice](https://pmc.ncbi.nlm.nih.gov/articles/PMC7971949/), CC BY 4.0 | Methods, including Integration, and Results, Description of the sample. The survey contacted 2,161 and obtained 1,201 completions. The qualitative phase had 25 participants. The paper reports a choice of interview or group discussion and does not give the attendance count for each mode. Survey findings informed the qualitative questions and results from both phases were integrated. |
 | Systematic review | Mansfield et al., [published article and Open access statement](https://eprints.lse.ac.uk/89711/1/Dolan_Sport-and-dance-interventions_Published.pdf), CC BY 4.0 | Figure 1 and Results, Search results. Databases yielded 6,587 records and 5,597 remained after deduplication, a difference of 990. Screening excluded 5,454. The remaining 143 joined 60 from other routes (6 review references + 12 submissions in response to a call for evidence + 33 extended grey-literature search + 9 dissertations). The 203 full texts led to 192 exclusions and 11 included reports or studies (8 published + 3 grey). |
 
-## Proposed substitutes
+## Approved substitutes
 
 | Workflow | Original excluded from redraw | Proposed openly licensed paper |
 |---|---|---|
@@ -27,6 +27,23 @@ await approval.
 | Cluster household survey | The [Jahun author manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC11308450/) is public. An open reuse licence could not be verified. | [Aliyu et al., analysis of the same 2018 Nigeria survey, CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC8231456/). Methods and Findings give the area-to-household sampling and adult interview counts. |
 | Health-record cohort | [Williamson et al.](https://ora.ox.ac.uk/objects/uuid%3Af768b00f-0271-4fa0-a771-16eeac27c850) is publicly readable under an exclusive publisher licence. An open reuse licence for the peer-reviewed article could not be verified. | [Mathur et al., OpenSAFELY cohort, CC BY 4.0](https://www.thelancet.com/article/S0140673621006346/pdf#page=1). Figure 1 shows sequential exclusions. Methods and Table 2 distinguish the linked sources, cohort, and recorded outcomes. |
 | External prediction-model evaluation | [Wong et al. 2021](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2781307) carries an all-rights-reserved notice. | [Wong et al. 2026, multisite prospective evaluation of Epic Sepsis Model version 2, CC BY](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2845595). The article and its licence are open. The workflow would show historical local tuning followed by prospective evaluation on 227,091 encounters at four health systems. |
+
+### Count references for the five redraws
+
+| Workflow | Displayed facts and where to check them |
+|---|---|
+| Omics batches | [Xu et al., Figure 1, Methods and copyright notice](https://pmc.ncbi.nlm.nih.gov/articles/PMC4322577/). Figure 1 and RNA-Seq sequencing sites identify four human reference types, A to D, and 7 HiSeq and 4 SOLiD sites. Methods gives three designated sites per platform, leaving 7 − 3 = 4 other HiSeq sites and 4 − 3 = 1 other SOLiD site. The designated sites sequenced four locally prepared libraries and one vendor-prepared library per type per site. The other HiSeq sites used four local libraries per type per site. Liverpool used one local and one vendor library per type. The figure covers the A to D comparison on these two platforms. The Data Records and Data processing and naming convention sections identify the processed data and its indexing fields. |
+| Parallel trial | [McManus et al., Figure 1](https://ora.ox.ac.uk/objects/uuid%3A090d4710-6d38-4480-909e-0b43659d0b36/files/m1603930276012a480e2a0afca7bdeca1#page=4). Of 2,383 patients screened, 1,201 were excluded (1,196 ineligible + 5 withheld consent), leaving 1,182 assigned as 395 self-monitoring, 393 telemonitoring and 394 usual care. Systolic blood pressure was available at six months for 349, 338 and 358 and at 12 months for 328, 327 and 348, in the same order. Figure 1 describes visits with different attendees, so both counts refer to each assigned group. Methods, Randomisation and masking and Outcomes, describe assignment with minimisation and clinic systolic blood pressure as the 12-month primary outcome. |
+| Cluster household survey | [Aliyu et al., Methods, Findings and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC8231456/). Sampling gives the 2006 census frame of 662,855 enumeration areas, area selection with probability proportional to size and household selection from updated listings. The reported survey sample contains 3,848 census enumeration areas and 97,250 households. A total of 186,405 people aged 15–64 were interviewed from July to December 2018. The age and residence rules are in Study Population and Sample Size Determination. The household count is the reported sample, independent of the design target per area. |
+| Health-record cohort | [Mathur et al., corrected article, Figure 1 and Methods](https://discovery.ucl.ac.uk/id/eprint/10128558/1/1-s2.0-S0140673621006346-main.pdf#page=4). Figure 1 gives all counts in people: 23,600,617 registered at baseline, less 1,850,341 with short follow-up, leaving 21,750,276, less 4,239,879 under 18, leaving 17,510,397, less 143,741 with missing sex and deprivation information, leaving 17,366,656, less 78,124 in care homes at baseline, leaving 17,288,532 in the main cohort. Table 1 includes unknown ethnicity. Methods gives the linkage sources and separate follow-up windows, 1 February to 3 August and 1 September to 31 December 2020. The first-window admission analysis has a slightly different denominator. |
+| External prediction-model evaluation | [Wong et al., Abstract, Methods and Table 1](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2845595). The 227,091 reported prospective inpatient encounters equal 32,642 Michigan + 36,211 Oregon Health & Science University + 54,420 Emory + 103,818 MetroHealth. Accrual spans 31 August 2023 to 11 March 2025 across the four sites. The abstract gives 7,401 encounters with Sepsis-3 and 219,690 without, confirmed by summing the Table 1 columns. The Results prose gives a conflicting no-sepsis count. Methods distinguishes Epic's model, each site's historical adult inpatient tuning data and later evaluation encounters. Methods gives the eligibility and score restrictions, and Table 2 gives site-level percentages for first-hour exclusions. The redraw leaves historical and model-analysis counts unspecified. |
+
+The prediction-model figure follows the scope of [TRIPOD+AI items 5, 6, 8,
+16, 20 and 21](https://www.tripod-statement.org/wp-content/uploads/2019/12/TRIPODAI_checklist.pdf)
+by identifying data sources and timing, eligibility, the outcome definition,
+and which counts apply to the reported prospective cohort. The diagram
+shows historical tuning and later evaluation as distinct inputs to the
+comparison. The paper supplies the performance results and their uncertainty.
 
 ## Original shortlist
 
@@ -43,11 +60,3 @@ await approval.
 | Systematic review | [Mansfield et al., sport, dance and young people’s well-being](https://bmjopen.bmj.com/content/bmjopen/8/7/e020959.full.pdf#page=13) · `10.1136/bmjopen-2017-020959` | Figure 1 traces database searching and other evidence sources through screening and full-text review. It reports 6,587 database records, 5,597 screened after deduplication, and 11 included studies or evaluation reports. Preserve the separate route for records found outside the databases. |
 | Health-record cohort | [Williamson et al., OpenSAFELY cohort](https://www.nature.com/articles/s41586-020-2521-4.pdf#page=2) · `10.1038/s41586-020-2521-4` | Figure 1 starts with 23,600,617 registered people, reports three sequential exclusions, and retains 17,278,392 adults. The 10,926 deaths are the outcome identified through linked records. The cited figure does not supply the total size of the death register. |
 | External prediction-model evaluation | [Wong et al., independent evaluation of the Epic Sepsis Model](https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233/) · `10.1001/jamainternmed.2021.2626` | The study-cohort methods and Table 1 support 27,697 people, 38,455 hospitalizations, and 2,552 hospitalizations with the recorded outcome. Describe the existing model and the independent evaluation population. The validation paper cannot substantiate the vendor’s development cohort. |
-
-After approval, record a figure, table, or section for every number. Include
-the calculation for any derived count, retain the named units, and leave
-unreported counts unspecified. Draw the workflow from the reported facts
-using the package’s own layout. For the prediction-model example, check the
-diagram against [TRIPOD+AI](https://www.bmj.com/content/385/bmj-2023-078378)
-for the distinction between model development and evaluation, eligibility,
-data source, exclusions, and participant and outcome counts.

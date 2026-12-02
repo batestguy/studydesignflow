@@ -26,7 +26,7 @@ milestone step; the progress log at the bottom is append-only.
 | 7 | Check numbers, then describe any collection step | ✅ Features, workflow audit and targeted textbook regrading approved. | 2026-11-30 |
 | 8 | Explain (long description, exports) | 🟡 Pictures approved. Screen-reader review remains open. | 2026-12-01 (pictures) |
 | 9 | Time | ✅ Timeline and seven examples approved. | 2026-12-01 |
-| 10 | Textbook vignettes, then gallery of 25 workflows | ⏳ 20 workflow figures built, including six openly licensed studies. Five substitute papers await approval. | 2026-12-01 (10a examples and openly licensed papers from the original shortlist) |
+| 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
 | 11 | No-code: spreadsheet, then web form | ⬜ | — |
 | 12 | Documentation, outside review, first release | ⬜ | — |
 | 13 | CRAN submission | ⏸ separate decision, later | — |
@@ -333,7 +333,7 @@ extension and the SPIRIT schedule figure; look at `swcrt` and `steppedwedge`.
 **Done when:** each design above draws on a correct axis checked as data, and
 the user approves.
 
-### Milestone 10 — Textbook vignettes, then gallery of 25 workflows ⏳
+### Milestone 10 — Textbook vignettes, then gallery of 25 workflows ✅
 
 **10a. Textbook vignettes first.** Regrade all 117 textbook designs with the
 finished package; write ten vignettes, one per family A to J, from the core
@@ -348,8 +348,8 @@ counts come from the data; then about 20 redrawn from published papers (the
 user approves a shortlist; every number traced to the paper). Written after
 the features they need (copies, time, explanation), in the plan's order.
 
-**Gate:** The user approved the 10a examples on 2026-12-01. Each published
-paper still needs the user's shortlist approval before its workflow is drawn.
+**Gate:** The user approved the 10a examples on 2026-12-01 and the 11 openly
+licensed papers before their workflows were drawn.
 
 **10b. Gallery.**
 
@@ -370,6 +370,7 @@ papers the user approves from a shortlist.
 | Labelling, ML, testing | double labelling with adjudication loop; prediction model with external validation (checked against TRIPOD+AI); language-model evaluation (prompts, models, raters); software or A/B test |
 
 **Done when:** all 25 have a result and the user has seen each picture.
+This was confirmed on 2026-12-02.
 
 ### Milestone 11 — No-code ⬜ (needs D2)
 
@@ -1659,13 +1660,35 @@ what is still open.
   `CLAUDE.local.md` records the current branch, rebuild commands, and
   verification results. Resume with the decision on the five substitutes.
 
-To resume from another checkout, build the preview with
-`Rscript --vanilla notes/workflow-gallery.R dev/m10/workflows` and open
-`dev/m10/workflows/index.html`. The
-[shortlist](notes/milestone-10b-paper-shortlist-2026-12-01.md#proposed-substitutes)
-contains the sources and approval status. After approval, add the five
-cases to [the gallery script](notes/workflow-gallery.R), record a source for
-each count, and show the completed pictures to the user. The
-[textbook audit](notes/milestone-10a-textbook-review-2026-12-01.md) and
-[screen-reader review](notes/milestone-8-explain-2026-11-30.md) have their own
-rebuild commands.
+### 2026-12-02 — All 25 workflow diagrams ready for review
+
+- The user approved the five openly licensed substitutes. Added the
+  sequencing benchmark, parallel trial, Nigeria household survey,
+  OpenSAFELY cohort and prospective sepsis model evaluation.
+- The [paper notes](notes/milestone-10b-paper-shortlist-2026-12-01.md#count-references-for-the-five-redraws)
+  trace each displayed count and record the licence evidence. The sepsis
+  example uses the abstract and Table 1 counts and distinguishes historical
+  tuning from later evaluation.
+- All 25 examples ran from their exported R code and passed applicable
+  count, layout or timeline checks. Inspected the five new figures and
+  checked the page's local links, alternative text and 11 paper references.
+- Rebuild with `Rscript --vanilla notes/workflow-gallery.R dev/m10/workflows`
+  and open `dev/m10/workflows/index.html` to review all 25 figures and their
+  descriptions and R scripts. The gallery awaits picture approval.
+- The [textbook audit](notes/milestone-10a-textbook-review-2026-12-01.md) and
+  [screen-reader review](notes/milestone-8-explain-2026-11-30.md) have their
+  own rebuild commands.
+
+### 2026-12-02 — Five new gallery pictures reviewed
+
+- The user reviewed the sequencing benchmark, parallel trial, Nigeria
+  household survey, OpenSAFELY cohort and sepsis model evaluation one at a
+  time in Brave and gave the go-ahead after the final picture.
+- All 25 have a passing result. Confirmation that the user has seen the
+  other 20 gallery figures remains open for the milestone's picture review.
+
+### 2026-12-02 — Milestone 10 complete
+
+- The user confirmed they had seen the other 20 gallery figures.
+  All 25 workflows passed the applicable checks, including 11 redrawn
+  from approved, openly licensed papers. This closes milestone 10b.

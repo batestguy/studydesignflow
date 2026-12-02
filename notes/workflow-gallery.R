@@ -32,7 +32,30 @@ families <- list(
         flow_exclude("Failed technical check", n = 4, kind = "data") |>
         flow_outcome("Analysis", "Readings retained", n = 56, kind = "data")
     }),
-    workflow("omics-batches", "Omics batches")
+    workflow("omics-batches", "Omics batches",
+             "The SEQC benchmark used the same four human reference RNA sample types at sites using HiSeq and SOLiD. The local and vendor libraries let the study examine variation from sample preparation and from sequencing sites.",
+             function() {
+      # Xu et al., Figure 1 and Methods: RNA-Seq sequencing sites.
+      # The scope here is the A to D comparison on HiSeq and SOLiD.
+      flow_start("Shared human reference RNA", n = 4, unit = "sample types",
+                 note = "A and B are reference samples\nC and D are mixtures of A and B") |>
+        flow_copy("Distribute reference types", c("Illumina HiSeq 2000", "Life Technologies SOLiD 5500"),
+                  kind = "physical") |>
+        flow_apply("Sequencing sites", c("HiSeq sites", "SOLiD sites"),
+                   n = c(7, 4), unit = "sites", kind = "physical",
+                   note = c("Three designated sites and four other sites",
+                            "Three designated sites and one other site")) |>
+        flow_apply("Libraries per sample type",
+                   c("HiSeq library batches", "SOLiD library batches"),
+                   unit = "libraries per site and sample type", kind = "physical",
+                   note = c("Designated sites: four local + one vendor\nOther HiSeq sites: four local",
+                            "Designated sites: four local + one vendor\nLiverpool: one local + one vendor")) |>
+        flow_apply("Sequencing", "Sequence the library pool at each site",
+                   kind = "physical") |>
+        flow_outcome("Data collection", "Organise reads by platform, site, sample and replicate",
+                     kind = "data")
+    }, source = "Xu et al. (2014), Scientific Data. CC BY 4.0. Figure 1 and Methods.",
+    doi = "10.1038/sdata.2014.20")
   ),
   "Animal and field" = list(
     workflow("animal-study-with-cages", "Animal study with cages",
@@ -78,7 +101,25 @@ families <- list(
     })
   ),
   "Trials" = list(
-    workflow("parallel-trial", "Parallel trial"),
+    workflow("parallel-trial", "Parallel trial",
+             "TASMINH4 assigned 1,182 patients to three blood-pressure monitoring groups. The diagram follows assigned groups through the availability of the 12-month primary outcome.",
+             function() {
+      # McManus et al., Figure 1 and Results. Counts are by assigned group.
+      # Six-month and 12-month availability are separate summaries of the
+      # same assigned groups; a patient may have data at only one visit.
+      flow_start("Assessed for eligibility", n = 2383, unit = "patients") |>
+        flow_exclude("Screening exclusions", n = 1201,
+                     reasons = c("Eligibility criteria not met" = 1196, "Consent withheld" = 5)) |>
+        flow_assign("Randomised to three groups",
+                    c("Self-monitoring", "Self-monitoring with\ntelemonitoring", "Usual care"),
+                    n = c(395, 393, 394), method = "Random assignment with minimisation",
+                    note = c("349 with 6-month systolic BP",
+                             "338 with 6-month systolic BP",
+                             "358 with 6-month systolic BP")) |>
+        flow_outcome("Primary outcome at 12 months", "Clinic systolic BP available",
+                     n = c(328, 327, 348), kind = "data")
+    }, source = "McManus et al. (2018), The Lancet. CC BY 4.0. Figure 1, Methods and Results.",
+    doi = "10.1016/S0140-6736(18)30309-X"),
     workflow("crossover-trial", "Crossover trial",
              "The UPDATE trial assigned 55 adults to opposite diet orders. The diagram shows each diet period, the washout, and the analysis population.",
              function() {
@@ -121,7 +162,24 @@ families <- list(
     doi = "10.1371/journal.pone.0041617")
   ),
   "Surveys" = list(
-    workflow("cluster-household-survey", "Cluster household survey"),
+    workflow("cluster-household-survey", "Cluster household survey",
+             "Nigeria's 2018 AIDS Indicator and Impact Survey selected census areas first and households within those areas second. The diagram shows the reported household sample and completed adult interviews.",
+             function() {
+      # Aliyu et al., Methods: Study design, Sampling and Study Population;
+      # Findings and Results for the realised counts.
+      flow_start("Census sampling frame", n = 662855, unit = "enumeration areas",
+                 note = "2006 census") |>
+        flow_select("Stage 1", "Census enumeration areas in the survey", n = 3848,
+                    details = step_details(how = "Selection with probability proportional to size")) |>
+        flow_apply("Stage 2", "Households within sampled areas", n = 97250,
+                   unit = "households", kind = "physical",
+                   details = step_details(how = "Update the household lists before selection")) |>
+        flow_outcome("Adult interview", "Adults interviewed at home", n = 186405,
+                     unit = "people", kind = "physical",
+                     details = step_details(when = "July to December 2018",
+                                            how = "Residents and overnight visitors aged 15 to 64"))
+    }, source = "Aliyu et al. (2021), Annals of Global Health. CC BY 4.0. Methods, Findings and Results.",
+    doi = "10.5334/aogh.3226"),
     workflow("panel-with-refreshment", "Panel with refreshment",
              "An original survey panel loses members between waves. Two hundred new respondents enter at wave 2.",
              function() {
@@ -281,7 +339,34 @@ families <- list(
         flow_link(n = 800, matched = c(800, 800), unmatched = c(4200, 100),
                   method = "Study identifier")
     }),
-    workflow("cohort-from-health-records", "Cohort from health records")
+    workflow("cohort-from-health-records", "Cohort from health records",
+             "The OpenSAFELY study defined an adult cohort from primary care records in England and linked it to testing, hospital, intensive care and death records. The diagram follows the published main cohort selection.",
+             function() {
+      # Mathur et al., Figure 1 for the counts and Methods for the linkage.
+      flow_start("Registered at practices using TPP software", n = 23600617,
+                 unit = "people", note = "England, 1 February 2020") |>
+        flow_exclude("Less than a year of prior follow-up", n = 1850341, kind = "data") |>
+        flow_apply("Registration history", "At least a year of prior follow-up",
+                   n = 21750276, kind = "data") |>
+        flow_exclude("Under 18 years of age", n = 4239879, kind = "data") |>
+        flow_apply("Age eligibility", "Adults aged 18 or older",
+                   n = 17510397, kind = "data") |>
+        flow_exclude("Missing sex and deprivation information", n = 143741, kind = "data") |>
+        flow_apply("Record completeness", "Meeting inclusion criteria",
+                   n = 17366656, kind = "data") |>
+        flow_exclude("Care home residents at baseline", n = 78124, kind = "data") |>
+        flow_apply("Main study population", "Included adults", n = 17288532,
+                   kind = "data", note = "People with unknown ethnicity were retained") |>
+        flow_outcome("Linked outcomes", "Testing and test results, hospitalisation,\nintensive care admission and death",
+                     kind = "data",
+                     details = step_details(
+                       when = "1 February to 3 August 2020 (wave 1) and 1 September to 31 December 2020 (wave 2)",
+                       how = paste("Link primary care records to the Second Generation Surveillance System,",
+                                   "Secondary Uses Service, Intensive Care National Audit & Research Centre,",
+                                   "and Office for National Statistics. Analyse each outcome separately.",
+                                   "The wave 1 hospital-admission cohort differs slightly.")))
+    }, source = "Mathur et al. (2021), The Lancet. CC BY 4.0. Figure 1 and Methods.",
+    doi = "10.1016/S0140-6736(21)00634-6")
   ),
   "Labelling, ML, testing" = list(
     workflow("double-labelling-with-adjudication", "Double labelling with adjudication loop",
@@ -302,7 +387,41 @@ families <- list(
                   from = c("Agreed labels", "Decision checked"), kind = "data")
     }),
     workflow("external-prediction-validation", "Prediction model with external validation",
-             "The redraw will be checked against TRIPOD+AI."),
+             "Four US health systems fine-tuned their own copies of Epic Sepsis Model version 2 on historical data, then assessed performance on later encounters. The reported prospective cohort and the rules for the model comparison are shown separately.",
+             function() {
+      # Wong et al., Methods, Abstract, and Table 1. The unit is encounters.
+      # Table 1 counts sum to the abstract totals. The first-hour rule
+      # applies to the model analysis, which has no reported overall count.
+      flow_start(c("Historical adult inpatient data\nat each site",
+                   "New adult encounters\nafter model implementation"),
+                 kind = "data",
+                 note = c("Version 2 base model developed by Epic",
+                          "Four US health systems")) |>
+        flow_apply("Site-specific model tuning", "Locally tuned version 2",
+                   from = "Historical adult inpatient data\nat each site", kind = "data") |>
+        flow_select("Prospective eligibility", "Adult emergency or inpatient encounters\nwith scores from both models",
+                    from = "New adult encounters\nafter model implementation", kind = "data",
+                    note = "Excluded if sepsis, discharge or death\npreceded the first score") |>
+        flow_apply("Reported prospective cohort", "Encounters described in Table 1",
+                   from = "Adult emergency or inpatient encounters\nwith scores from both models",
+                   n = 227091, unit = "encounters", kind = "data",
+                   note = "7,401 met Sepsis-3 criteria.\n219,690 did not meet those criteria.",
+                   details = step_details(
+                     when = "31 August 2023 to 11 March 2025 across the four sites",
+                     where = paste("University of Michigan (32,642), Oregon Health & Science University (36,211),",
+                                   "Emory Healthcare (54,420) and MetroHealth (103,818)"))) |>
+        flow_apply("Model analysis rules", "Eligible encounters and scores",
+                   from = "Encounters described in Table 1", kind = "data",
+                   note = paste("Omit first-hour sepsis without a blood count.\n",
+                                "Omit first-hour version 2 scores without a blood count.\n",
+                                "Omit scores recorded after sepsis onset.", sep = "")) |>
+        flow_pool("Prospective evaluation", "Compare version 2 and the original model",
+                  from = c("Locally tuned version 2", "Eligible encounters and scores"),
+                  unit = "comparisons", kind = "data",
+                  note = paste("Evaluate both versions on the later encounters.\n",
+                               "Compare results across sites without pooling patient records.", sep = ""))
+    }, source = "Wong et al. (2026), JAMA Network Open. CC BY. Abstract, Methods and Table 1.",
+    doi = "10.1001/jamanetworkopen.2026.0181"),
     workflow("language-model-evaluation", "Language-model evaluation",
              "Two models answer the same 40 prompts. Two raters independently assess all 80 responses, producing 160 ratings.",
              function() {
@@ -333,8 +452,8 @@ families <- list(
 
 cases <- unlist(families, recursive = FALSE, use.names = FALSE)
 ids <- vapply(cases, `[[`, character(1), "id")
-ready <- vapply(cases, function(case) !is.null(case$example), logical(1))
-stopifnot(length(cases) == 25L, !anyDuplicated(ids))
+stopifnot(length(cases) == 25L, !anyDuplicated(ids),
+          all(vapply(cases, function(case) is.function(case$example), logical(1))))
 
 check_timeline <- function(x, plot) {
   # Compare plotted dates and labels with the timeline data, as in milestone 9.
@@ -386,11 +505,6 @@ stopifnot(file.copy("notes/milestone-10b-paper-shortlist-2026-12-01.md",
 
 render_case <- function(case) {
   heading <- paste0('<article id="', case$id, '"><h3>', escape(case$title), "</h3>")
-  if (is.null(case$example)) {
-    return(c(heading, if (!is.null(case$summary)) paste0("<p>", escape(case$summary), "</p>"),
-             '<p class="pending">Awaiting approval of an openly licensed source.</p>', "</article>"))
-  }
-
   # Use the original commented source for downloads and run it in a clean environment.
   lines <- as.character(attr(case$example, "srcref"))
   doi_url <- if (!is.null(case$doi)) paste0("https://doi.org/", case$doi)
@@ -458,13 +572,12 @@ write_utf8(c(
   "img{display:block;max-width:100%;height:auto}details{margin-top:.75rem;border-top:1px solid #d1dce6}",
   "summary{cursor:pointer;padding:.5rem 0;font-weight:600}pre{overflow:auto;background:#eef3f6;padding:1rem}",
   ".facts{display:grid;grid-template-columns:auto 1fr;gap:.2rem .75rem}.facts dt{font-weight:600}.facts dd{margin:0}",
-  ".pending{margin-bottom:0;color:#49596a}@media(max-width:38rem){nav>ul{columns:1}}",
+  "@media(max-width:38rem){nav>ul{columns:1}}",
   "</style></head><body><main>",
   "<h1>Study design workflow gallery</h1>",
-  paste0("<p>Milestone 10b draft. ", sum(ready), " figures are ready for review, and ",
-         sum(!ready), " entries await approval of a published source.</p>"),
-  paste0('<p><a href="', shortlist, '">Published sources, licences, and proposed substitutes</a></p>'),
+  paste0("<p>", length(cases), " workflows with figures, written descriptions, and runnable R code.</p>"),
+  paste0('<p><a href="', shortlist, '">Published sources, licences, and count references</a></p>'),
   '<nav aria-labelledby="contents"><h2 id="contents">Contents</h2><ul>', contents, "</ul></nav>",
   sections, "</main></body></html>"
 ), "index.html")
-message(sum(ready), " diagrams built and checked, ", sum(!ready), " published sources pending.")
+message(length(cases), " diagrams built and checked.")
