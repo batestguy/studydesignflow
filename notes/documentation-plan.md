@@ -130,8 +130,12 @@ browser example and explain the detail that changed.
    and working redraws. [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 5. Run the published code with its declared data, confirm the displayed
    counts and links, and compare videos with the current interface. Check
-   keyboard, screen-reader and mobile use. Correct or record problems
+   keyboard and mobile use. Correct or record problems
    before the outside review and first release.
 
-The research and trial specimen are ready. The local site skeleton,
-vignettes, additional demos and public publishing are implementation work.
+The local site now has the two vignettes, five task guides, both approved
+galleries, a published-study source index and worked-guide links for every
+public function. The browser guide includes written demos for editing a review
+and fixing a branch selection. Public publishing, related accessibility
+checks and additional captioned clips remain planned. See the
+[documentation handoff](documentation-handoff.md) for the build command.

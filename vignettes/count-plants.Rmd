@@ -1,0 +1,60 @@
+---
+title: "Count plants from data"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Count plants from data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Use this R example when your data has one row per item you want to count.
+`datasets::PlantGrowth` comes with R and records the dried weight and
+treatment group of each plant.
+
+```{r plant-design, echo=FALSE, fig.width=6.4, fig.height=3.3, fig.alt="Thirty plants split into the ctrl, trt1 and trt2 groups. Each group has ten plants and its dried plant weights were measured."}
+library(studydesignflow)
+
+plants <- datasets::PlantGrowth
+design <- flow_start("Plants", data = plants, unit = "plants") |>
+  flow_split("Treatment received", by = "group") |>
+  flow_outcome("Measured", "Dried plant weight", join = FALSE)
+
+plot(design)
+```
+
+The starting box shows 30 plants. The `ctrl` (control), `trt1` (treatment
+1) and `trt2` (treatment 2) branches each show 10 plants. Below each branch,
+a box shows the 10 plants whose dried weight was measured. The `weight`
+column holds the measurements. Each diagram count is a number of plants.
+
+## Split by the recorded group
+
+`data = plants` makes `flow_start()` count the input rows. `by = "group"`
+makes `flow_split()` use the recorded group for each row and count the
+rows in each group. The dataset help (`?datasets::PlantGrowth`) gives the
+groups and measurements. The diagram describes those recorded groups.
+`join = FALSE` keeps one measurement box per group.
+
+```{r plant-design, eval=FALSE, purl=FALSE}
+```
+
+## Check the counts against the rows
+
+`flow_nodes()` shows the box labels and displayed counts. `flow_data()`
+returns the original rows behind a box. The control box should have ten
+rows, each with `group` equal to `ctrl`.
+
+```{r plant-check}
+flow_nodes(design)[c("stage", "label", "n")]
+
+control <- flow_data(design, "ctrl")
+nrow(control)
+unique(as.character(control$group))
+```
+
+When several boxes share a label, use the box `id` from `flow_nodes()` in
+`flow_data()`. For example, each measurement box here is called
+`Dried plant weight`.
+
+For a flow with counts you already know, see
+[Get started with a trial diagram](studydesignflow.html).

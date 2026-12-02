@@ -1,0 +1,82 @@
+---
+title: "Style, describe and export a diagram"
+---
+
+Start with a [checked design](audit-counts.html#check-counts). Export the
+image together with enough context for a reader to understand what each
+number counts. The quality-check example below uses 16 invented samples.
+
+## Fit and style the diagram {#style}
+
+`autoplot()` returns a ggplot object. Use its arguments for box colours
+and layout choices such as text size or vertical space between rows. Here
+four of the 16 samples fail the check, leaving 12 samples for analysis.
+The procedure details explain where the count came from.
+
+```{r styled, fig.width=7.4, fig.height=4.5, fig.alt="Of 16 samples checked against a written protocol, four fail and 12 are retained for analysis."}
+library(studydesignflow)
+
+design <- flow_start("Collected samples", n = 16, stage = "Collection", unit = "samples",
+                     details = step_details(tool = "collection log")) |>
+  flow_apply("Quality check", "Samples checked", n = 16,
+             details = step_details(how = "Compare with the written protocol")) |>
+  flow_exclude("Failed quality check", n = 4) |>
+  flow_outcome("Analysis", "Samples retained", n = 12)
+
+picture <- autoplot(design, base_size = 10, vgap = 0.5,
+                    fill = "white", outcome_fill = "#E1F0E8")
+picture
+```
+
+`flow_layout(design)` gives box coordinates and connector geometry when
+you need to inspect spacing. Use `theme_studydesignflow()` as a base theme
+if you want to add ggplot annotations. Review the exported figure at the
+size your readers will see. Tight output dimensions can crowd labels.
+
+## Save the picture and written description {#save}
+
+Save the styled plot to preserve the chosen colours and layout. The
+default size follows the diagram's layout. Use PDF for a vector copy or
+PNG when you need an image file. Put a short description in the image's
+alt text and the long description beside the figure or in a linked file.
+
+```{r save-diagram, eval=FALSE}
+flow_save(picture, "sample-flow.pdf")
+flow_save(picture, "sample-flow.png", dpi = 300)
+as.character(flow_describe(design))
+writeLines(flow_long_description(design, "text"), "sample-flow.txt")
+```
+
+Review both descriptions before sharing. Name what each count represents,
+highlight exclusions, and add any context needed to interpret the results.
+Use `flow_long_description(design, "html")` for a structured description
+in a web page.
+
+## Export the steps and methods {#export}
+
+The methods export is editable text. The CSV export is a reporting table
+with one row per main or exclusion box. It records displayed counts, count
+origins and step details. Use a separate one-row-per-step input file for
+`flow_read_sheet()`.
+
+```{r export-preview}
+steps <- flow_export(design, "csv")
+head(steps[c("stage", "label", "n", "n_origin")])
+```
+
+```{r write-exports, eval=FALSE}
+flow_export(design, "csv", file = "sample-flow-steps.csv")
+flow_export(design, "methods", file = "sample-flow-methods.txt")
+fragment <- flow_export(design, "croissant", collection_stages = "Collection")
+```
+
+The Croissant output supplies data-collection fields for dataset metadata.
+Choose the stages with the relevant details. Merge that fragment into your
+dataset's metadata and provide the required namespace context separately.
+Use `flow_example()` to load built-in designs for testing your export
+format before applying it to real data.
+
+```{r verify-export-examples, include=FALSE}
+stopifnot(tail(flow_nodes(design)$n, 1) == "12", nrow(steps) == 4,
+          "rai:dataCollection" %in% names(flow_export(design, "croissant")))
+```

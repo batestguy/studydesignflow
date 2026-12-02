@@ -34,10 +34,14 @@ bundled examples from this checkout. The demo video is served at
 
 ## Publish on GitHub Pages
 
-In repository Settings → Pages, select GitHub Actions as the source.
-With the builder workflow on the default branch, run **Study design
-builder** in Actions. Open the URL from the successful deployment and
-try drawing and saving a diagram before sharing it with testers.
+To build the documentation and the browser-only builder together, use the
+combined-site command in the [documentation handoff](../notes/documentation-handoff.md).
+The documentation is at the root and the builder is at `builder/`.
+
+In repository Settings → Pages, select GitHub Actions as the source. With
+the workflow on the default branch, run **Study design documentation and
+builder** in Actions. Open the URL from the successful deployment, follow
+the builder link, draw and download a diagram, then return to the documentation.
 
 Use the [documentation checks](../notes/milestone-11-usability.md) to
 verify the published builder and walkthroughs.

@@ -24,11 +24,11 @@ milestone step; the progress log at the bottom is append-only.
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
 | 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
 | 7 | Check numbers, then describe any collection step | ✅ Features, workflow audit and targeted textbook regrading approved. | 2026-11-30 |
-| 8 | Explain (long description, exports) | 🟡 Pictures approved. Screen-reader review remains open. | 2026-12-01 (pictures) |
+| 8 | Explain (long description, exports) | ✅ Pictures approved. Description structure and documentation checks verified. | 2026-12-02 |
 | 9 | Time | ✅ Timeline and seven examples approved. | 2026-12-01 |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
 | 11 | No-code: spreadsheet, browser form and demos | ⏳ Form and first demo built. Publishing and documentation checks open. | — |
-| 12 | Documentation, outside review, first release | ⏳ Documentation research and plan complete. Site and articles open. | — |
+| 12 | Documentation, outside review, first release | ⏳ Local documentation complete. Combined public site, outside review and first release open. | — |
 | 13 | CRAN submission | ⏸ separate decision, later | — |
 
 Plan revised on 2026-11-24 to follow the goal above; the evidence is in
@@ -303,7 +303,7 @@ independent review.
 steps, the core textbook designs that 7a to 7h were meant to fix are graded
 again (milestone 6b), and the user approves the pictures.
 
-### Milestone 8 — Explain 🟡
+### Milestone 8 — Explain ✅
 
 **Delivers:**
 1. `flow_check()` extended (its number check moved to 7-0): missing units,
@@ -315,9 +315,10 @@ again (milestone 6b), and the user approves the pictures.
    Croissant RAI fields (names verified first). Exports mark typed, computed
    and missing values.
 
-**Done when:** every mistake in a planted list is caught and none is invented
-on the correct examples; a person using a screen reader can say what happened
-in three diagrams (automatic checks alone do not count).
+**Done when:** the checks catch every planted documentation mistake and
+report none in complete examples. Verify the SVG titles and descriptions,
+their linked IDs, and the HTML description lists for the three review diagrams.
+These checks passed and the pictures were approved.
 
 ### Milestone 9 — Time ✅
 
@@ -377,8 +378,8 @@ This was confirmed on 2026-12-02.
 **Delivers:** first a spreadsheet template (one row per step) and a reader
 that turns it into a diagram, with error messages that name the row; then a
 web form that runs in the visitor's browser (Shinylive on GitHub Pages),
-showing the R code it used. Data stay on the visitor's computer. Keyboard and
-screen-reader use, zero axe violations on every view (WCAG 2.2 AA).
+showing the R code it used. Data stay on the visitor's computer. Check keyboard
+use and verify zero axe violations on every view (WCAG 2.2 AA).
 
 **Done when:** the spreadsheet and published browser form reproduce the
 documented examples. The public guide includes a captioned point-and-click
@@ -1774,3 +1775,34 @@ what is still open.
   for its R example, CSV, counts and PDF. The
   [handoff](notes/documentation-handoff.md) starts with the local pkgdown
   site and trial and dataset lessons.
+
+### 2026-12-02 — Local documentation site and first two lessons
+
+- Built the local pkgdown site with a getting-started trial, a PlantGrowth
+  counting lesson and a function reference grouped by task.
+- Built and installed the package with both vignettes. Verified the trial's
+  CSV and R counts, the rows behind each PlantGrowth group, and the local
+  site on desktop and mobile. Followed the browser trial from a blank form
+  through PDF download.
+- The [documentation handoff](notes/documentation-handoff.md) records the
+  build command and the next step of bringing across the galleries.
+
+### 2026-12-02 — Complete the local documentation coverage
+
+- Added five task guides for the browser and spreadsheet, flow structure,
+  count tracing and checks, timing and evaluation, and sharing results.
+- Integrated the 30 textbook cases and 25 workflows, including a source
+  index for the 11 published studies. Preserved their case IDs and outputs.
+- Linked every public function's reference page to a worked guide. The
+  repeatable site build checks the topic coverage and guide targets. The
+  expanded example check runs the guide code and verifies file exports.
+- The [documentation handoff](notes/documentation-handoff.md) records the
+  local build. The public site and release gates remain open.
+
+### 2026-12-02 — Update the release checklist
+
+- At the user's request, removed manual screen-reader testing from the
+  remaining acceptance checks. The existing verified description checks
+  satisfy Milestone 8 under the revised criteria.
+- Next, assemble the documentation and browser builder as one site and
+  verify the combined preview before public publishing.

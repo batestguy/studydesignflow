@@ -4,6 +4,8 @@
 .Ruserdata
 *.Rproj
 docs/
+/_site/
+/*.mp3
 dev/
 Rplots.pdf
 # 6 MB reference photo: keep out of git (use a downscaled copy if needed)

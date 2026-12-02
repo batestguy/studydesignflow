@@ -1,0 +1,98 @@
+---
+title: "Draw a study in the browser or from a spreadsheet"
+---
+
+Choose the browser for entering steps and previewing a diagram. Choose a
+spreadsheet if you want to keep the steps in an editable table. Use R to
+calculate counts from records, link records by key, draw return arrows, or
+make a timeline or fold grid.
+
+| What you need | Route |
+|---|---|
+| Enter known counts, set count units, and show a split, selection, exclusion, copy, pool or outcome | Browser, spreadsheet or R |
+| Read a diagram description, see the matching R code, or download a PDF from the form | Browser |
+| Keep one row per study step as an editable file | Spreadsheet saved as UTF-8 CSV, read with `flow_read_sheet()` |
+| Compute counts from rows, use structured exclusion reasons, or show overlapping groups | R |
+
+For an example starting from an empty form, use the [100-person trial and
+captioned walkthrough](studydesignflow.html#browser). For help preparing
+your own sheet, start with the [blank CSV template](../media/study-template.csv).
+
+## Edit the two-source review {#editable-review}
+
+This invented review starts with 130 database records and 70 register
+records. It removes 30 duplicate database records. One hundred database
+records and 70 register records then pool into 170 screened records. The
+review excludes 140 and reports 30 included studies.
+
+```{r review-demo, echo=FALSE, fig.width=8.2, fig.height=5.5, fig.alt="The database and register branches combine into 170 screened records. Of these, 140 leave the review and 30 studies are included."}
+library(studydesignflow)
+
+review_file <- system.file("examples", "study-review.csv", package = "studydesignflow")
+review <- flow_read_sheet(review_file)
+plot(review)
+```
+
+```{r open-review-builder, echo=FALSE, results='asis', purl=FALSE}
+if (identical(Sys.getenv("STUDYDESIGNFLOW_WITH_BUILDER"), "true")) {
+  cat('Open the [study design builder](../builder/) to follow along.\n\n')
+} else {
+  cat('Start the local builder with `Rscript --vanilla web/prepare.R serve` ',
+      'from the repository root, then open the ',
+      '[builder preview](http://127.0.0.1:8765).\n\n', sep = '')
+}
+```
+
+1. Select **Try a review**, then **Draw diagram**. Check that **Duplicates**
+   is attached to **Database records** and that **Screened records** shows 170.
+2. In the **Exclude cases** step for **Outside the review scope**, change
+   **Counts** from `140` to `145`. In **Record an outcome**, change **Counts**
+   from `30` to `25`. Select **Draw diagram** again. The new picture has
+   145 out-of-scope records and 25 included studies.
+3. Open **Read the diagram** for the written result, **View R code** to
+   copy the matching R calls, or **Download PDF** to save the new picture.
+
+The change from records to studies reflects the unit supplied for the last
+box in this teaching example. Use source evidence to establish how records
+map to studies in your own review.
+
+## Save the review as a spreadsheet {#spreadsheet}
+
+Open the [matching review CSV](../media/study-review.csv). Keep the header
+row and one row per step. Enter an exact source name in `from` and use `|`
+between multiple labels or counts in one cell. Save your copy as UTF-8 CSV
+and pass that file's path to `flow_read_sheet()`. The code below reads the
+untouched example included with the package.
+
+```{r review-demo, eval=FALSE, purl=FALSE}
+```
+
+In the browser, open the bundled example with **Try a review** or enter
+your custom steps. To read a CSV file, use the R command above.
+
+## Recover from a branch-name error {#fix-error}
+
+In **Try a review**, find the **Pool groups** step. Change **Continue from**
+to `Database records` and redraw. The step reports an error because that
+starting box has already continued to screening. Restore **Continue from**
+to `Screened database records | Screened register records` and redraw.
+The equivalent field in the spreadsheet is `from`.
+
+If you see a number that looks wrong, check the original counts and units.
+The browser draws the counts entered. In R, inspect possible arithmetic
+and missing-count problems with `flow_check()`. See
+[Trace counts, link records and check a design](audit-counts.html#check-counts).
+
+## Choose the right display {#limits}
+
+A flow can show the number of blocks and subplots. Use a field map when
+their physical placement or balance across rows and columns also matters.
+For elapsed time or repeated evaluation windows, use a
+[timeline or fold grid](time-and-evaluation.html). A standard reporting
+template may also call for a particular form, such as a PRISMA 2020
+review diagram or a CONSORT participant-flow diagram.
+
+```{r verify-review-example, include=FALSE}
+stopifnot(identical(flow_nodes(review)$n, c("130", "70", "100", "70", "170", "30")),
+          identical(review$side$n, c("30", "140")))
+```

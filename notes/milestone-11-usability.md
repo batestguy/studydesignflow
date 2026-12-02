@@ -10,8 +10,8 @@ Milestone 11 now uses reproducible documentation and builder checks.
   box counts, count units, and connections with the browser result.
 - Run the published trial and review examples through the browser and
   spreadsheet routes documented for them. Verify the blank, invalid and
-  completed form states. Check keyboard navigation and screen-reader
-  access to the form and diagram description.
+  completed form states. Check keyboard navigation through the form and
+  verify the diagram description is available.
 - Check the video, written steps and code against the published version.
   Review mobile layout and captions, and check accessibility on the
   documented screens. Publish the limits of the spreadsheet and builder.

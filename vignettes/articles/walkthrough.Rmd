@@ -1,0 +1,33 @@
+---
+title: "Watch the studydesignflow walkthrough"
+---
+
+Follow a 100-person trial from a blank form to a PDF. Then edit a two-source
+review, recover from a branch-name error, and see how the spreadsheet and R
+routes fit into the same workflow.
+
+```{r walkthrough-media, echo=FALSE, results='asis', purl=FALSE}
+if (identical(Sys.getenv("STUDYDESIGNFLOW_HAS_WALKTHROUGH"), "true")) {
+  cat('<video controls preload="metadata" width="900" ',
+      'aria-label="Captioned studydesignflow walkthrough" style="max-width: 100%; height: auto;" ',
+      'poster="../media/studydesignflow-walkthrough-poster.png" ',
+      'src="../media/studydesignflow-walkthrough.mp4">',
+      '<track kind="captions" src="../media/studydesignflow-walkthrough.vtt" ',
+      'srclang="en" label="English"></video>\n\n', sep = "")
+  cat('[Download the captioned video](../media/studydesignflow-walkthrough.mp4)\n\n')
+  transcript <- readLines("studydesignflow-walkthrough.md", warn = FALSE, encoding = "UTF-8")
+  if (startsWith(transcript[1L], "# ")) transcript <- transcript[-1L]
+  cat(transcript, sep = "\n")
+} else {
+  cat('Watch the [captioned trial demonstration](studydesignflow.html#browser) ',
+      'to see the blank form through PDF export.\n\n', sep = "")
+}
+```
+
+## Follow along
+
+- [Draw the 100-person trial](studydesignflow.html#browser)
+- [Edit the review and fix a branch-name error](browser-and-spreadsheet.html#editable-review)
+- [Read the matching spreadsheet](browser-and-spreadsheet.html#spreadsheet)
+- [Calculate and trace counts in R](count-plants.html)
+- [Open the study workflow gallery](../examples/workflows/index.html)

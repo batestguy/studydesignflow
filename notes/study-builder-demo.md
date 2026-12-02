@@ -35,7 +35,7 @@ Open a blank form in the browser. For local setup, see the
 
 ## Use the same inputs in a spreadsheet
 
-Open the [matching CSV](study-builder-demo.csv) to see the four steps as
+Open the [matching CSV](../inst/examples/study-builder-demo.csv) to see the four steps as
 spreadsheet rows. Save a copy as UTF-8 CSV after editing. In R, load
 `studydesignflow` and run `flow_read_sheet("study-builder-demo.csv")`
 from the folder containing the file. Use `plot()` to draw the returned
@@ -44,22 +44,6 @@ screening exclusions and losses in both groups.
 
 ## Draw the same trial in R
 
-Install `studydesignflow` first if needed. [Installation instructions](../README.md#install)
-
-Load `studydesignflow` and run the four calls in order. Each call creates
-the same step as its row in the browser form. `from = "Treatment"`
-places the exclusion on the treatment branch. The outcome counts follow
-the Treatment, Control order set by `flow_assign()`.
-
-```r
-library(studydesignflow)
-
-design <- flow_start("Participants", n = "100", stage = "Recruitment",
-                     unit = "participants") |>
-  flow_assign("Allocation", c("Treatment", "Control"), n = c("50", "50")) |>
-  flow_exclude("Lost to follow-up", n = "3", from = "Treatment") |>
-  flow_outcome("Analysis", "Analysed", n = c("47", "50"))
-
-plot(design)
-flow_save(design, "study-design.pdf")
-```
+The [Getting Started lesson](../vignettes/studydesignflow.Rmd) gives the
+matching R code and PDF export. After installing the package with vignettes,
+open the rendered lesson with `vignette("studydesignflow")`.

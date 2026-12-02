@@ -11,9 +11,12 @@
 ^dev$
 ^_pkgdown\.yml$
 ^docs$
+^_site$
 ^pkgdown$
 ^\.Rprofile$
 ^ROADMAP\.md$
 ^CLAUDE\.local\.md$
 ^notes$
 ^web$
+^vignettes/articles$
+^[^/]+\.[Mm][Pp]3$
