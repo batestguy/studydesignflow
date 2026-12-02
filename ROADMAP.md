@@ -1763,3 +1763,14 @@ what is still open.
   translation and a matching spreadsheet. Running the published code and
   reading the CSV produced identical flow objects, with the three losses
   on the treatment branch. Public publishing remains open.
+
+### 2026-12-02 — Documentation standard adopted
+
+- Researched guidance on tutorial design, runnable examples, accessible
+  diagrams and demos, and maintaining documentation. The
+  [documentation standard](notes/documentation-standard.md) gives
+  authoring and review checks for the planned site.
+- Applied the standard to the trial lesson and added a repeatable check
+  for its R example, CSV, counts and PDF. The
+  [handoff](notes/documentation-handoff.md) starts with the local pkgdown
+  site and trial and dataset lessons.

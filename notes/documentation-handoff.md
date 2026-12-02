@@ -3,6 +3,8 @@
 Recorded 2026-12-02. Resume on the `milestone-8-explain` branch. The
 [roadmap](../ROADMAP.md) records milestone status and the
 [documentation plan](documentation-plan.md) defines coverage and checks.
+Apply the [documentation standard](documentation-standard.md) to the
+first two lessons before extending the same approach to the galleries.
 
 ## Start next time
 
@@ -23,7 +25,8 @@ Recorded 2026-12-02. Resume on the `milestone-8-explain` branch. The
   The video, example PDF and source are in [the builder folder](../web/README.md).
 - The trial R example and CSV produced identical flow objects and saved a
   PDF. The exclusion connects to Treatment, and the analysis counts are
-  47 and 50. Start local checks with `git status --short --branch` and
+  47 and 50. Run `Rscript --vanilla notes/check-documentation.R` from the
+  repository root to repeat the check. Start with `git status --short --branch` and
   `git diff --check`. Ten pre-existing SVG reference deletions in the
   working copy were excluded from the builder and documentation work.
 - The five-person drawing requirement was removed at the user's request.

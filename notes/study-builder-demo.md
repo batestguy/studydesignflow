@@ -4,6 +4,17 @@ This walkthrough starts with 100 participants, assigns 50 to treatment
 and 50 to control, and shows three participants lost from the treatment
 group before analysis.
 
+The finished diagram has a 100-person starting box, two 50-person
+branches, and a side box for three losses connected to Treatment.
+The two analysis boxes show 47 in Treatment and 50 in Control.
+[View the finished PDF](../web/media/example-study-design.pdf) ·
+[Watch the captioned demo](../web/media/study-builder-demo.mp4)
+
+## Use the browser builder
+
+Open a blank form in the browser. For local setup, see the
+[builder instructions](../web/README.md).
+
 | Step | Step type | Stage name | Box labels | Counts | Other fields |
 |---|---|---|---|---|---|
 | 1 | Starting group | Recruitment | Participants | 100 | Set **Count units** to participants |
@@ -32,6 +43,8 @@ design. **Try a trial** in the browser loads a different example with
 screening exclusions and losses in both groups.
 
 ## Draw the same trial in R
+
+Install `studydesignflow` first if needed. [Installation instructions](../README.md#install)
 
 Load `studydesignflow` and run the four calls in order. Each call creates
 the same step as its row in the browser form. `from = "Treatment"`

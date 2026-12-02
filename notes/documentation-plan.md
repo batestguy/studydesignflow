@@ -4,6 +4,8 @@ Help readers identify their design, see what a correct diagram looks
 like, and reproduce it. Start with a trial that works in the browser,
 spreadsheet and R. Use textbook datasets to teach design ideas, then
 use published studies to teach what to draw and how to trace the counts.
+Use the [documentation standard](documentation-standard.md) to write and
+review each page.
 
 ## What to borrow from other packages
 
