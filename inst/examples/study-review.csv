@@ -1,0 +1,8 @@
+step,stage,labels,n,from,unit,kind
+start,Identification,Database records | Register records,130 | 70,,records,data
+exclude,,Duplicates,30,Database records,,data
+select,Database screening,Screened database records,100,Database records,,data
+select,Register screening,Screened register records,70,Register records,,data
+pool,Combined screening,Screened records,170,Screened database records | Screened register records,,data
+exclude,,Outside the review scope,140,Screened records,,data
+outcome,Inclusion,Included studies,30,,studies,data

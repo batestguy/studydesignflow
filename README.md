@@ -62,6 +62,30 @@ flow_save(design, "design.pdf")    # save at its natural size
 flow_describe(design)              # plain-language description
 ```
 
+## Start from a spreadsheet
+
+Open the [blank template](inst/examples/study-template.csv) or copy the
+[trial](inst/examples/study-trial.csv) or
+[review](inst/examples/study-review.csv) example. Use one row per step,
+starting with `start`. Separate multiple labels or counts in a cell with
+`|`, as in `Treatment | Control` and `50 | 50`. Save as UTF-8 CSV.
+
+```r
+library(studydesignflow)
+design <- flow_read_sheet("my-study.csv")
+plot(design)
+```
+
+If a step cannot be read, the message gives the row to fix. See
+`?flow_read_sheet` for supported steps and columns.
+
+## Build a diagram in a browser
+
+The study design builder has fields for adding steps, drawing the diagram,
+reading its description, downloading a PDF, and viewing the R code.
+See the [browser build instructions](web/README.md) for local preview and
+publishing.
+
 ## Several starting streams and pools
 
 Give `flow_start()` several labels to start several columns side by side,

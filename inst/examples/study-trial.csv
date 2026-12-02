@@ -1,0 +1,7 @@
+step,stage,labels,n,from,unit,note,method,kind
+start,Recruitment,Assessed for eligibility,120,,participants,,,
+exclude,,Ineligible,20,,,Did not meet eligibility criteria,,
+assign,Allocation,Treatment | Control,50 | 50,,,,random allocation,physical
+exclude,,Lost to follow-up,3,Treatment,,,,
+exclude,,Lost to follow-up,5,Control,,,,
+outcome,Analysis,Analysed,47 | 45,,,,,data

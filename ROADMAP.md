@@ -27,7 +27,7 @@ milestone step; the progress log at the bottom is append-only.
 | 8 | Explain (long description, exports) | 🟡 Pictures approved. Screen-reader review remains open. | 2026-12-01 (pictures) |
 | 9 | Time | ✅ Timeline and seven examples approved. | 2026-12-01 |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
-| 11 | No-code: spreadsheet, then web form | ⬜ | — |
+| 11 | No-code: spreadsheet, then web form | ⏳ Browser form built. Publishing and participant review open. | — |
 | 12 | Documentation, outside review, first release | ⬜ | — |
 | 13 | CRAN submission | ⏸ separate decision, later | — |
 
@@ -372,7 +372,7 @@ papers the user approves from a shortlist.
 **Done when:** all 25 have a result and the user has seen each picture.
 This was confirmed on 2026-12-02.
 
-### Milestone 11 — No-code ⬜ (needs D2)
+### Milestone 11 — No-code ⏳
 
 **Delivers:** first a spreadsheet template (one row per step) and a reader
 that turns it into a diagram, with error messages that name the row; then a
@@ -382,6 +382,12 @@ screen-reader use, zero axe violations on every view (WCAG 2.2 AA).
 
 **Done when:** five people who do not code each draw their own study unaided;
 what stopped them is written down and fixed or listed.
+
+The spreadsheet phase uses UTF-8 CSV, with a blank template and examples
+for a trial and a systematic review. The browser form uses the same flow
+functions and shows the exact R calls. See the
+[preview and publishing instructions](web/README.md) and
+[participant review](notes/milestone-11-usability.md).
 
 ### Milestone 12 — Documentation, outside review, first release ⬜
 
@@ -1692,3 +1698,48 @@ what is still open.
 - The user confirmed they had seen the other 20 gallery figures.
   All 25 workflows passed the applicable checks, including 11 redrawn
   from approved, openly licensed papers. This closes milestone 10b.
+
+### 2026-12-02 — Milestone 11 spreadsheet reader built
+
+- The user gave the go-ahead to start Milestone 11. Added a one-row-per-step
+  CSV template and completed trial and review examples. CSV works with
+  spreadsheet editors and the existing R dependencies.
+- `flow_read_sheet()` reads typed counts as text, calls the existing flow
+  functions, and identifies rows with invalid steps or cells. The package
+  help lists supported columns and operations.
+- Rendered and inspected the trial and review examples. The count checks
+  found zero problems and zero notes across both designs. The browser form
+  and the five-person usability review remain open.
+- The full package test suite passed in a clean copy with the tracked SVG
+  references present. Built and installed the package, then confirmed the
+  installed reader could load and plot both bundled examples.
+
+### 2026-12-02 — Milestone 11 browser form built
+
+- Built the form with editable study steps, two bundled examples, a diagram,
+  structured descriptions, PDF download, and the R code used. The app and
+  spreadsheet use the same step compiler. Its 20 focused tests pass.
+- Checked the local Shiny preview in Chromium at desktop and phone widths.
+  Verified keyboard focus, step errors, both drawings, description and code
+  access, and PDF download. Axe found zero violations in the empty, error,
+  completed trial, and completed mobile review views.
+- Exported the static Shinylive app and tested it in Chromium. The build
+  expands WebR filesystem images to work around a startup failure observed
+  with compressed images. The form drew again after browser networking
+  was disabled. The final diagram preview renders at the diagram's natural
+  size and scales to the viewport. Axe found zero violations in the static
+  page, empty, error, trial, and mobile review states checked.
+- Added the GitHub Pages workflow. Pages is disabled and the saved GitHub
+  command-line login is invalid. Publishing and five unaided participant
+  sessions remain open. The participant task and results sheet are ready.
+
+### 2026-12-02 — Builder demo approved
+
+- The user approved the captioned [browser demo](web/media/study-builder-demo.mp4).
+  It builds a trial from a blank form and saves the diagram as PDF. The
+  [written walkthrough](notes/study-builder-demo.md) lists the same inputs.
+- Verified GitHub access as `batestguy` before committing the builder and
+  demo on the current development branch.
+- The next Milestone 11 work is to publish the builder and complete the five
+  independent sessions. Milestone 12 covers documentation, outside review,
+  and the first release.
