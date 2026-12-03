@@ -11,7 +11,9 @@ Use this R example when your data has one row per item you want to count.
 `datasets::PlantGrowth` comes with R and records the dried weight and
 treatment group of each plant.
 
-```{r plant-design, echo=FALSE, fig.width=6.4, fig.height=3.3, fig.alt="Thirty plants split into the ctrl, trt1 and trt2 groups. Each group has ten plants and its dried plant weights were measured."}
+## PlantGrowth code and diagram {#plant-example}
+
+```{r plant-design, fig.width=6.4, fig.height=3.3, fig.alt="Thirty plants split into the ctrl, trt1 and trt2 groups. Each group has ten plants and its dried plant weights were measured."}
 library(studydesignflow)
 
 plants <- datasets::PlantGrowth
@@ -34,9 +36,6 @@ makes `flow_split()` use the recorded group for each row and count the
 rows in each group. The dataset help (`?datasets::PlantGrowth`) gives the
 groups and measurements. The diagram describes those recorded groups.
 `join = FALSE` keeps one measurement box per group.
-
-```{r plant-design, eval=FALSE, purl=FALSE}
-```
 
 ## Check the counts against the rows
 

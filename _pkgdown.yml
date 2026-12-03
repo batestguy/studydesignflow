@@ -1,5 +1,9 @@
+url: https://batestguy.github.io/studydesignflow/
+
 template:
   bootstrap: 5
+  bslib:
+    primary: "#176257"
 
 home:
   sidebar: false

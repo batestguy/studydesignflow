@@ -1,36 +1,54 @@
-# studydesignflow
+<section class="study-hero" aria-labelledby="study-title">
+<div class="study-hero-copy">
+<p class="study-byline">An R package by <a href="https://github.com/batestguy">Jerry Bannister</a></p>
+<h1 id="study-title">Draw the path<br class="study-title-break"> through a study.</h1>
+<p class="study-intro">Show where participants, samples, and records go. Use counts you already know or calculate them from your data.</p>
+<div class="study-actions">
+<a class="study-primary" href="articles/studydesignflow.html">Draw your first diagram <span aria-hidden="true">&rarr;</span></a>
+<a href="articles/walkthrough.html">Watch the walkthrough</a>
+</div>
+</div>
+<figure class="study-figure">
+<figcaption>Worked example <span>100-person trial</span></figcaption>
+<img src="articles/studydesignflow_files/figure-html/trial-design-1.png" alt="100 participants split evenly into Treatment and Control. Three are lost from Treatment. Analysis includes 47 in Treatment and 50 in Control." width="614" height="384">
+</figure>
+</section>
 
-Draw how participants, samples or records move through a study. Enter counts
-you already know or calculate them from your data. Save the result as a PDF
-or image and generate a written description of the diagram.
+## Run the trial in R {#trial-in-r}
 
-## Start here
+Start with 100 participants, assign 50 to each group, and record the three
+losses on Treatment. The order of the final counts matches the order of
+the assigned groups.
 
-- [Get started with a trial diagram](articles/studydesignflow.html) follows
-  100 participants through assignment and analysis using the browser,
-  a spreadsheet or R.
-- [Count plants from data](articles/count-plants.html) uses a dataset that
-  comes with R and shows how to trace a box's count back to its rows.
-- [Watch the walkthrough](articles/walkthrough.html) follows the trial,
-  an editable review and five worked R examples with their diagrams.
+~~~r
+library(studydesignflow)
+
+design <- flow_start("Participants", n = "100", stage = "Recruitment",
+                     unit = "participants") |>
+  flow_assign("Allocation", c("Treatment", "Control"), n = c("50", "50")) |>
+  flow_exclude("Lost to follow-up", n = "3", from = "Treatment") |>
+  flow_outcome("Analysis", "Analysed", n = c("47", "50"))
+
+plot(design)
+~~~
+
+<p class="study-follow">Follow the <a href="articles/studydesignflow.html#r">full R lesson</a> for setup and export, or draw the same trial <a href="articles/studydesignflow.html#browser">in the browser</a> or <a href="articles/studydesignflow.html#spreadsheet">from a spreadsheet</a>.</p>
 
 ## Find a guide
 
-- [Browser and spreadsheet](articles/browser-and-spreadsheet.html) includes
-  an editable two-source review and shows how to recover from a branch error.
-- [Connect branches and show repeated steps](articles/build-flows.html)
-  covers exclusions, copies and pooling.
-- [Trace, link and check counts](articles/audit-counts.html) covers repeated
-  records, exact-key linkage, planned counts and count checks.
-- [Show timing and evaluation splits](articles/time-and-evaluation.html)
-  covers timelines, train-test splits, fold grids and forecast gaps.
-- [Style, describe and export](articles/share-diagrams.html) covers figures,
-  accessible descriptions, step tables and methods text.
+<div class="study-index">
+<div><a href="articles/browser-and-spreadsheet.html">Browser and spreadsheet</a><p>Edit a two-source review and fix a branch error.</p></div>
+<div><a href="articles/count-plants.html">Count plants from data</a><p>Trace each box back to rows in a built-in R dataset.</p></div>
+<div><a href="articles/build-flows.html">Connect branches</a><p>Draw exclusions, repeats and pooled groups.</p></div>
+<div><a href="articles/audit-counts.html">Trace, link and check counts</a><p>Reconcile planned and actual counts and link records by key.</p></div>
+<div><a href="articles/time-and-evaluation.html">Show timing and evaluation</a><p>Draw study phases, fold grids and forecast gaps.</p></div>
+<div><a href="articles/share-diagrams.html">Style, describe and export</a><p>Prepare figures, descriptions and methods for sharing.</p></div>
+</div>
 
 ## Find a design like yours
 
-- [Textbook study designs](examples/textbook/index.html) contains 30 worked
-  examples with named datasets, explanations, diagrams and R code.
-- [Study workflow gallery](examples/workflows/index.html) contains 25 cases,
-  including 11 published studies with citations and count sources.
-- [Function reference](reference/index.html) lists functions by task.
+<div class="study-index study-collections">
+<div><a href="examples/textbook/index.html">Textbook study designs</a><p>30 worked examples with named datasets, diagrams and R scripts.</p></div>
+<div><a href="examples/workflows/index.html">Study workflow gallery</a><p>25 worked cases, including 11 published studies with count sources.</p></div>
+<div><a href="reference/index.html">Function reference</a><p>Look up arguments and examples by task.</p></div>
+</div>

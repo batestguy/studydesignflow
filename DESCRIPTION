@@ -17,6 +17,8 @@ Description: Build study-design flow diagrams (sampling, clustering,
     Every diagram also has a plain-language written description for use as
     alternative text.
 License: MIT + file LICENSE
+URL: https://batestguy.github.io/studydesignflow/,
+    https://github.com/batestguy/studydesignflow
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:

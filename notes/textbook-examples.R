@@ -93,18 +93,17 @@ evaluate_example <- function(example) {
   description <- flow_long_description(x, "html")
   stopifnot(file.exists(file.path(output, png)), nzchar(summary), nzchar(description))
   dataset_package <- sub("::.*", "", design$data)
-  visible_code <- c(
+  script_lines <- c(
+    paste0("# ", design$design),
+    paste0("# Requires studydesignflow and the ", dataset_package, " package."),
+    paste0("# Run this script to save ", id, ".png to the working directory."),
+    "library(studydesignflow)", "", loader, "",
     "diagram <- {",
     ifelse(nzchar(example$lines), paste0("  ", example$lines), ""),
     "}", "",
     paste0('flow_save(autoplot(diagram), "', id, '.png", dpi = 135)')
   )
-  write_utf8(c(
-    paste0("# ", design$design),
-    paste0("# Requires studydesignflow and the ", dataset_package, " package."),
-    paste0("# Run this script to save ", id, ".png to the working directory."),
-    "library(studydesignflow)", "", loader, "", visible_code
-  ), file.path(output, script))
+  write_utf8(script_lines, file.path(output, script))
   cat(id, design$data, "rendered\n")
   c(paste0('<article id="', id, '"><h3>', escape(design$design), '</h3>'),
     paste0("<p>", escape(example$summary), "</p>"),
@@ -115,12 +114,15 @@ evaluate_example <- function(example) {
       paste0("<div><dt>Source limits</dt><dd>", escape(key$open), "</dd></div>")
     },
     '</dl>',
-    paste0('<p><a href="', script, '" download>Download the R script for ', id, '</a></p>'),
-    '<details class="code"><summary>R code</summary><pre><code>',
-    escape(visible_code), '</code></pre></details>',
     paste0('<figure><a href="', png, '" aria-label="Open full-size figure for ', escape(design$design),
            '"><img src="', png, '" alt="', escape(summary), '" loading="lazy"></a></figure>'),
     '<details><summary>Written description</summary>', description, '</details>',
+    '<h4>R code</h4>',
+    '<div class="docs-code-panel">',
+    paste0('<pre class="docs-code" tabindex="0"><code class="language-r">',
+           paste(escape(script_lines), collapse = "\n"), '\n</code></pre>'),
+    '</div>',
+    paste0('<p><a href="', script, '" download>Download the R script for ', id, '</a></p>'),
     '</article>')
 }
 sections <- lapply(examples, evaluate_example)
@@ -171,12 +173,14 @@ nav_items <- unlist(lapply(families, function(family) {
 limits_title <- if (include_audit) "Diagram limits and audit" else "Diagram limits"
 html <- c('<!doctype html>', '<html lang="en"><head><meta charset="utf-8">',
           '<meta name="viewport" content="width=device-width, initial-scale=1">',
-          '<title>Textbook study designs | studydesignflow</title><style>', css, '</style></head><body><main>',
+          '<title>Textbook study designs | studydesignflow</title><style>', css, '</style>',
+          if (!include_audit) c('<link rel="stylesheet" href="../../extra.css">',
+                                '<script src="../../extra.js" defer></script>'),
+          '</head><body class="docs-gallery"><main>',
           if (!include_audit) '<p><a href="../../index.html">studydesignflow documentation</a></p>',
           '<h1>Textbook study designs</h1>',
           '<p>R examples for showing how observations were sampled, assigned, grouped or measured.</p>',
-          '<p>Install <code>studydesignflow</code> and the example&rsquo;s dataset package. Run the downloaded R script to save the figure shown, or load <code>studydesignflow</code> and run the helper below before copying the example code.</p>',
-          '<details><summary>Data-loading helper</summary><pre><code>', escape(loader), '</code></pre></details>',
+          '<p>Install <code>studydesignflow</code> and the example&rsquo;s dataset package. Run the code shown below each figure to save its PNG.</p>',
           '<nav aria-label="Contents"><strong>Contents</strong><ul>', nav_items,
           paste0('<li>', section_link("limits", limits_title), '</li>'), '</ul></nav>',
           topics,

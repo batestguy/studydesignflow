@@ -614,11 +614,18 @@ render_case <- function(case) {
   lines <- as.character(attr(case$example, "srcref"))
   doi_url <- if (!is.null(case$doi)) paste0("https://doi.org/", case$doi)
   citation <- if (!is.null(doi_url)) c(paste("#", case$source), paste("#", doi_url), "")
-  lines <- c("library(studydesignflow)", "", citation, sub("^      ", "", lines[-c(1L, length(lines))]))
+  example_lines <- sub("^      ", "", lines[-c(1L, length(lines))])
   png <- paste0(case$id, ".png")
   code <- paste0(case$id, ".R")
   description <- paste0(case$id, ".txt")
-  x <- eval(parse(text = lines[-1L]), envir = new.env(parent = globalenv()))
+  script_lines <- c(
+    "library(studydesignflow)", "", citation,
+    "diagram <- {",
+    ifelse(nzchar(example_lines), paste0("  ", example_lines), ""),
+    "}", "",
+    paste0('flow_save(autoplot(diagram), "', png, '", dpi = 140)')
+  )
+  x <- eval(parse(text = example_lines), envir = new.env(parent = globalenv()))
   stopifnot(identical(x, case$example()))
   plot <- autoplot(x)
   if (inherits(x, "studydesignflow_timeline")) {
@@ -627,7 +634,7 @@ render_case <- function(case) {
     check_flow_diagram(x)
   }
   flow_save(plot, file.path(output, png), dpi = 140)
-  write_utf8(lines, code)
+  write_utf8(script_lines, code)
   write_utf8(flow_long_description(x, "text"), description)
   stopifnot(all(file.info(file.path(output, c(png, code, description)))$size > 0))
   message(case$id, " passed")
@@ -646,8 +653,12 @@ render_case <- function(case) {
            '" loading="lazy"></a></figure>'),
     '<details><summary>Written description</summary>', flow_long_description(x, "html"),
     paste0('<p><a href="', description, '">Open plain-text description</a></p></details>'),
-    '<details><summary>R code</summary><pre><code>', escape(lines), '</code></pre>',
-    paste0('<p><a href="', code, '" download>Download R script</a></p></details>'),
+    '<h4>R code</h4>',
+    '<div class="docs-code-panel">',
+    paste0('<pre class="docs-code" tabindex="0"><code class="language-r">',
+           paste(escape(script_lines), collapse = "\n"), '\n</code></pre>'),
+    '</div>',
+    paste0('<p><a href="', code, '" download>Download R script</a></p>'),
     evidence,
     "</article>")
 }
@@ -687,7 +698,10 @@ page <- function(title, body) c(
   "table{border-collapse:collapse;margin:1rem 0}th,td{padding:.6rem;border:1px solid #d1dce6;text-align:left;vertical-align:top}",
   "th,td,.facts dd{overflow-wrap:anywhere}",
   "@media(max-width:38rem){nav>ul{columns:1}}",
-  "</style></head><body><main>",
+  "</style>",
+  if (site_mode) c('<link rel="stylesheet" href="../../extra.css">',
+                   '<script src="../../extra.js" defer></script>'),
+  '</head><body class="docs-gallery"><main>',
   body, "</main></body></html>"
 )
 

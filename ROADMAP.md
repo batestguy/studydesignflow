@@ -1815,3 +1815,12 @@ what is still open.
 - The trial guide links to the unified walkthrough and keeps the example
   PDF and written instructions. The short demo stays in the repository
   archive and is excluded from the site build.
+
+### 2026-12-03 — Redesign the documentation and expose R code
+
+- Built a homepage around Jerry Bannister's worked trial, with the rendered
+  diagram, runnable code, walkthrough and links to the guides.
+- Made lesson examples visible alongside their results. All 55 gallery
+  examples display complete scripts and keep their R downloads.
+- Checked code visibility, keyboard copying and phone layout in the browser.
+  Ran the lesson checks and all 55 downloaded gallery scripts.

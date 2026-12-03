@@ -11,7 +11,9 @@ Draw a trial that starts with 100 participants. Half are assigned to
 Treatment and half to Control. Before analysis, three participants are lost
 from Treatment.
 
-```{r trial-design, echo=FALSE, fig.width=6.4, fig.height=4, fig.alt="Trial flow from 100 participants to two groups of 50. Three leave Treatment. Analysis keeps 47 in Treatment and 50 in Control."}
+## Trial code and diagram {#trial-example}
+
+```{r trial-design, fig.width=6.4, fig.height=4, fig.alt="Trial flow from 100 participants to two groups of 50. Three leave Treatment. Analysis keeps 47 in Treatment and 50 in Control."}
 library(studydesignflow)
 
 design <- flow_start("Participants", n = "100", stage = "Recruitment",
@@ -94,14 +96,17 @@ For the exclusion row, use the exact box label `Treatment` in `from`.
 
 ## R
 
-If you need to install the package from this checkout, run
-`install.packages("remotes")` and then `remotes::install_local(".")` from
-the repository root. Then run the example below. `from = "Treatment"`
+If you need to install the package from a checkout of the repository, run
+the commands below from its root.
+
+```{r install-package, eval=FALSE, purl=FALSE}
+install.packages("remotes")
+remotes::install_local(".")
+```
+
+Then run the [trial code](#trial-example). The argument `from = "Treatment"`
 attaches the exclusion to that branch. The two analysis counts follow
 the order set by `flow_assign()`.
-
-```{r trial-design, eval=FALSE, purl=FALSE}
-```
 
 Save the design at its natural size. This writes to your working folder.
 

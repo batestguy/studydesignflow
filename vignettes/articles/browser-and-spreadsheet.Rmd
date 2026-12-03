@@ -25,7 +25,7 @@ records. It removes 30 duplicate database records. One hundred database
 records and 70 register records then pool into 170 screened records. The
 review excludes 140 and reports 30 included studies.
 
-```{r review-demo, echo=FALSE, fig.width=8.2, fig.height=5.5, fig.alt="The database and register branches combine into 170 screened records. Of these, 140 leave the review and 30 studies are included."}
+```{r review-demo, fig.width=8.2, fig.height=5.5, fig.alt="The database and register branches combine into 170 screened records. Of these, 140 leave the review and 30 studies are included."}
 library(studydesignflow)
 
 review_file <- system.file("examples", "study-review.csv", package = "studydesignflow")
@@ -61,10 +61,15 @@ map to studies in your own review.
 Open the [matching review CSV](../media/study-review.csv). Keep the header
 row and one row per step. Enter an exact source name in `from` and use `|`
 between multiple labels or counts in one cell. Save your copy as UTF-8 CSV
-and pass that file's path to `flow_read_sheet()`. The code below reads the
-untouched example included with the package.
+and pass that file's path to `flow_read_sheet()`. The [example above](#editable-review)
+reads the copy included with the package. To read your saved file, use its
+path in the command below.
 
-```{r review-demo, eval=FALSE, purl=FALSE}
+```{r review-saved-file, eval=FALSE, purl=FALSE}
+library(studydesignflow)
+
+review <- flow_read_sheet("study-review.csv")
+plot(review)
 ```
 
 In the browser, open the bundled example with **Try a review** or enter
