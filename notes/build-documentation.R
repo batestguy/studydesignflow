@@ -28,6 +28,32 @@ link_reference <- function(destination, topics, exports) {
   }
 }
 
+add_home_walkthrough <- function(destination) {
+  path <- file.path(destination, "index.html")
+  page <- xml2::read_html(path)
+  player <- xml2::xml_find_first(page, "//*[@id='study-watch-player']")
+  transcript <- xml2::xml_find_first(page, "//*[@id='study-watch-transcript']")
+  stopifnot(!inherits(player, "xml_missing"), !inherits(transcript, "xml_missing"))
+  xml2::xml_set_attr(transcript, "href", "articles/walkthrough.html#transcript")
+  xml2::xml_set_text(transcript, "Read the transcript and chapter list")
+  xml2::xml_remove(xml2::xml_children(player))
+  video <- xml2::xml_add_child(
+    player, "video",
+    controls = "controls", preload = "none", width = "800", height = "450",
+    poster = "media/studydesignflow-walkthrough-poster.png",
+    src = "media/studydesignflow-walkthrough.mp4",
+    `aria-label` = "Captioned studydesignflow walkthrough"
+  )
+  xml2::xml_add_child(
+    video, "track", kind = "captions", srclang = "en", label = "English",
+    src = "media/studydesignflow-walkthrough.vtt"
+  )
+  xml2::xml_add_child(
+    video, "a", "Download the walkthrough", href = "media/studydesignflow-walkthrough.mp4"
+  )
+  xml2::write_html(page, path)
+}
+
 build_documentation <- function(args = commandArgs(TRUE)) {
   project <- getwd()
   with_builder <- "--with-builder" %in% args
@@ -87,10 +113,13 @@ build_documentation <- function(args = commandArgs(TRUE)) {
   media_dir <- file.path(destination, "media")
   dir.create(media_dir, recursive = TRUE, showWarnings = FALSE)
   stopifnot(all(file.copy(file.path(project, media), media_dir, overwrite = TRUE)))
+  if (has_walkthrough) add_home_walkthrough(destination)
 
   topics <- utils::read.csv("notes/documentation-topics.csv", encoding = "UTF-8")
   exports <- grep("^export\\(", readLines("NAMESPACE"), value = TRUE)
   link_reference(destination, topics, sub("^export\\((.*)\\)$", "\\1", exports))
+  source("notes/reference-diagrams.R", local = TRUE)
+  add_reference_diagrams(destination)
 
   if (with_builder) {
     builder <- c("web/prepare.R", "export", file.path(destination, "builder"),

@@ -5,7 +5,7 @@
 <p class="study-intro">Show where participants, samples, and records go. Use counts you already know or calculate them from your data.</p>
 <div class="study-actions">
 <a class="study-primary" href="articles/studydesignflow.html">Draw your first diagram <span aria-hidden="true">&rarr;</span></a>
-<a href="articles/walkthrough.html">Watch the walkthrough</a>
+<a href="#watch-walkthrough">Watch the walkthrough</a>
 </div>
 </div>
 <figure class="study-figure">
@@ -33,6 +33,16 @@ plot(design)
 ~~~
 
 <p class="study-follow">Follow the <a href="articles/studydesignflow.html#r">full R lesson</a> for setup and export, or draw the same trial <a href="articles/studydesignflow.html#browser">in the browser</a> or <a href="articles/studydesignflow.html#spreadsheet">from a spreadsheet</a>.</p>
+
+<section class="study-watch" aria-labelledby="watch-walkthrough">
+<div class="study-watch-copy">
+<p class="study-watch-time">3 min 53 sec</p>
+<h2 id="watch-walkthrough">Watch the walkthrough</h2>
+<p>Draw the trial, edit a two-source review, and see five complete R examples with their diagrams.</p>
+<p><a id="study-watch-transcript" href="articles/walkthrough.html">Read the written walkthrough</a></p>
+</div>
+<div id="study-watch-player" class="study-watch-player"></div>
+</section>
 
 ## Find a guide
 

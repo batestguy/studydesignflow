@@ -68,11 +68,12 @@ When the reader needs a count of sampled clusters, give the number and
 sampling method. This example keeps 4 of 20 schools. The next step counts
 120 surveyed pupils. The school and pupil counts refer to different units.
 
-```{r clusters}
+```{r clusters, fig.width=7.7, fig.height=3.5, fig.alt="Four schools are selected from a sampling frame of 20 schools. Within the selected schools, 120 pupils are surveyed."}
 survey <- flow_start("Schools in sampling frame", n = 20, unit = "schools") |>
   flow_cluster("School sampling", 4, method = "Simple random sampling",
                summary = "{k} schools selected") |>
   flow_select("Within sampled schools", "Pupils surveyed", n = 120, unit = "pupils")
+plot(survey)
 flow_describe(survey)
 ```
 

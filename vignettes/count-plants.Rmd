@@ -40,8 +40,9 @@ groups and measurements. The diagram describes those recorded groups.
 ## Check the counts against the rows
 
 `flow_nodes()` shows the box labels and displayed counts. `flow_data()`
-returns the original rows behind a box. The control box should have ten
-rows, each with `group` equal to `ctrl`.
+returns the original rows behind a box. The control box in the
+[PlantGrowth diagram](#plant-example) should have ten rows, each with
+`group` equal to `ctrl`.
 
 ```{r plant-check}
 flow_nodes(design)[c("stage", "label", "n")]

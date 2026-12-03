@@ -25,12 +25,12 @@ records. It removes 30 duplicate database records. One hundred database
 records and 70 register records then pool into 170 screened records. The
 review excludes 140 and reports 30 included studies.
 
-```{r review-demo, fig.width=8.2, fig.height=5.5, fig.alt="The database and register branches combine into 170 screened records. Of these, 140 leave the review and 30 studies are included."}
+```{r review-demo, fig.width=9, fig.height=5.5, fig.alt="The database and register branches combine into 170 screened records. Of these, 140 leave the review and 30 studies are included."}
 library(studydesignflow)
 
 review_file <- system.file("examples", "study-review.csv", package = "studydesignflow")
 review <- flow_read_sheet(review_file)
-plot(review)
+plot(review, pad_x = 0.2)
 ```
 
 ```{r open-review-builder, echo=FALSE, results='asis', purl=FALSE}
@@ -52,6 +52,15 @@ if (identical(Sys.getenv("STUDYDESIGNFLOW_WITH_BUILDER"), "true")) {
 3. Open **Read the diagram** for the written result, **View R code** to
    copy the matching R calls, or **Download PDF** to save the new picture.
 
+The same count changes in R give this result.
+
+```{r review-edited, fig.width=9, fig.height=5.5, fig.alt="The edited review has 170 screened records. The side box shows 145 out-of-scope records, and the final box shows 25 included studies."}
+edited_review <- review |>
+  flow_edit("Outside the review scope", n = 145, excluded = TRUE) |>
+  flow_edit("Included studies", n = 25)
+plot(edited_review, pad_x = 0.2)
+```
+
 The change from records to studies reflects the unit supplied for the last
 box in this teaching example. Use source evidence to establish how records
 map to studies in your own review.
@@ -61,15 +70,14 @@ map to studies in your own review.
 Open the [matching review CSV](../media/study-review.csv). Keep the header
 row and one row per step. Enter an exact source name in `from` and use `|`
 between multiple labels or counts in one cell. Save your copy as UTF-8 CSV
-and pass that file's path to `flow_read_sheet()`. The [example above](#editable-review)
-reads the copy included with the package. To read your saved file, use its
-path in the command below.
+and pass that file's path to `flow_read_sheet()`. The command below uses
+your saved file to reproduce the [original review diagram](#editable-review).
 
 ```{r review-saved-file, eval=FALSE, purl=FALSE}
 library(studydesignflow)
 
 review <- flow_read_sheet("study-review.csv")
-plot(review)
+plot(review, pad_x = 0.2)
 ```
 
 In the browser, open the bundled example with **Try a review** or enter
@@ -81,6 +89,7 @@ In **Try a review**, find the **Pool groups** step. Change **Continue from**
 to `Database records` and redraw. The step reports an error because that
 starting box has already continued to screening. Restore **Continue from**
 to `Screened database records | Screened register records` and redraw.
+The [original review diagram](#editable-review) shows the restored branches.
 The equivalent field in the spreadsheet is `from`.
 
 If you see a number that looks wrong, check the original counts and units.
@@ -99,5 +108,7 @@ review diagram or a CONSORT participant-flow diagram.
 
 ```{r verify-review-example, include=FALSE}
 stopifnot(identical(flow_nodes(review)$n, c("130", "70", "100", "70", "170", "30")),
-          identical(review$side$n, c("30", "140")))
+          identical(review$side$n, c("30", "140")),
+          tail(flow_nodes(edited_review)$n, 1) == "25",
+          identical(edited_review$side$n, c("30", "145")))
 ```

@@ -35,7 +35,7 @@ size your readers will see. Tight output dimensions can crowd labels.
 
 ## Save the picture and written description {#save}
 
-Save the styled plot to preserve the chosen colours and layout. The
+Save the [styled plot](#style) to preserve the chosen colours and layout. The
 default size follows the diagram's layout. Use PDF for a vector copy or
 PNG when you need an image file. Put a short description in the image's
 alt text and the long description beside the figure or in a linked file.
@@ -56,8 +56,9 @@ in a web page.
 
 The methods export is editable text. The CSV export is a reporting table
 with one row per main or exclusion box. It records displayed counts, count
-origins and step details. Use a separate one-row-per-step input file for
-`flow_read_sheet()`.
+origins and step details. The preview shows the rows for the
+[sample quality-check diagram](#style). Use a separate one-row-per-step
+input file for `flow_read_sheet()`.
 
 ```{r export-preview}
 steps <- flow_export(design, "csv")

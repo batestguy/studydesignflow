@@ -1824,3 +1824,11 @@ what is still open.
   examples display complete scripts and keep their R downloads.
 - Checked code visibility, keyboard copying and phone layout in the browser.
   Ran the lesson checks and all 55 downloaded gallery scripts.
+
+### 2026-12-03 — Show example diagrams and embed the walkthrough
+
+- Embedded the captioned walkthrough on the documentation home page and
+  linked to its transcript and chapters.
+- Added figures for the distinct study designs in the guides and for the
+  rendered designs in the function reference examples. Inspection and
+  export examples point to or show the design they use.

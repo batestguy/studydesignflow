@@ -79,8 +79,9 @@ if (identical(Sys.getenv("IN_PKGDOWN"), "true")) {
 ```
 
 The CSV has one row per step. The code below opens the copy included with
-the package. To edit it, open the file in a spreadsheet, save your own copy
-as UTF-8 CSV and pass its path to `flow_read_sheet()`.
+the package and draws the [trial diagram](#trial-example). To edit it,
+open the file in a spreadsheet, save your own copy as UTF-8 CSV and pass
+its path to `flow_read_sheet()`.
 
 ```{r trial-sheet, fig.show='hide'}
 library(studydesignflow)
@@ -108,7 +109,8 @@ Then run the [trial code](#trial-example). The argument `from = "Treatment"`
 attaches the exclusion to that branch. The two analysis counts follow
 the order set by `flow_assign()`.
 
-Save the design at its natural size. This writes to your working folder.
+Save the [trial diagram](#trial-example) at its natural size. This writes
+to your working folder.
 
 ```{r save-trial, eval=FALSE}
 flow_save(design, "study-design.pdf")

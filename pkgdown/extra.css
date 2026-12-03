@@ -144,6 +144,49 @@ main p > code { background: #eef4f1; color: #184c45; }
 .study-index a { font-weight: 660; }
 .study-index p { margin: .4rem 0 0; color: var(--study-muted); line-height: 1.45; }
 
+.study-watch {
+  display: grid;
+  grid-template-columns: minmax(0, .67fr) minmax(0, 1.33fr);
+  gap: clamp(1rem, 4vw, 3.2rem);
+  align-items: center;
+  margin: 1.5rem 0 3rem;
+  padding: clamp(1.25rem, 3vw, 2.7rem);
+  background: var(--study-paper);
+  border: 1px solid var(--study-line);
+  border-radius: .35rem;
+}
+.study-watch h2 { margin: .35rem 0 .8rem; }
+.study-watch p { color: var(--study-muted); max-width: 38ch; }
+.study-watch-time { margin: 0; font-size: .84rem; font-weight: 650; }
+.study-watch-copy p:last-child { margin-bottom: 0; }
+.study-watch-player { min-width: 0; }
+.study-watch video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: .32rem;
+  background: var(--code-bg);
+}
+.reference-diagram {
+  margin: 1rem 0 1.6rem;
+  border: 1px solid var(--study-line);
+  border-radius: .35rem;
+  background: white;
+  padding: .9rem;
+}
+.reference-diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
+.reference-diagram figcaption {
+  color: var(--study-muted);
+  font-size: .9rem;
+  margin-top: .6rem;
+}
+
 /* R input stays expanded and scrolls inside its own panel on small screens. */
 main div.sourceCode:has(> pre.r),
 main .docs-code-panel {
@@ -254,6 +297,7 @@ body.docs-gallery {
   .study-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 670px) {
+  .study-watch { grid-template-columns: 1fr; margin-bottom: 2rem; }
   .study-hero { grid-template-columns: 1fr; padding: 1.25rem; margin-bottom: 2rem; }
   .study-hero h1 { line-height: 1.04; }
   .study-intro { max-width: none; }
