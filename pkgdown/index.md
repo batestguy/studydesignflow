@@ -12,7 +12,7 @@ or image and generate a written description of the diagram.
 - [Count plants from data](articles/count-plants.html) uses a dataset that
   comes with R and shows how to trace a box's count back to its rows.
 - [Watch the walkthrough](articles/walkthrough.html) follows the trial,
-  an editable review, and the spreadsheet and R routes.
+  an editable review and five worked R examples with their diagrams.
 
 ## Find a guide
 

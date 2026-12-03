@@ -80,7 +80,7 @@ build_documentation <- function(args = commandArgs(TRUE)) {
     if (status != 0L) stop("Gallery build failed: ", gallery[[1L]], call. = FALSE)
   }
 
-  media <- c("web/media/study-builder-demo.mp4", "web/media/example-study-design.pdf",
+  media <- c("web/media/example-study-design.pdf",
              file.path("inst/examples", c("study-builder-demo.csv", "study-review.csv",
                                           "study-template.csv")))
   if (has_walkthrough) media <- c(media, walkthrough[c(1L, 3L, 4L)])

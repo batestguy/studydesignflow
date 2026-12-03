@@ -1806,3 +1806,12 @@ what is still open.
   satisfy Milestone 8 under the revised criteria.
 - Next, assemble the documentation and browser builder as one site and
   verify the combined preview before public publishing.
+
+### 2026-12-03 — Consolidate the walkthrough videos
+
+- The unified walkthrough shows the complete trial and review in the
+  browser, plus five worked R examples with code beside each diagram.
+  Updated the poster, English captions and transcript to match.
+- The trial guide links to the unified walkthrough and keeps the example
+  PDF and written instructions. The short demo stays in the repository
+  archive and is excluded from the site build.

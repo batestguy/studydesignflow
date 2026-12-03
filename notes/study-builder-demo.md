@@ -8,7 +8,7 @@ The finished diagram has a 100-person starting box, two 50-person
 branches, and a side box for three losses connected to Treatment.
 The two analysis boxes show 47 in Treatment and 50 in Control.
 [View the finished PDF](../web/media/example-study-design.pdf) ·
-[Watch the captioned demo](../web/media/study-builder-demo.mp4)
+[Watch the captioned walkthrough](https://batestguy.github.io/studydesignflow/articles/walkthrough.html)
 
 ## Use the browser builder
 

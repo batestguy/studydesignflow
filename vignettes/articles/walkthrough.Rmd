@@ -3,8 +3,9 @@ title: "Watch the studydesignflow walkthrough"
 ---
 
 Follow a 100-person trial from a blank form to a PDF. Then edit a two-source
-review, recover from a branch-name error, and see how the spreadsheet and R
-routes fit into the same workflow.
+review and recover from a branch-name error. The R sections show complete
+code beside the resulting diagrams for the trial, review, PlantGrowth,
+an observed-groups study and a web A/B test.
 
 ```{r walkthrough-media, echo=FALSE, results='asis', purl=FALSE}
 if (identical(Sys.getenv("STUDYDESIGNFLOW_HAS_WALKTHROUGH"), "true")) {
@@ -19,8 +20,8 @@ if (identical(Sys.getenv("STUDYDESIGNFLOW_HAS_WALKTHROUGH"), "true")) {
   if (startsWith(transcript[1L], "# ")) transcript <- transcript[-1L]
   cat(transcript, sep = "\n")
 } else {
-  cat('Watch the [captioned trial demonstration](studydesignflow.html#browser) ',
-      'to see the blank form through PDF export.\n\n', sep = "")
+  cat('Follow the [written trial instructions](studydesignflow.html#browser) ',
+      'from the blank form through PDF export.\n\n', sep = "")
 }
 ```
 

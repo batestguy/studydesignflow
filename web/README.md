@@ -1,6 +1,6 @@
 # Study design builder
 
-Watch the [captioned demo](media/study-builder-demo.mp4) or follow the
+Watch the [captioned walkthrough](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) or follow the
 [written walkthrough](../notes/study-builder-demo.md) to build a trial
 diagram from a blank form. The demo ends by saving the
 [finished diagram](media/example-study-design.pdf).
@@ -29,8 +29,8 @@ Rscript --vanilla -e "httpuv::runStaticServer('dev/m11/site', host='127.0.0.1', 
 Open http://127.0.0.1:8766. All diagram creation and PDF generation take
 place within the browser. The app shows the same flow calls used by the
 spreadsheet reader. The build copies the package's R source and the
-bundled examples from this checkout. The demo video is served at
-`/media/study-builder-demo.mp4` below the site's base URL.
+bundled examples from this checkout. The walkthrough is part of the
+combined documentation site.
 
 ## Publish on GitHub Pages
 

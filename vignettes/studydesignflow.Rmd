@@ -36,10 +36,7 @@ All three use the same labels and participant counts.
 
 ```{r browser-media, echo=FALSE, results='asis', purl=FALSE}
 if (identical(Sys.getenv("IN_PKGDOWN"), "true")) {
-  cat('<video controls preload="metadata" width="720" ',
-      'aria-label="Captioned trial walkthrough" style="max-width: 100%; height: auto;" ',
-      'src="../media/study-builder-demo.mp4"></video>\n\n', sep = "")
-  cat('[Download the captioned walkthrough](../media/study-builder-demo.mp4) · ',
+  cat('[Watch the captioned walkthrough](walkthrough.html) · ',
       '[Download the finished PDF](../media/example-study-design.pdf)\n\n', sep = "")
 }
 ```
