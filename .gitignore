@@ -4,8 +4,12 @@
 .Ruserdata
 *.Rproj
 docs/
+/_site/
+/*.mp3
 dev/
 Rplots.pdf
+*.tar.gz
+*.Rcheck/
 # 6 MB reference photo: keep out of git (use a downscaled copy if needed)
 RDT_*.jpg
 # Session handover notes (transient)

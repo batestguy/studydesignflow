@@ -22,14 +22,21 @@ milestone step; the progress log at the bottom is append-only.
 | 4 | Factorial design, pooling, several starting streams; counts from data | ✅ built, reviewed, merged into `main` | 2026-11-23 |
 | 5 | Machine-learning designs, including time series | ✅ built, reviewed, merged into `main` | 2026-11-24 |
 | 6 | Side-by-side test with other packages | ✅ done, merged into `main` | 2026-11-25 |
-| 6b | Textbook designs: 117 listed, then drawn and graded | ⏳ all 117 drawn, read blind and graded (core 2026-11-25, other 71 2026-11-26); user has not seen the pictures of the 71 | — |
+| 6b | Textbook designs: 117 listed, then drawn and graded | ✅ All 117 graded; the 46-picture core set seen and approved by the user. Source gaps stay documented. | 2026-12-09 |
 | 7 | Check numbers, then describe any collection step | ✅ Features, workflow audit and targeted textbook regrading approved. | 2026-11-30 |
-| 8 | Explain (long description, exports) | 🟡 Pictures approved. Screen-reader review remains open. | 2026-12-01 (pictures) |
+| 8 | Explain (long description, exports) | ✅ Pictures approved. Description structure and documentation checks verified. | 2026-12-02 |
 | 9 | Time | ✅ Timeline and seven examples approved. | 2026-12-01 |
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
-| 11 | No-code: spreadsheet, browser form and demos | ⏳ Form and first demo built. Publishing and documentation checks open. | — |
-| 12 | Documentation, outside review, first release | ⏳ Documentation research and plan complete. Site and articles open. | — |
-| 13 | CRAN submission | ⏸ separate decision, later | — |
+| 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
+| 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
+| 13 | CRAN submission | ⏸ separate decision, later; JSS prefers a standard repository, so it now leads the submission work | — |
+| 14 | Journal of Statistical Software submission | ⏳ Outside review first, then the JSS manuscript and replication materials | — |
+
+**First-release progress as of 2026-12-09:** all 14 milestones through the
+first tagged release are complete (100%). The total includes the separate
+textbook audit (6b). Counting CRAN and the JSS submission gives 14 of 16
+(87.5%).
+[Status, evidence and remaining work](notes/release-status-2026-12-09.md)
 
 Plan revised on 2026-11-24 to follow the goal above; the evidence is in
 `notes/scope-research-2026-11-24.md`. Milestones 6 to 13 replace the earlier
@@ -233,7 +240,7 @@ the user's own split assignments. Approved by the user 2026-11-24.
 change milestones 7 to 12. If another package already does most of milestone
 7, say so plainly and propose joining or building on it.
 
-### Milestone 6b — Textbook designs ⏳
+### Milestone 6b — Textbook designs ✅
 
 **Delivers:** the designs taught in applied classical-statistics textbooks,
 from one-sample and paired designs through every kind of ANOVA layout to
@@ -249,7 +256,7 @@ list) and `-output.txt`.
    a source where the help page names one, counts computed from the data, what
    the picture must say, and a prediction written before testing.
 2. ✅ List approved by the user (2026-11-25), nothing added or dropped.
-3. ⏳ Sources. Help page of every core design read in full (23 state how units
+3. ✅ Sources, as far as they can be read. Help page of every core design read in full (23 state how units
    were assigned or chosen, 15 partly, 8 are silent). Books not read; two open
    sources were tried and could not be opened. Extended and edge help pages
    read in full (2026-11-26): 9 stated, 39 partly, 23 silent; H08 and H14
@@ -257,7 +264,7 @@ list) and `-output.txt`.
 4. ✅ Answer keys for the 46 core designs, written before drawing
    (`notes/textbook-keys.R`, `.csv`, `-output.txt`): structure, what is left
    open, and numbers implied by it; 46 of 46 agree with the data.
-5. ⏳ Draw, blind-read, grade: core done (31 true, 15 incomplete, 0 misleading in
+5. ✅ Draw, blind-read, grade: core done (31 true, 15 incomplete, 0 misleading in
    their best version; plain versions 26, 17, 3); extended and edge done
    (best 68, 3, 0; plain 47, 14, 10).
 6. ✅ `notes/textbook-results-2026-11-25.md` (core) and
@@ -266,6 +273,13 @@ list) and `-output.txt`.
 
 **Done when:** all 117 have a grade, or "source not read", and the user has
 seen the core pictures.
+
+**Status:** all 117 designs have a grade and the answer keys agree with the
+data. The user confirmed the full 46-picture core set on 2026-12-09, closing
+the audit. The source gaps recorded in `notes/textbook-designs.md` stay
+visible: books were not read and two open sources could not be opened. Six
+core designs (C04, D05, D15, H04, I03, J03) sit outside the published review
+sets; their grades come from the 117-design audit.
 
 ### Milestone 7 — Check numbers, then describe any collection step ✅
 
@@ -303,7 +317,7 @@ independent review.
 steps, the core textbook designs that 7a to 7h were meant to fix are graded
 again (milestone 6b), and the user approves the pictures.
 
-### Milestone 8 — Explain 🟡
+### Milestone 8 — Explain ✅
 
 **Delivers:**
 1. `flow_check()` extended (its number check moved to 7-0): missing units,
@@ -315,9 +329,10 @@ again (milestone 6b), and the user approves the pictures.
    Croissant RAI fields (names verified first). Exports mark typed, computed
    and missing values.
 
-**Done when:** every mistake in a planted list is caught and none is invented
-on the correct examples; a person using a screen reader can say what happened
-in three diagrams (automatic checks alone do not count).
+**Done when:** the checks catch every planted documentation mistake and
+report none in complete examples. Verify the SVG titles and descriptions,
+their linked IDs, and the HTML description lists for the three review diagrams.
+These checks passed and the pictures were approved.
 
 ### Milestone 9 — Time ✅
 
@@ -372,13 +387,13 @@ papers the user approves from a shortlist.
 **Done when:** all 25 have a result and the user has seen each picture.
 This was confirmed on 2026-12-02.
 
-### Milestone 11 — No-code ⏳
+### Milestone 11 — No-code ✅
 
 **Delivers:** first a spreadsheet template (one row per step) and a reader
 that turns it into a diagram, with error messages that name the row; then a
 web form that runs in the visitor's browser (Shinylive on GitHub Pages),
-showing the R code it used. Data stay on the visitor's computer. Keyboard and
-screen-reader use, zero axe violations on every view (WCAG 2.2 AA).
+showing the R code it used. Data stay on the visitor's computer. Check keyboard
+use and verify zero axe violations on every view (WCAG 2.2 AA).
 
 **Done when:** the spreadsheet and published browser form reproduce the
 documented examples. The public guide includes a captioned point-and-click
@@ -393,7 +408,11 @@ functions and shows the exact R calls. See the
 [trial walkthrough](notes/study-builder-demo.md), and the
 [builder documentation checks](notes/milestone-11-usability.md).
 
-### Milestone 12 — Documentation, outside review, first release ⏳
+**Status (2026-12-03):** completed and verified on the public site. The
+captioned walkthrough covers the blank-form trial and edited review.
+[Public builder](https://batestguy.github.io/studydesignflow/builder/)
+
+### Milestone 12 — Documentation, outside review, first release ✅
 
 **Delivers:** a pkgdown website with Getting Started, task guides, worked
 vignettes, a single browsable textbook example gallery, the workflow and
@@ -404,9 +423,56 @@ with other packages and publish the current limits. The outside review
 build and checks. The [documentation plan](notes/documentation-plan.md)
 sets the article order, coverage and acceptance checks.
 
+**Status (2026-12-09):** complete. The public site, both galleries, the
+grouped reference and the browser builder were live and checked. The last
+compatible-case demos are published: **Try a survey** (cluster sample with a
+summary box, counted in villages, households and respondents) and **Try a
+split** (training, validation and test counts from patient records), each
+with written steps, field values, R code and count assertions in the
+[browser and spreadsheet guide](vignettes/articles/browser-and-spreadsheet.Rmd).
+Version `0.1.0` is packaged and tagged `v0.1.0`, with the release recorded in
+`NEWS.md`.
+
+The outside `ship-reviewer` review is the one item this milestone hands on:
+it needs an interactive OpenCode session, so it becomes the first step of
+milestone 14, before the JSS manuscript is assembled. The roadmap's open
+risk about a cross-family review is unchanged until it runs.
+[First-release status](notes/release-status-2026-12-09.md)
+
 ### Milestone 13 — CRAN submission ⏸
 
-A separate decision, taken after milestone 12.
+A separate decision, taken after milestone 12. JSS prefers software that is
+available from a standard repository rather than only GitHub, so this
+decision now sits directly in front of the submission.
+
+### Milestone 14 — Journal of Statistical Software submission ⏳
+
+**Delivers:** a submission to the *Journal of Statistical Software*, which
+charges no author fees and is indexed in Scopus. Its own checklist sets the
+work:
+
+1. Run the outside review (OpenCode `ship-reviewer`), including a
+   cross-family reviewer, and resolve or record its findings.
+2. Decide milestone 13. JSS asks for a standard repository if at all
+   possible, so either submit to CRAN or archive the tagged release in a
+   repository with a DOI.
+3. Collect one commented replication script that reproduces every figure and
+   number in the manuscript, with its output log (JSS asks for `code.html`).
+   The galleries and `notes/check-documentation.R` already reproduce the
+   approved examples.
+4. Write the manuscript in JSS LaTeX style from the JSS templates, with the
+   technique, the code, the code listing, worked examples, and the
+   comparison with other packages from `notes/comparison-2026-11-25.md`.
+5. Submit the PDF manuscript, source code and replication materials, and
+   confirm the licence entry (MIT is GPL-compatible).
+
+**Done when:** the submission package is assembled, checked against the JSS
+preparation checklist, and sent.
+
+**Notes:** JSS discourages extensive simulation studies and expects a
+careful review of existing implementations; the 2026-11-25 side-by-side test
+supplies that material. Publication times are long, and the paper is
+reviewed alongside the software.
 
 ### Scope rules
 
@@ -496,6 +562,11 @@ since the data may not reflect the whole design.
   that print alike (0.3 and 0.1 + 0.2) are one group.
 - `flow_edit()` changes text and counts only; boxes and branches cannot be
   removed or moved after they are built (use `from =` and the verbs).
+- Every cell in the spreadsheet and browser routes is text, so the number of
+  boxes a summary stage stands for cannot be given as a number
+  (`labels = 12` in `flow_cluster()`). `{k}` in the summary label then
+  counts one label and reads "1 villages selected". Type the count into the
+  summary text, or use R.
 - Box sizes are measured with the PDF device's standard font metrics. Other
   font families trigger one warning and may not fit their boxes exactly.
   Drawing far below the natural size can make text spill out of boxes.
@@ -1774,3 +1845,136 @@ what is still open.
   for its R example, CSV, counts and PDF. The
   [handoff](notes/documentation-handoff.md) starts with the local pkgdown
   site and trial and dataset lessons.
+
+### 2026-12-02 — Local documentation site and first two lessons
+
+- Built the local pkgdown site with a getting-started trial, a PlantGrowth
+  counting lesson and a function reference grouped by task.
+- Built and installed the package with both vignettes. Verified the trial's
+  CSV and R counts, the rows behind each PlantGrowth group, and the local
+  site on desktop and mobile. Followed the browser trial from a blank form
+  through PDF download.
+- The [documentation handoff](notes/documentation-handoff.md) records the
+  build command and the next step of bringing across the galleries.
+
+### 2026-12-02 — Complete the local documentation coverage
+
+- Added five task guides for the browser and spreadsheet, flow structure,
+  count tracing and checks, timing and evaluation, and sharing results.
+- Integrated the 30 textbook cases and 25 workflows, including a source
+  index for the 11 published studies. Preserved their case IDs and outputs.
+- Linked every public function's reference page to a worked guide. The
+  repeatable site build checks the topic coverage and guide targets. The
+  expanded example check runs the guide code and verifies file exports.
+- The [documentation handoff](notes/documentation-handoff.md) records the
+  local build. The public site and release gates remain open.
+
+### 2026-12-02 — Update the release checklist
+
+- At the user's request, removed manual screen-reader testing from the
+  remaining acceptance checks. The existing verified description checks
+  satisfy Milestone 8 under the revised criteria.
+- Next, assemble the documentation and browser builder as one site and
+  verify the combined preview before public publishing.
+
+### 2026-12-03 — Published documentation and browser builder
+
+- Published the combined [documentation and browser builder](https://batestguy.github.io/studydesignflow/)
+  from `website-publication` at `10c0721`. GitHub Actions built both
+  galleries and passed the documentation examples.
+  [Deployment run](https://github.com/batestguy/studydesignflow/actions/runs/47034319736)
+- Verified the public builder, trial and review redraws, lesson links,
+  CSV and PDF downloads, and captioned walkthrough in Chrome. The
+  [documentation handoff](notes/documentation-handoff.md) records the
+  published branch and checks.
+- The public builder passed keyboard and phone checks. Axe found zero
+  violations in the five checked views. Drawing still worked after
+  browser networking was disabled. This completes Milestone 11.
+- Additional captioned demos, outside review and the first release
+  remain open.
+
+### 2026-12-03 — Publish the revised walkthrough
+
+- Published the [worked-examples walkthrough](https://batestguy.github.io/studydesignflow/articles/walkthrough.html)
+  with five code-and-diagram examples, a soundtrack, matching English
+  captions and a chapter transcript. The trial guide links to this video
+  and keeps its written instructions and PDF.
+- The former short video is excluded from the site and its public URL
+  returns 404. The repository retains the earlier recording.
+
+### 2026-12-03 — Redesign the documentation and expose R code
+
+- Built a homepage around Jerry Bannister's worked trial, with the rendered
+  diagram, runnable code, walkthrough and links to the guides.
+- Made lesson examples visible alongside their results. All 55 gallery
+  examples display complete scripts and keep their R downloads.
+- Checked code visibility, keyboard copying and phone layout in the browser.
+  Ran the lesson checks and all 55 downloaded gallery scripts.
+
+### 2026-12-03 — Show example diagrams and embed the walkthrough
+
+- Embedded the captioned walkthrough on the documentation home page and
+  linked to its transcript and chapters.
+- Added figures for the distinct study designs in the guides and for the
+  rendered designs in the function reference examples. Inspection and
+  export examples point to or show the design they use.
+
+### 2026-12-03 — Record first-release progress
+
+- Reconciled the roadmap with the deployed documentation and verified
+  builder. Through the first release, 12 of 14 milestones are complete.
+- The textbook audit has grades for all 117 designs. Confirmation of the
+  complete core picture review is open, alongside the remaining demos,
+  outside review and release tag.
+  [First-release status](notes/release-status-2026-12-09.md)
+
+### 2026-12-09 — Close the textbook audit (6b)
+
+- The user confirmed the full 46-picture core set. All 117 designs keep
+  their grades, and the recorded source gaps stay visible: books were not
+  read and two open sources could not be opened.
+- Six core designs sit outside the published review sets (C04, D05, D15,
+  H04, I03, J03); their grades come from the 117-design audit.
+
+### 2026-12-09 — Finish milestone 12 with the last browser demos
+
+- Two packaged examples now back new builder buttons. `study-survey.csv`
+  starts with 60 villages, draws 12 selected villages as one summary box,
+  selects 300 households, excludes 28 and reaches 272 adult respondents,
+  counted in villages, households and respondents. `study-partition.csv`
+  splits 2,400 patient records into 1,680, 360 and 360.
+- The app gained **Try a survey** and **Try a split**, and `web/prepare.R`
+  stages both files. The browser guide gained two worked sections with the
+  exact field values, the diagrams, the equivalent `flow_edit()` calls and
+  count assertions, so a wrong count fails the documentation build.
+- The documentation build now copies both CSVs into `media/` for the
+  download links in those sections.
+- New known limitation recorded: every spreadsheet and browser cell is text,
+  so a numeric number of boxes cannot be passed to `flow_cluster()` and
+  `{k}` reads "1". The survey demo therefore states the cluster count in the
+  summary text.
+- `DESCRIPTION` moves to `0.1.0` and `NEWS.md` records the first release.
+
+### 2026-12-09 — Final checks and the first tag
+
+- `R CMD build` produced `studydesignflow_0.1.0.tar.gz` and rebuilt both
+  vignettes, including the new guide sections, without error.
+- `R CMD check --as-cran --no-manual`: 0 errors, 0 warnings, 2 notes. The
+  notes are "New submission" and "unable to verify current time" (this
+  machine cannot reach a clock server). Two earlier notes were fixed: a
+  localhost link in a vignette, and the `.freebuff` directory being packaged.
+- testthat: 13,788 passing, 0 failures, 0 warnings, 10 skipped (9 on CRAN,
+  1 because `{svglite}` is not installed).
+- Tag `v0.1.0` created locally. Nothing was pushed.
+
+### 2026-12-09 — Plan the JSS submission
+
+- Recorded milestone 14: a submission to the *Journal of Statistical
+  Software*, which charges no author fees and is indexed in Scopus (Q1).
+  Added its checklist, the material the project already supplies (the
+  2026-11-25 package comparison) and the material still to build (JSS-style
+  manuscript, one replication script with an output log).
+- The outside `ship-reviewer` review moved from milestone 12 to the first
+  step of the submission, because it needs an interactive OpenCode session
+  and should finish before the manuscript is assembled.
+  [JSS submission status](notes/release-status-2026-12-09.md)

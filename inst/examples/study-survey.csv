@@ -1,0 +1,6 @@
+step,stage,labels,n,from,unit,note,method,kind,display,summary
+start,Sampling frame,Villages,60,,villages,,,physical,,
+cluster,Cluster sample,Villages selected,12,,villages,,Random selection of villages,physical,summary,12 villages selected
+select,Households,Households,300,,households,,Systematic random sampling,,,
+exclude,,Non-response,28,,households,No one at home or refused,,physical,,
+select,Respondents,Adult respondents,272,,respondents,,One adult per household,,,

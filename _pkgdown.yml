@@ -1,0 +1,86 @@
+url: https://batestguy.github.io/studydesignflow/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#176257"
+
+home:
+  sidebar: false
+
+navbar:
+  structure:
+    left: [intro, articles, examples, reference]
+  components:
+    builder:
+      text: Open builder
+      href: builder/
+    examples:
+      text: Examples
+      menu:
+        - text: Textbook study designs
+          href: examples/textbook/index.html
+        - text: Study workflow gallery
+          href: examples/workflows/index.html
+
+articles:
+  - title: Get started
+    contents:
+      - studydesignflow
+      - count-plants
+      - articles/walkthrough
+  - title: Task guides
+    navbar: Guides
+    contents:
+      - articles/browser-and-spreadsheet
+      - articles/build-flows
+      - articles/audit-counts
+      - articles/time-and-evaluation
+      - articles/share-diagrams
+
+reference:
+  - title: Build a study flow
+    contents:
+      - flow_start
+      - flow_split
+      - flow_assign
+      - flow_cluster
+      - flow_select
+      - flow_exclude
+      - flow_apply
+      - flow_outcome
+      - flow_copy
+      - flow_pool
+      - flow_partition
+      - flow_link
+      - flow_loop
+      - step_details
+  - title: Read, inspect and check data
+    contents:
+      - flow_read_sheet
+      - flow_from_data
+      - flow_data
+      - flow_nodes
+      - flow_edit
+      - flow_check
+      - validate_studydesignflow
+      - flow_example
+  - title: Show time and evaluation
+    contents:
+      - flow_timeline
+      - flow_folds
+      - grid_layout
+      - autoplot.studydesignflow_grid
+  - title: Draw, describe and share
+    contents:
+      - autoplot.studydesignflow
+      - flow_layout
+      - theme_studydesignflow
+      - flow_describe
+      - flow_long_description
+      - flow_save
+      - flow_export
+  - title: Package details
+    contents:
+      - studydesignflow-package
+      - reexports

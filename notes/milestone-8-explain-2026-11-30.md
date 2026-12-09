@@ -35,7 +35,10 @@ both the RAI specification and the library's metadata reference. Dates
 and tools entered as free text remain part of the description.
 [RAI specification](https://docs.mlcommons.org/croissant/docs/croissant-rai-spec.html) · [Metadata reference](https://docs.mlcommons.org/croissant/docs/mlcroissant/Metadata.html)
 
-## Screen-reader review
+## Archived screen-reader review plan
+
+The user removed this manual review from the acceptance criteria on
+2026-12-02. The steps below document the original proposal.
 
 Generate the review page from the package root.
 
@@ -48,4 +51,4 @@ each diagram's description and answer the question above it. The three
 cases cover enrolment targets and follow-up, groups used in multiple
 analyses, and a return arrow with a stopping rule. The automatic checks
 verified the SVG titles and descriptions, their linked IDs, and the HTML
-list structure. A screen-reader user's responses are still needed.
+list structure.

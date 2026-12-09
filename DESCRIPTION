@@ -1,6 +1,6 @@
 Package: studydesignflow
 Title: Publication-Quality Study-Design Flow Diagrams
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R:
     person("Jerry", "Bannister", email = "jzbannister@atbu.edu.ng",
            role = c("aut", "cre"), comment = "aka batestguy")
@@ -17,6 +17,8 @@ Description: Build study-design flow diagrams (sampling, clustering,
     Every diagram also has a plain-language written description for use as
     alternative text.
 License: MIT + file LICENSE
+URL: https://batestguy.github.io/studydesignflow/,
+    https://github.com/batestguy/studydesignflow
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:
@@ -28,7 +30,10 @@ Imports:
     grid,
     utils
 Suggests:
+    knitr,
+    rmarkdown,
     testthat (>= 3.0.0),
     vdiffr
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

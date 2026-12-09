@@ -1,0 +1,123 @@
+---
+title: "Connect branches, exclusions and repeated steps"
+---
+
+Use a flow when you need to show where people, samples or records go. The
+[trial lesson](studydesignflow.html) makes a complete first diagram. This
+guide shows how to address one branch, join streams and show a repeat.
+The input counts here are illustrative.
+
+## Continue selected branches {#choose-boxes}
+
+`flow_start()` can open several streams in the same row. Use `from` to
+continue from the exact label of a current end box. An exclusion adds a
+side box while the main branch continues through its original box. This
+example starts with 12 database records and eight register records. Two
+database records are duplicates. Screening starts with 10 and eight records,
+and the two streams pool to 18 screened records.
+
+```{r pool-streams, fig.width=8, fig.height=4.2, fig.alt="Two record sources. Two duplicates leave the database branch. Ten screened database records and eight screened register records pool into 18 records."}
+library(studydesignflow)
+
+review <- flow_start(c("Database", "Register"), n = c(12, 8),
+                     stage = "Identification", unit = "records") |>
+  flow_exclude("Duplicates", n = 2, from = "Database") |>
+  flow_select("Database screening", "Screened database records", n = 10,
+              from = "Database") |>
+  flow_select("Register screening", "Screened register records", n = 8,
+              from = "Register") |>
+  flow_pool("Combined screening", "Screened records", n = 18,
+            from = c("Screened database records", "Screened register records"))
+
+plot(review)
+```
+
+If a box label is repeated, use `flow_nodes(review)` to find its `id` and
+use that number in `from`. The `leaf` column indicates the current end
+boxes. Check the diagram before supplying a final count. If two sources
+share records, use counts that reflect the overlap or use a data-backed
+pool with the relevant row membership. See `flow_pool()` and the
+[editable two-source review](browser-and-spreadsheet.html#editable-review).
+
+## Choose the verb that matches the step {#choose-verb}
+
+| What happened? | Use |
+|---|---|
+| One group was divided into smaller groups | `flow_split()` |
+| Subjects or units were assigned to conditions | `flow_assign()` and the actual `method` if known |
+| Clusters such as schools or villages were sampled | `flow_cluster()` and the cluster IDs or a summary of how many were selected |
+| A subset was kept and the flow continues from that subset | `flow_select()` |
+| Some units were removed at a step | `flow_exclude()` and optional `reasons` with their counts |
+| One procedure was applied to some or all end boxes | `flow_apply()` |
+| The same units went through several branches | `flow_copy()` |
+| Several streams converged into a shared set | `flow_pool()` |
+| A measurement or result was recorded | `flow_outcome()` |
+
+When the count changes from one unit to another, name the new unit in that
+step. For example, count samples before an assay and readings after it.
+Use `step_details()` for who did a step, the tool, timing, location or
+procedure. Use `kind = "physical"` or `kind = "data"` when that distinction
+helps the reader. For a `flow_outcome()` with one box per branch, use
+`join = FALSE`. See the
+[survey example](../examples/workflows/index.html#cluster-household-survey) and
+[samples-to-assay example](../examples/workflows/index.html#samples-to-assay).
+
+## Summarise sampled clusters {#clusters}
+
+When the reader needs a count of sampled clusters, give the number and
+sampling method. This example keeps 4 of 20 schools. The next step counts
+120 surveyed pupils. The school and pupil counts refer to different units.
+
+```{r clusters, fig.width=7.7, fig.height=3.5, fig.alt="Four schools are selected from a sampling frame of 20 schools. Within the selected schools, 120 pupils are surveyed."}
+survey <- flow_start("Schools in sampling frame", n = 20, unit = "schools") |>
+  flow_cluster("School sampling", 4, method = "Simple random sampling",
+               summary = "{k} schools selected") |>
+  flow_select("Within sampled schools", "Pupils surveyed", n = 120, unit = "pupils")
+plot(survey)
+flow_describe(survey)
+```
+
+## Show the same units in several branches {#repeat}
+
+Eight samples are independently read by two reviewers. `flow_copy()` shows
+the same eight samples on each branch. The outcome counts are eight ratings
+from each reviewer. Pooling those **ratings** gives 16 ratings.
+
+```{r copy-samples, fig.alt="Eight samples are sent to both reviewers. Each produces eight ratings. The two sets pool into 16 ratings."}
+ratings <- flow_start("Samples", n = 8, unit = "samples") |>
+  flow_copy("Independent review", c("Reviewer 1", "Reviewer 2")) |>
+  flow_outcome("Scoring", "One rating per sample", n = 8,
+               unit = "ratings", join = FALSE) |>
+  flow_pool("Collected ratings", "All ratings", n = 16)
+
+plot(ratings)
+```
+
+## Show work that repeats after a check {#loop}
+
+Use `flow_loop()` with the later box as `from`, the upstream box as `to`,
+and the condition that stops the repeat in `until`. Supply `rounds` only
+when you know the number. Here checked labels go back through labelling
+until all 20 records pass review. The return arrow describes the repeat
+while the forward path carries the counts.
+
+```{r loop-review, fig.width=7.7, fig.height=3.6, fig.alt="Twenty records go through labelling and review. A return arrow from checked labels to labelled records says to repeat until all labels pass review."}
+labels <- flow_start("Records", n = 20, unit = "records") |>
+  flow_apply("Labelling", "Labelled records", n = 20) |>
+  flow_apply("Review", "Checked labels", n = 20) |>
+  flow_loop(from = "Checked labels", to = "Labelled records",
+            until = "all labels pass review")
+plot(labels)
+```
+
+See [double labelling with adjudication](../examples/workflows/index.html#double-labelling-with-adjudication)
+for a loop on one branch of a larger flow.
+
+```{r verify-flow-examples, include=FALSE}
+stopifnot(tail(flow_nodes(review)$n, 1) == "18",
+          tail(flow_nodes(ratings)$n, 1) == "16",
+          flow_nodes(survey)$label[2] == "4 schools selected",
+          nrow(flow_layout(labels)$loops) > 0,
+          !any(flow_check(review)$level == "problem"),
+          !any(flow_check(ratings)$level == "problem"))
+```

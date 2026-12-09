@@ -1,0 +1,126 @@
+---
+title: "Get started with a trial diagram"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with a trial diagram}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Draw a trial that starts with 100 participants. Half are assigned to
+Treatment and half to Control. Before analysis, three participants are lost
+from Treatment.
+
+## Trial code and diagram {#trial-example}
+
+```{r trial-design, fig.width=6.4, fig.height=4, fig.alt="Trial flow from 100 participants to two groups of 50. Three leave Treatment. Analysis keeps 47 in Treatment and 50 in Control."}
+library(studydesignflow)
+
+design <- flow_start("Participants", n = "100", stage = "Recruitment",
+                     unit = "participants") |>
+  flow_assign("Allocation", c("Treatment", "Control"), n = c("50", "50")) |>
+  flow_exclude("Lost to follow-up", n = "3", from = "Treatment") |>
+  flow_outcome("Analysis", "Analysed", n = c("47", "50"))
+
+plot(design)
+```
+
+Read the diagram from top to bottom. The Recruitment box contains all 100
+participants. Treatment and Control each start with 50. An arrow from
+Treatment points to a side box for the three participants lost to follow-up.
+The analysis boxes below Treatment and Control show 47 and 50 participants,
+respectively.
+
+Choose the [browser](#browser), [spreadsheet](#spreadsheet) or [R](#r) route.
+All three use the same labels and participant counts.
+
+## Browser
+
+```{r browser-media, echo=FALSE, results='asis', purl=FALSE}
+if (identical(Sys.getenv("IN_PKGDOWN"), "true")) {
+  cat('[Watch the captioned walkthrough](walkthrough.html) · ',
+      '[Download the finished PDF](../media/example-study-design.pdf)\n\n', sep = "")
+}
+```
+
+```{r open-builder, echo=FALSE, results='asis', purl=FALSE}
+if (identical(Sys.getenv("STUDYDESIGNFLOW_WITH_BUILDER"), "true")) {
+  cat('Open the [study design builder](../builder/) and start with a blank form.\n\n')
+} else {
+  cat('For a local preview, run `Rscript --vanilla web/prepare.R serve` from the ',
+      'repository root with R, Shiny, bslib and ggplot2 installed. Then open the ',
+      'and open the address it prints, then start with a blank form.\n\n', sep = '')
+}
+```
+
+| Step type | Stage name | Box labels | Counts | Other fields |
+|---|---|---|---|---|
+| Starting group | Recruitment | Participants | 100 | Set **Count units** to `participants` |
+| Assign to groups | Allocation | Treatment \| Control | 50 \| 50 | |
+| Exclude cases | Leave blank | Lost to follow-up | 3 | Set **Continue from** to `Treatment` |
+| Record an outcome | Analysis | Analysed | 47 \| 50 | |
+
+1. Fill in the starting group. Select **Add step** for each following row.
+2. Type `|` between two labels or counts in the same field. Keep Treatment
+   first so the count of 47 is applied to that branch.
+3. Select **Draw diagram** and compare the result with the picture above.
+4. Open **Read the diagram** for a written description or **View R code**
+   for the commands. Select **Download PDF** to save the diagram.
+
+The **Try a trial** button loads an example with screening exclusions and
+losses in both groups. **Try a review**, **Try a survey** and **Try a split**
+load a two-source review, a cluster survey and a training, validation and
+test split. Use the blank form for this 100-person example.
+
+[Draw a cluster survey or a data split](articles/browser-and-spreadsheet.html#survey-example)
+works through the other two examples with their field values and R code.
+
+## Spreadsheet
+
+```{r sheet-download, echo=FALSE, results='asis', purl=FALSE}
+if (identical(Sys.getenv("IN_PKGDOWN"), "true")) {
+  cat('[Download the matching trial CSV](../media/study-builder-demo.csv)\n\n')
+}
+```
+
+The CSV has one row per step. The code below opens the copy included with
+the package and draws the [trial diagram](#trial-example). To edit it,
+open the file in a spreadsheet, save your own copy as UTF-8 CSV and pass
+its path to `flow_read_sheet()`.
+
+```{r trial-sheet, fig.show='hide'}
+library(studydesignflow)
+
+file <- system.file("examples", "study-builder-demo.csv",
+                    package = "studydesignflow")
+sheet_design <- flow_read_sheet(file)
+plot(sheet_design)
+```
+
+If an import error names a row, compare that row with the table above.
+For the exclusion row, use the exact box label `Treatment` in `from`.
+
+## R
+
+If you need to install the package from a checkout of the repository, run
+the commands below from its root.
+
+```{r install-package, eval=FALSE, purl=FALSE}
+install.packages("remotes")
+remotes::install_local(".")
+```
+
+Then run the [trial code](#trial-example). The argument `from = "Treatment"`
+attaches the exclusion to that branch. The two analysis counts follow
+the order set by `flow_assign()`.
+
+Save the [trial diagram](#trial-example) at its natural size. This writes
+to your working folder.
+
+```{r save-trial, eval=FALSE}
+flow_save(design, "study-design.pdf")
+```
+
+If you already have records for each participant or item, see
+[Count plants from data](count-plants.html) for a diagram that calculates
+its counts from the input rows.

@@ -1,0 +1,105 @@
+---
+title: "Show timing, study phases and evaluation splits"
+---
+
+A flow shows where units go. Use a timeline when elapsed time matters, or
+a fold grid when you need to show how training and testing change across
+repeated splits. The schedules and records on this page are illustrative.
+
+## Show intervals and interruptions {#timeline}
+
+Each row of a timeline belongs to a `lane` and has a start and an end in
+the same time type. Equal endpoints mark a point event. The seven-day
+washout below takes up half the width of each 14-day treatment interval.
+
+```{r timeline, fig.width=7.2, fig.height=3.1, fig.alt="Sequence A starts at day zero. Treatment A lasts to day 14, washout to day 21, and treatment B to day 35."}
+library(studydesignflow)
+
+phases <- data.frame(
+  lane = "Sequence A",
+  label = c("Enrolment", "Treatment A", "Washout", "Treatment B"),
+  start = c(0, 0, 14, 21), end = c(0, 14, 21, 35),
+  kind = c("event", "interval", "gap", "interval")
+)
+
+schedule <- flow_timeline(phases, time_label = "Days since enrolment",
+                          breaks = c(0, 7, 14, 21, 28, 35))
+plot(schedule)
+```
+
+Use `Date` for calendar days or `POSIXct` for timestamps displayed in UTC.
+Give elapsed offsets an axis label with their units and reference event.
+See [crossover and stepped-wedge timelines](../examples/workflows/index.html#trials).
+
+## Document one train-test split {#partition}
+
+Use `flow_partition()` when each record already has a set label. Here the
+training set has three visits from A and B. The test set has two later
+visits from C. `group = "person"` checks that a person is in one set.
+`time = "date"` checks that every test visit is later than the training
+visits in the specified order.
+
+```{r partition, fig.width=6.7, fig.height=3, fig.alt="Five visits split into three training visits and two later test visits, with disjoint participant groups."}
+visits <- data.frame(
+  person = c("A", "A", "B", "C", "C"),
+  date = as.Date("2025-01-01") + 0:4,
+  set = c("train", "train", "train", "test", "test")
+)
+
+holdout <- flow_start("Visits", data = visits, unit = "visits") |>
+  flow_partition(labels = c(Training = "train", Test = "test"),
+                 by = "set", group = "person", time = "date")
+plot(holdout)
+```
+
+If the check finds a shared group or an out-of-order date, check the split
+assignments against the intended evaluation. In a hand-entered flow, the
+group and time fields record your method in words.
+
+## Read a fold grid {#folds}
+
+Give `flow_folds()` the fold membership already assigned to each row.
+The same participant's visits share a fold. Each row of the grid shows
+one split, with one test fold and two training folds. With `validation =
+TRUE`, the next fold is shown as validation.
+
+```{r grouped-folds, fig.width=7, fig.height=3.3, fig.alt="Three cross-validation splits. Each has one two-visit test fold and two two-visit training folds."}
+assigned <- data.frame(person = rep(c("A", "B", "C"), each = 2),
+                       fold = rep(1:3, each = 2))
+
+folds <- flow_folds(assigned, fold = "fold", group = "person")
+plot(folds)
+```
+
+Use `grid_layout(folds)` to inspect the plotted blocks. For a grid made
+from data, `flow_data()` can retrieve a block by ID. For an irregular
+resampling design with your own assignments, use `split` and `role` to
+identify each observation's role within each split. See `flow_folds()` for
+the expected long-form input and how to include unused time values.
+
+## Show an embargo before testing {#forecast}
+
+This expanding-window forecast has twelve monthly periods. The first
+split trains on periods 1 to 4, skips period 5 and tests on periods 6 and 7.
+The next split starts two periods later because `skip = 1`. Rolling
+windows keep the training width fixed. Expanding windows keep the first
+period and grow. Blocked cross-validation can train on periods after the
+test block as well.
+
+```{r forecast, fig.width=7.4, fig.height=3.5, fig.alt="Three expanding windows on a twelve-month grid. Each has a one-month gap and two test months."}
+forecast <- flow_folds(type = "expanding", n = 12,
+                       initial = 4, assess = 2, skip = 1, gap = 1,
+                       n_splits = 3, time_unit = "months")
+plot(forecast)
+```
+
+With a time column, a period is one distinct time value and a displayed
+count is the number of input rows in that block. Cross-check both the grid
+and the split assignments if you use this diagram to describe an analysis.
+
+```{r verify-evaluation-examples, include=FALSE}
+stopifnot(identical(flow_nodes(holdout)$n, c("5", "3", "2")),
+          nrow(folds$splits) == 3,
+          all(folds$blocks$n[folds$blocks$role == "Test"] == "2"),
+          identical(forecast$blocks$start[forecast$blocks$role == "Test"], c(6L, 8L, 10L)))
+```

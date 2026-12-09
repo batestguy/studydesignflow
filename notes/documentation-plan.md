@@ -83,12 +83,13 @@ where the inputs match. State the available routes beside each example.
 | Draw record linkage, a return loop, a timeline or a fold grid | Use the R route for these displays. | Use `flow_link()`, `flow_loop()`, `flow_timeline()` or `flow_folds()`. |
 | Read, check and share | The browser draws, shows a written description and R code, and downloads a PDF. R reads the spreadsheet's UTF-8 CSV with `flow_read_sheet()`. | Audit with `flow_check()`, customise and save figures, and export descriptions and metadata. The CSV from `flow_export()` is a reporting table with a different structure from the one-row-per-step input. |
 
-The form opens the bundled trial and review and has no spreadsheet
-upload control. Start the demos with the approved blank-form trial and
-the editable two-stream review. Then add short clips for editing and
-correcting common mistakes. Use the advanced R version of the published
-trial to demonstrate structured exclusion reasons. Label any simplified
-browser example and explain the detail that changed.
+The form opens four bundled examples (trial, review, cluster survey and
+data split) and has no spreadsheet upload control. The written demos start
+with the approved blank-form trial and the editable two-stream review, then
+cover editing counts, recovering from a branch-name error, drawing a cluster
+survey and drawing a training, validation and test split. Use the advanced R
+version of the published trial to demonstrate structured exclusion reasons.
+Label any simplified browser example and explain the detail that changed.
 [Builder implementation](../web/app.R) ·
 [Spreadsheet reader](../R/read_sheet.R)
 
@@ -130,8 +131,19 @@ browser example and explain the detail that changed.
    and working redraws. [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 5. Run the published code with its declared data, confirm the displayed
    counts and links, and compare videos with the current interface. Check
-   keyboard, screen-reader and mobile use. Correct or record problems
+   keyboard and mobile use. Correct or record problems
    before the outside review and first release.
 
-The research and trial specimen are ready. The local site skeleton,
-vignettes, additional demos and public publishing are implementation work.
+The [published site](https://batestguy.github.io/studydesignflow/) has two
+vignettes, five task guides, both approved galleries, a published-study
+source index and worked-guide links for every public function. The browser
+guide includes written demos for editing a review, fixing a branch
+selection, drawing a cluster survey and drawing a training, validation and
+test split, each with its field values, diagram and R code.
+
+The first release is tagged `v0.1.0`. Two items remain, both recorded in the
+[JSS submission status](release-status-2026-12-09.md): the outside review and
+the submission itself. Additional captioned video clips were not needed once
+every compatible case had written steps beside its diagram. See the
+[documentation handoff](documentation-handoff.md) for the build command and
+verification results.

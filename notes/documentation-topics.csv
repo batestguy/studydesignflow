@@ -1,0 +1,33 @@
+fun,reference,article,section,title
+autoplot,reexports,share-diagrams,style,Fit and style the diagram
+flow_apply,flow_apply,share-diagrams,style,Fit and style the diagram
+flow_assign,flow_assign,studydesignflow,r,Draw the trial in R
+flow_check,flow_check,audit-counts,check-counts,Check counts before sharing
+flow_cluster,flow_cluster,build-flows,clusters,Summarise sampled clusters
+flow_copy,flow_copy,build-flows,repeat,Show the same units in several branches
+flow_data,flow_data,audit-counts,count-units,Count participants across multiple rows
+flow_describe,flow_describe,share-diagrams,save,Save the picture and written description
+flow_edit,flow_edit,audit-counts,check-counts,Check counts before sharing
+flow_example,flow_example,share-diagrams,export,Export the steps and methods
+flow_exclude,flow_exclude,build-flows,choose-boxes,Continue selected branches
+flow_export,flow_export,share-diagrams,export,Export the steps and methods
+flow_folds,flow_folds,time-and-evaluation,folds,Read a fold grid
+flow_from_data,flow_from_data,audit-counts,count-units,Count participants across multiple rows
+flow_layout,flow_layout,share-diagrams,style,Fit and style the diagram
+flow_link,flow_link,audit-counts,link-records,Link two record sources
+flow_long_description,flow_long_description,share-diagrams,save,Save the picture and written description
+flow_loop,flow_loop,build-flows,loop,Show work that repeats after a check
+flow_nodes,flow_nodes,audit-counts,count-units,Count participants across multiple rows
+flow_outcome,flow_outcome,build-flows,repeat,Show the same units in several branches
+flow_partition,flow_partition,time-and-evaluation,partition,Document one train-test split
+flow_pool,flow_pool,build-flows,choose-boxes,Continue selected branches
+flow_read_sheet,flow_read_sheet,browser-and-spreadsheet,spreadsheet,Save the review as a spreadsheet
+flow_save,flow_save,share-diagrams,save,Save the picture and written description
+flow_select,flow_select,build-flows,choose-boxes,Continue selected branches
+flow_split,flow_split,count-plants,split-by-the-recorded-group,Split by the recorded group
+flow_start,flow_start,studydesignflow,r,Draw the trial in R
+flow_timeline,flow_timeline,time-and-evaluation,timeline,Show intervals and interruptions
+grid_layout,grid_layout,time-and-evaluation,folds,Read a fold grid
+step_details,step_details,share-diagrams,style,Fit and style the diagram
+theme_studydesignflow,theme_studydesignflow,share-diagrams,style,Fit and style the diagram
+validate_studydesignflow,validate_studydesignflow,audit-counts,check-counts,Check counts before sharing

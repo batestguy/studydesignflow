@@ -1,0 +1,191 @@
+---
+title: "Draw a study in the browser or from a spreadsheet"
+---
+
+Choose the browser for entering steps and previewing a diagram. Choose a
+spreadsheet if you want to keep the steps in an editable table. Use R to
+calculate counts from records, link records by key, draw return arrows, or
+make a timeline or fold grid.
+
+| What you need | Route |
+|---|---|
+| Enter known counts, set count units, and show a split, selection, exclusion, copy, pool or outcome | Browser, spreadsheet or R |
+| Read a diagram description, see the matching R code, or download a PDF from the form | Browser |
+| Keep one row per study step as an editable file | Spreadsheet saved as UTF-8 CSV, read with `flow_read_sheet()` |
+| Compute counts from rows, use structured exclusion reasons, or show overlapping groups | R |
+
+For an example starting from an empty form, use the [100-person trial and
+captioned walkthrough](studydesignflow.html#browser). For help preparing
+your own sheet, start with the [blank CSV template](../media/study-template.csv).
+
+## Edit the two-source review {#editable-review}
+
+This invented review starts with 130 database records and 70 register
+records. It removes 30 duplicate database records. One hundred database
+records and 70 register records then pool into 170 screened records. The
+review excludes 140 and reports 30 included studies.
+
+```{r review-demo, fig.width=9, fig.height=5.5, fig.alt="The database and register branches combine into 170 screened records. Of these, 140 leave the review and 30 studies are included."}
+library(studydesignflow)
+
+review_file <- system.file("examples", "study-review.csv", package = "studydesignflow")
+review <- flow_read_sheet(review_file)
+plot(review, pad_x = 0.2)
+```
+
+```{r open-review-builder, echo=FALSE, results='asis', purl=FALSE}
+if (identical(Sys.getenv("STUDYDESIGNFLOW_WITH_BUILDER"), "true")) {
+  cat('Open the [study design builder](../builder/) to follow along.\n\n')
+} else {
+  cat('Start the local builder with `Rscript --vanilla web/prepare.R serve` ',
+      'from the repository root, then open the ',
+      'and open the address it prints.\n\n', sep = '')
+}
+```
+
+1. Select **Try a review**, then **Draw diagram**. Check that **Duplicates**
+   is attached to **Database records** and that **Screened records** shows 170.
+2. In the **Exclude cases** step for **Outside the review scope**, change
+   **Counts** from `140` to `145`. In **Record an outcome**, change **Counts**
+   from `30` to `25`. Select **Draw diagram** again. The new picture has
+   145 out-of-scope records and 25 included studies.
+3. Open **Read the diagram** for the written result, **View R code** to
+   copy the matching R calls, or **Download PDF** to save the new picture.
+
+The same count changes in R give this result.
+
+```{r review-edited, fig.width=9, fig.height=5.5, fig.alt="The edited review has 170 screened records. The side box shows 145 out-of-scope records, and the final box shows 25 included studies."}
+edited_review <- review |>
+  flow_edit("Outside the review scope", n = 145, excluded = TRUE) |>
+  flow_edit("Included studies", n = 25)
+plot(edited_review, pad_x = 0.2)
+```
+
+The change from records to studies reflects the unit supplied for the last
+box in this teaching example. Use source evidence to establish how records
+map to studies in your own review.
+
+## Save the review as a spreadsheet {#spreadsheet}
+
+Open the [matching review CSV](../media/study-review.csv). Keep the header
+row and one row per step. Enter an exact source name in `from` and use `|`
+between multiple labels or counts in one cell. Save your copy as UTF-8 CSV
+and pass that file's path to `flow_read_sheet()`. The command below uses
+your saved file to reproduce the [original review diagram](#editable-review).
+
+```{r review-saved-file, eval=FALSE, purl=FALSE}
+library(studydesignflow)
+
+review <- flow_read_sheet("study-review.csv")
+plot(review, pad_x = 0.2)
+```
+
+In the browser, open the bundled example with **Try a review** or enter
+your custom steps. To read a CSV file, use the R command above.
+
+## Draw a cluster survey {#survey-example}
+
+This invented survey starts with 60 villages and takes a cluster sample of
+12 villages, drawn as one summary box because 12 boxes would not fit on the page
+(see [Summarise sampled clusters](build-flows.html#clusters)). It selects 300 households, records 28 households with no one at home
+or refusing, and reaches 272 adult respondents. Each count is read in its own
+unit.
+
+```{r survey-demo, fig.width=9, fig.height=6, fig.alt="Sixty villages lead to a summary box for 12 selected villages, then 300 households. A side box shows 28 households not interviewed, and 272 adult respondents follow."}
+library(studydesignflow)
+
+survey_file <- system.file("examples", "study-survey.csv", package = "studydesignflow")
+survey <- flow_read_sheet(survey_file)
+plot(survey, pad_x = 0.2)
+```
+
+In the browser:
+
+1. Select **Try a survey**, then **Draw diagram**. Check that **12 villages
+   selected** sits between **Villages** and **Households**, and that the side
+   box shows 28 households.
+2. Change **Households** **Counts** from `300` to `320`, and the non-response
+   **Counts** from `28` to `48`. Select **Draw diagram** again. The new
+   picture has 320 households, 48 not interviewed, and the same 272
+   respondents.
+3. Open **Read the diagram** to check the units, or **View R code** to copy
+   the calls that draw the edited survey.
+
+The same changes in R give this result.
+
+```{r survey-edited, fig.width=9, fig.height=6, fig.alt="The edited survey has 320 households, a side box of 48 households not interviewed, and 272 adult respondents."}
+edited_survey <- survey |>
+  flow_edit("Households", n = 320) |>
+  flow_edit("Non-response", n = 48, excluded = TRUE)
+plot(edited_survey, pad_x = 0.2)
+```
+
+Use the [matching CSV](../media/study-survey.csv) in a spreadsheet editor to
+change the same steps. The `summary` column holds the text of the summary
+box, and `display` set to `summary` asks for one box per current box.
+
+## Split records into training, validation and test {#split-example}
+
+This invented split starts with 2,400 patient records and partitions them
+into 1,680 for training, 360 for validation and 360 for test.
+
+```{r split-demo, fig.width=9, fig.height=4.5, fig.alt="Two thousand four hundred patient records split into 1,680 for training, 360 for validation and 360 for test."}
+split_file <- system.file("examples", "study-partition.csv", package = "studydesignflow")
+records <- flow_read_sheet(split_file)
+plot(records, pad_x = 0.2)
+```
+
+In the browser, select **Try a split**, then **Draw diagram**. Change
+**Train** **Counts** to `1560` and **Test** **Counts** to `480`, and draw
+again. The records still add up to 2,400.
+
+```{r split-edited, fig.width=9, fig.height=4.5, fig.alt="Two thousand four hundred patient records split into 1,560 for training, 360 for validation and 480 for test."}
+edited_records <- records |>
+  flow_edit("Train", n = 1560) |>
+  flow_edit("Test", n = 480)
+plot(edited_records, pad_x = 0.2)
+```
+
+The [matching CSV](../media/study-partition.csv) reproduces the first split.
+For grouped or time-ordered splits, where each patient or later period stays
+on one side, use R: see [Document one train-test split](time-and-evaluation.html#partition)
+and the [fold grids](time-and-evaluation.html#folds).
+
+```{r verify-survey-and-split, include=FALSE}
+stopifnot(identical(flow_nodes(survey)$n, c("60", "12", "300", "272")),
+          identical(survey$side$n, "28"),
+          identical(flow_nodes(edited_survey)$n, c("60", "12", "320", "272")),
+          identical(edited_survey$side$n, "48"),
+          identical(flow_nodes(records)$n, c("2400", "1680", "360", "360")),
+          identical(flow_nodes(edited_records)$n, c("2400", "1,560", "360", "480")))
+```
+
+## Recover from a branch-name error {#fix-error}
+
+In **Try a review**, find the **Pool groups** step. Change **Continue from**
+to `Database records` and redraw. The step reports an error because that
+starting box has already continued to screening. Restore **Continue from**
+to `Screened database records | Screened register records` and redraw.
+The [original review diagram](#editable-review) shows the restored branches.
+The equivalent field in the spreadsheet is `from`.
+
+If you see a number that looks wrong, check the original counts and units.
+The browser draws the counts entered. In R, inspect possible arithmetic
+and missing-count problems with `flow_check()`. See
+[Trace counts, link records and check a design](audit-counts.html#check-counts).
+
+## Choose the right display {#limits}
+
+A flow can show the number of blocks and subplots. Use a field map when
+their physical placement or balance across rows and columns also matters.
+For elapsed time or repeated evaluation windows, use a
+[timeline or fold grid](time-and-evaluation.html). A standard reporting
+template may also call for a particular form, such as a PRISMA 2020
+review diagram or a CONSORT participant-flow diagram.
+
+```{r verify-review-example, include=FALSE}
+stopifnot(identical(flow_nodes(review)$n, c("130", "70", "100", "70", "170", "30")),
+          identical(review$side$n, c("30", "140")),
+          tail(flow_nodes(edited_review)$n, 1) == "25",
+          identical(edited_review$side$n, c("30", "145")))
+```

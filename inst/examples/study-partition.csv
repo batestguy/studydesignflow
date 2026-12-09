@@ -1,0 +1,3 @@
+step,stage,labels,n,from,unit,note,method,kind
+start,Records,Patient records,2400,,records,,,data
+partition,Data split,Train | Validation | Test,1680 | 360 | 360,,records,,,data

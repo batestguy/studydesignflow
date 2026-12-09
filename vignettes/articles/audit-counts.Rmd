@@ -1,0 +1,130 @@
+---
+title: "Trace counts, link records and check a design"
+---
+
+Use data-backed counts when you can identify the records behind each box.
+Start with the [PlantGrowth lesson](count-plants.html) for a single row per
+unit. Here, two visits can belong to the same participant. The examples use
+small invented tables.
+
+## Count participants across multiple rows {#count-units}
+
+The starting table has five visits from three participants. `count =
+"person"` makes counts use distinct, nonmissing person IDs. `unit` makes
+the diagram say what the number counts. After the exclusion, the retention
+box shows two people across four visits. `flow_data()` retrieves the original
+rows, including repeated visits.
+
+```{r audit-visits, fig.width=7, fig.height=3.1, fig.alt="Three participants start in the visits table. One participant has no usable visit. Two participants are retained."}
+library(studydesignflow)
+
+visits <- data.frame(person = c("A", "A", "B", "C", "C"),
+                     site = c("North", "North", "North", "South", "South"),
+                     visit = c(1, 2, 1, 1, 2),
+                     usable = c(TRUE, TRUE, FALSE, TRUE, FALSE))
+no_usable_visits <- setdiff(visits$person, visits$person[visits$usable])
+
+design <- flow_start("Participants with visits", data = visits,
+                     count = "person", unit = "participants", planned = 4) |>
+  flow_exclude("No usable visits", where = ~ person %in% no_usable_visits) |>
+  flow_outcome("Retention", "At least one usable visit")
+
+plot(design)
+```
+
+The plan called for four participants. Three have visits in this table,
+and the retained rows belong to A and C. The removed row belongs to B.
+In your data, determine who has no usable visits across *all* their rows
+before excluding people. A flag for an unusable visit identifies visits.
+These commands show the counts and source rows behind the
+[participant retention diagram](#count-units).
+
+```{r trace-rows}
+flow_nodes(design)[c("label", "n", "unit", "planned")]
+flow_data(design, "At least one usable visit")
+flow_data(design, "No usable visits", excluded = TRUE)
+```
+
+Use `flow_from_data()` for one split per nested column. Give outer columns
+first. Here North has two of the three participants, and South has one.
+
+```{r nested-counts, fig.width=6.4, fig.height=2.6, fig.alt="Three participants split by site. North has two participants and South has one."}
+by_site <- flow_from_data(visits, levels = "site", label = "Participants",
+                          count = "person", row_labels = "Site") |>
+  flow_edit(box = c("Participants", "South"),
+            unit = c("participants", "participant"))
+plot(by_site)
+flow_nodes(by_site)[c("label", "n")]
+```
+
+## Link two record sources {#link-records}
+
+For exact-key linkage, start each source with one row per record. This
+example finds three pairs. Two registry records match three visit records.
+The registry record for C and the visit record for D stay unmatched.
+
+```{r linkage, fig.width=7.5, fig.height=3.4, fig.alt="Registry and visits link into three pairs. Each source also has one unmatched record."}
+registry <- data.frame(id = c("A", "B", "C"))
+appointments <- data.frame(person = c("A", "A", "B", "D"))
+
+linked <- flow_start(c("Registry", "Appointments"),
+                     data = list(registry, appointments)) |>
+  flow_link(by = "id", right_by = "person")
+
+plot(linked)
+flow_data(linked, "Linked records", pairs = TRUE)
+```
+
+The pairs contain source row numbers. Incomplete keys stay unmatched.
+If a key repeats in both sources, investigate what defines one record before
+linking. For linkage already performed by another method, pass the reported
+pair and record counts to `flow_link()` instead. See the
+[linked registers workflow](../examples/workflows/index.html#two-linked-registers).
+
+## Check counts before sharing {#check-counts}
+
+`flow_check()` reports count problems it can establish from the given counts
+and units. For example, splitting 20 records into groups of 12 and 10
+flags that the branches require more records than the input. Inspect
+the report and correct the source counts or the diagram steps.
+
+```{r count-problem, fig.width=6.4, fig.height=2.6, fig.alt="Deliberately incorrect draft. The starting box shows 20 records. Groups A and B show 12 and 10, for a total of 22.", fig.cap="Draft with a count problem. The two groups total 22 against a starting count of 20."}
+draft <- flow_start("Records", n = 20, unit = "records") |>
+  flow_split("Source", c("Group A", "Group B"), n = c(12, 10))
+plot(draft)
+flow_check(draft)
+```
+
+In this example, the source count for Group B is eight. With that correction,
+the groups add up to the 20 starting records.
+
+```{r count-corrected, fig.width=6.4, fig.height=2.6, fig.alt="Corrected split of 20 records into Group A with 12 and Group B with eight."}
+corrected <- flow_edit(draft, box = "Group B", n = 8)
+plot(corrected)
+flow_check(corrected)
+```
+
+Use `required` to ask for documentation as well. This checks that the
+Source stage in the corrected diagram above names the tool used to create
+its groups. The resulting note asks for the missing tool. Add a tool only
+if you know what was used.
+
+```{r missing-documentation}
+flow_check(corrected, required = "tool", stages = "Source")
+```
+
+`flow_edit()` can change text and displayed counts. In a data-backed design,
+an edited count is marked as typed in `flow_nodes()` and the original rows
+stay available. Change the data or the design steps when you need to change
+which records a box includes. `validate_studydesignflow()` checks the
+structure of a flow. Use `flow_check()` for counts, then check units, source
+records and any assumptions the package cannot infer.
+
+```{r verify-audit-examples, include=FALSE}
+stopifnot(nrow(flow_data(design, "At least one usable visit")) == 4,
+          length(unique(flow_data(design, "At least one usable visit")$person)) == 2,
+          identical(flow_nodes(by_site)$n, c("3", "2", "1")),
+          nrow(flow_data(linked, "Linked records", pairs = TRUE)) == 3,
+          any(flow_check(draft)$level == "problem"),
+          !any(flow_check(corrected)$level == "problem"))
+```

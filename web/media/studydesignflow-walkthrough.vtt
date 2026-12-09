@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Study design walkthrough
+Build a trial, fix a review, and run complete R examples.
+
+00:00:04.000 --> 00:00:10.800
+Build a 100-person trial
+Follow participants from recruitment to analysis.
+
+00:00:10.800 --> 00:00:13.120
+Start from an empty form
+We will enter known counts by hand in the study design builder.
+
+00:00:13.160 --> 00:00:19.880
+Enter the starting group
+Stage name: Recruitment. Box labels: Participants. Counts: 100. Count units: participants.
+
+00:00:19.920 --> 00:00:28.040
+Assign participants to two groups
+Add an Assign to groups step named Allocation. Use Treatment | Control and 50 | 50.
+
+00:00:28.080 --> 00:00:35.960
+Attach the loss to Treatment
+Add Exclude cases. Use Lost to follow-up, count 3, and set Continue from to Treatment.
+
+00:00:35.960 --> 00:00:43.120
+Enter the analysis counts
+Add Record an outcome. Use Analysis, Analysed, and 47 | 50 in the same branch order.
+
+00:00:43.160 --> 00:01:00.480
+Draw and check the flow
+The treatment branch loses 3 and ends at 47. Control ends at 50.
+
+00:01:00.480 --> 00:01:09.480
+Assign 50 people to each group. The from argument attaches all three losses to Treatment.
+
+00:01:09.480 --> 00:01:19.480
+Follow the arrow from Treatment to the three losses. The analysis boxes show 47 and 50.
+
+00:01:19.480 --> 00:01:20.960
+Share what you drew
+Read the flow, inspect its R code and save a PDF.
+
+00:01:21.000 --> 00:01:25.960
+Read the flow in words
+Expand Read the diagram for the branch names, counts and the path to each outcome.
+
+00:01:26.000 --> 00:01:32.080
+Inspect the matching R commands
+Expand View R code to copy the commands that produced this diagram.
+
+00:01:32.120 --> 00:01:34.200
+Save a PDF
+Download PDF saves a copy of the diagram that you can open or share.
+
+00:01:34.240 --> 00:01:37.960
+Open the downloaded PDF
+Check that it shows the 100-person trial and the 47 and 50 analysis counts.
+
+00:01:38.000 --> 00:01:40.160
+Edit a two-source review
+Pool records, revise counts and fix a branch error.
+
+00:01:40.200 --> 00:01:53.160
+Load the two-source review
+Select Try a review and draw. After 30 duplicates are removed, 170 records reach combined screening.
+
+00:01:53.200 --> 00:02:03.280
+Revise the final counts
+Set Outside the review scope to 145 and Included studies to 25. Draw again.
+
+00:02:03.320 --> 00:02:11.600
+See a branch-name error
+In Pool groups, change Continue from to Database records and redraw. That box already continued to screening.
+
+00:02:11.600 --> 00:02:21.920
+Restore the two live branches
+Enter Screened database records | Screened register records in Continue from, then redraw.
+
+00:02:21.920 --> 00:02:23.600
+Take it into R
+Read a spreadsheet and count plants from their rows.
+
+00:02:23.640 --> 00:02:27.240
+Download the matching review CSV
+The guide links to the original review example. Keep its header and one row for each study step.
+
+00:02:27.280 --> 00:02:35.160
+One spreadsheet row per step
+Keep exact earlier box labels in from. Separate multiple values in one cell with |.
+
+00:02:35.200 --> 00:02:42.200
+Save the original review CSV in your working folder. Import the file, list the counts, and plot it.
+
+00:02:42.200 --> 00:02:52.200
+The original CSV pools 100 database records and 70 register records. The final box shows 30 studies.
+
+00:02:52.200 --> 00:03:01.200
+Start with the data. Split by the recorded group and retrieve the rows behind the control box.
+
+00:03:01.200 --> 00:03:12.200
+The diagram counts 30 plants. Each group has ten, and the control box traces back to ten ctrl rows.
+
+00:03:12.200 --> 00:03:20.200
+Count each recorded body-build group before drawing the split. Each row represents one woman.
+
+00:03:20.200 --> 00:03:29.200
+Of 22 women, 13 are in the Lean group and nine in the Obese group. Both groups have measurements.
+
+00:03:29.200 --> 00:03:38.200
+Exclude ineligible visits, assign the remaining visitors to two variants, and enter the purchase counts.
+
+00:03:38.200 --> 00:03:48.200
+Of 4,200 visitors, 4,000 are assigned. The existing and revised pages record 160 and 180 purchases.
+
+00:03:48.200 --> 00:03:53.200
+Draw your own study.
+Check the counts before you share.

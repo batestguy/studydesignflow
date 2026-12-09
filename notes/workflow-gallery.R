@@ -1,9 +1,15 @@
 # Build the local Milestone 10b workflow gallery from the repository root.
+# The commonmark package renders the approved paper source notes.
 # Rscript --vanilla notes/workflow-gallery.R dev/m10/workflows
+# Rscript --vanilla notes/workflow-gallery.R docs/examples/workflows --site
 options(keep.source = TRUE)
 args <- commandArgs(TRUE)
-stopifnot(length(args) == 1L)
+if (!length(args) || length(args) > 2L || args[1L] == "--site" ||
+    (length(args) == 2L && args[2L] != "--site")) {
+  stop("Usage: Rscript notes/workflow-gallery.R OUTPUT_DIR [--site]", call. = FALSE)
+}
 output <- args[1L]
+site_mode <- length(args) == 2L
 dir.create(output, recursive = TRUE, showWarnings = FALSE)
 suppressMessages(pkgload::load_all(quiet = TRUE, export_all = FALSE))
 source("tests/testthat/helper-designs.R")
@@ -455,6 +461,73 @@ ids <- vapply(cases, `[[`, character(1), "id")
 stopifnot(length(cases) == 25L, !anyDuplicated(ids),
           all(vapply(cases, function(case) is.function(case$example), logical(1))))
 
+forms <- c(
+  `reference-culture-design` = "Multistage branching flow",
+  `samples-to-assay` = "Sequential flow with exclusion",
+  `omics-batches` = "Parallel processing flow",
+  `animal-study-with-cages` = "Cluster assignment flow",
+  `nested-ecological-sampling` = "Nested sampling flow",
+  `split-plot-field-trial` = "Nested assignment flow",
+  `parallel-trial` = "Parallel assignment flow",
+  `crossover-trial` = "Treatment sequence flow",
+  `stepped-wedge-trial` = "Rollout and analysis flow",
+  `cluster-household-survey` = "Two-stage sampling flow",
+  `panel-with-refreshment` = "Repeated survey flow with pooling",
+  `mixed-web-and-phone` = "Response and follow-up flow",
+  `interviews-and-focus-groups` = "Assignment and collection flow",
+  `sequential-mixed-methods` = "Sequential phases with pooling",
+  `systematic-review` = "Two-source screening flow",
+  `scrape-to-labelled-set` = "Pooling, cleaning and partition flow",
+  `repeated-scraping` = "Timeline with collection events and a gap",
+  `api-collection-with-limits` = "Sequential flow with exclusions",
+  `sensors-with-outages` = "Timeline with recording intervals and an outage",
+  `two-linked-registers` = "Record-linkage flow",
+  `cohort-from-health-records` = "Sequential cohort selection flow",
+  `double-labelling-with-adjudication` = "Flow with a return loop",
+  `external-prediction-validation` = "Two-input model evaluation flow",
+  `language-model-evaluation` = "Repeated assessment and pooling flow",
+  `ab-test` = "Parallel assignment flow"
+)
+
+# These examples use the same steps and fields as the browser and CSV forms.
+typed_routes <- c("samples-to-assay", "animal-study-with-cages",
+                  "panel-with-refreshment", "language-model-evaluation",
+                  "interviews-and-focus-groups")
+
+paper_source <- "notes/milestone-10b-paper-shortlist-2026-12-01.md"
+papers <- list(
+  `omics-batches` = c("Omics batches", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4322577/"),
+  `nested-ecological-sampling` = c("Nested ecological sampling", "https://karinorman.org/assets/pdf/Li%20et%20al_2022_Standardized%20NEON%20organismal%20data%20for%20biodiversity%20research.pdf#page=1"),
+  `parallel-trial` = c("Parallel trial", "https://research-information.bris.ac.uk/en/publications/efficacy-of-self-monitored-blood-pressure-with-or-without-telemon/"),
+  `crossover-trial` = c("Crossover trial", "https://archive-ouverte.unige.ch/unige:186998"),
+  `stepped-wedge-trial` = c("Stepped-wedge trial", "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0041617"),
+  `cluster-household-survey` = c("Cluster household survey", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8231456/"),
+  `interviews-and-focus-groups` = c("Interviews and focus groups", "https://link.springer.com/article/10.1007/s11135-021-01217-4#rightslink"),
+  `sequential-mixed-methods` = c("Sequential mixed methods", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7971949/"),
+  `systematic-review` = c("Systematic review", "https://eprints.lse.ac.uk/89711/1/Dolan_Sport-and-dance-interventions_Published.pdf"),
+  `cohort-from-health-records` = c("Health-record cohort", "https://www.thelancet.com/article/S0140673621006346/pdf#page=1"),
+  `external-prediction-validation` = c("External prediction-model evaluation", "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2845595")
+)
+
+published <- Filter(function(case) !is.null(case$doi), cases)
+stopifnot(identical(names(forms), ids), all(typed_routes %in% ids),
+          length(published) == 11L, identical(names(papers), vapply(published, `[[`, "", "id")))
+
+# Keep the displayed facts tied to the approved count notes.
+paper_notes <- readLines(paper_source, encoding = "UTF-8")
+note_section <- function(start, end) {
+  lines <- paper_notes[seq.int(match(start, paper_notes) + 1L,
+                               match(end, paper_notes) - 1L)]
+  rows <- lines[startsWith(lines, "| ")]
+  lapply(strsplit(sub(" \\|$", "", substring(rows[-1L], 3L)), " | ", fixed = TRUE), trimws)
+}
+count_rows <- c(note_section("## Verified original papers", "## Approved substitutes"),
+                note_section("### Count references for the five redraws", "## Original shortlist"))
+count_notes <- setNames(vapply(count_rows, tail, "", n = 1L),
+                        vapply(count_rows, `[[`, "", 1L))
+stopifnot(length(count_rows) == 11L, !anyDuplicated(names(count_notes)),
+          setequal(names(count_notes), vapply(papers, `[[`, "", 1L)))
+
 check_timeline <- function(x, plot) {
   # Compare plotted dates and labels with the timeline data, as in milestone 9.
   data <- x$data
@@ -499,9 +572,41 @@ write_utf8 <- function(lines, path) {
   writeLines(enc2utf8(lines), file.path(output, path), useBytes = TRUE)
 }
 
-shortlist <- "paper-shortlist.md"
-stopifnot(file.copy("notes/milestone-10b-paper-shortlist-2026-12-01.md",
-                    file.path(output, shortlist), overwrite = TRUE))
+shortlist <- "paper-shortlist.html"
+stopifnot(file.copy(paper_source, file.path(output, "paper-shortlist.md"),
+                    overwrite = TRUE))
+
+link <- function(url, label) {
+  paste0('<a href="', escape(url), '">', escape(label), "</a>")
+}
+
+input_routes <- function(case) {
+  if (case$id %in% typed_routes) "R, browser form or spreadsheet" else "R"
+}
+
+study_reference <- function(case) {
+  pattern <- "^(.*)\\. (CC BY(?: 4\\.0)?)\\. (.*)$"
+  parts <- regmatches(case$source, regexec(pattern, case$source, perl = TRUE))[[1L]]
+  stopifnot(length(parts) == 4L)
+  paper <- papers[[case$id]]
+  list(
+    citation = paste0(escape(parts[2L]), ". ",
+                      link(paste0("https://doi.org/", case$doi), paste("DOI", case$doi))),
+    licence = link(paper[2L], parts[3L]),
+    locations = parts[4L],
+    notes = commonmark::markdown_html(count_notes[[paper[1L]]])
+  )
+}
+
+paper_references <- setNames(lapply(published, study_reference), names(papers))
+
+case_source <- function(case) {
+  if (is.null(case$doi)) return(paste0("<dt>Source</dt><dd>", escape(case$source), "</dd>"))
+  study <- paper_references[[case$id]]
+  c(paste0("<dt>Published study</dt><dd>", study$citation, "</dd>"),
+    paste0("<dt>Licence</dt><dd>", study$licence, "</dd>"),
+    paste0("<dt>Count sources</dt><dd>", escape(study$locations), "</dd>"))
+}
 
 render_case <- function(case) {
   heading <- paste0('<article id="', case$id, '"><h3>', escape(case$title), "</h3>")
@@ -509,11 +614,18 @@ render_case <- function(case) {
   lines <- as.character(attr(case$example, "srcref"))
   doi_url <- if (!is.null(case$doi)) paste0("https://doi.org/", case$doi)
   citation <- if (!is.null(doi_url)) c(paste("#", case$source), paste("#", doi_url), "")
-  lines <- c("library(studydesignflow)", "", citation, sub("^      ", "", lines[-c(1L, length(lines))]))
+  example_lines <- sub("^      ", "", lines[-c(1L, length(lines))])
   png <- paste0(case$id, ".png")
   code <- paste0(case$id, ".R")
   description <- paste0(case$id, ".txt")
-  x <- eval(parse(text = lines[-1L]), envir = new.env(parent = globalenv()))
+  script_lines <- c(
+    "library(studydesignflow)", "", citation,
+    "diagram <- {",
+    ifelse(nzchar(example_lines), paste0("  ", example_lines), ""),
+    "}", "",
+    paste0('flow_save(autoplot(diagram), "', png, '", dpi = 140)')
+  )
+  x <- eval(parse(text = example_lines), envir = new.env(parent = globalenv()))
   stopifnot(identical(x, case$example()))
   plot <- autoplot(x)
   if (inherits(x, "studydesignflow_timeline")) {
@@ -522,25 +634,32 @@ render_case <- function(case) {
     check_flow_diagram(x)
   }
   flow_save(plot, file.path(output, png), dpi = 140)
-  write_utf8(lines, code)
+  write_utf8(script_lines, code)
   write_utf8(flow_long_description(x, "text"), description)
   stopifnot(all(file.info(file.path(output, c(png, code, description)))$size > 0))
   message(case$id, " passed")
 
-  source_link <- if (!is.null(doi_url)) {
-    paste0(' <a href="', escape(doi_url), '">DOI ', escape(case$doi), '</a>')
+  evidence <- if (!is.null(doi_url)) {
+    paste0('<details><summary>Where the counts came from</summary>',
+           paper_references[[case$id]]$notes, '</details>')
   }
   c(heading, paste0("<p>", escape(case$summary), "</p>"),
     '<dl class="facts">',
-    paste0("<dt>Source</dt><dd>", escape(case$source), source_link, "</dd>"),
-    "<dt>Package checks</dt><dd>Pass</dd></dl>",
+    paste0("<dt>Diagram form</dt><dd>", escape(forms[[case$id]]), "</dd>"),
+    paste0("<dt>Input routes</dt><dd>", input_routes(case), "</dd>"),
+    case_source(case), "</dl>",
     paste0('<figure><a href="', png, '" aria-label="Open full-size figure for ',
            escape(case$title), '"><img src="', png, '" alt="', escape(as.character(flow_describe(x))),
            '" loading="lazy"></a></figure>'),
     '<details><summary>Written description</summary>', flow_long_description(x, "html"),
     paste0('<p><a href="', description, '">Open plain-text description</a></p></details>'),
-    '<details><summary>R code</summary><pre><code>', escape(lines), '</code></pre>',
-    paste0('<p><a href="', code, '">Open R script</a></p></details>'),
+    '<h4>R code</h4>',
+    '<div class="docs-code-panel">',
+    paste0('<pre class="docs-code" tabindex="0"><code class="language-r">',
+           paste(escape(script_lines), collapse = "\n"), '\n</code></pre>'),
+    '</div>',
+    paste0('<p><a href="', code, '" download>Download R script</a></p>'),
+    evidence,
     "</article>")
 }
 
@@ -549,7 +668,10 @@ family_ids <- c("lab", "animal-and-field", "trials", "surveys", "interviews-and-
 contents <- unlist(lapply(seq_along(families), function(i) {
   c(paste0('<li><a href="#', family_ids[i], '">', escape(names(families)[i]), "</a><ul>"),
     vapply(families[[i]], function(case) {
-      paste0('<li><a href="#', case$id, '">', escape(case$title), "</a></li>")
+      form <- forms[[case$id]]
+      if (case$id %in% typed_routes) form <- paste(form, "· Browser and spreadsheet")
+      paste0("<li>", link(paste0("#", case$id), case$title),
+             '<small class="case-form">', escape(form), "</small></li>")
     }, character(1)), "</ul></li>")
 }), use.names = FALSE)
 sections <- unlist(lapply(seq_along(families), function(i) {
@@ -557,27 +679,63 @@ sections <- unlist(lapply(seq_along(families), function(i) {
     unlist(lapply(families[[i]], render_case), use.names = FALSE), "</section>")
 }), use.names = FALSE)
 
-write_utf8(c(
+page <- function(title, body) c(
   "<!doctype html>",
   '<html lang="en"><head><meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
-  "<title>Study design workflow gallery</title>",
+  paste0("<title>", escape(title), "</title>"),
   "<style>",
   "body{margin:0;background:#f6f8fa;color:#243342;font:1rem/1.6 system-ui,sans-serif}",
   "main{max-width:65rem;margin:auto;padding:2rem 1rem 4rem}h1,h2,h3{line-height:1.2}",
   "h1{margin-bottom:.5rem}section{margin-top:3rem}article,nav{background:white;border:1px solid #d1dce6}",
   "article,nav{padding:clamp(1rem,3vw,1.5rem);margin:1rem 0}h3,nav h2,article p:first-of-type{margin-top:0}",
   "nav ul{padding-left:1.25rem}nav>ul{columns:2}nav>ul>li{break-inside:avoid;margin-bottom:.65rem}",
+  ".case-form{display:block;margin-bottom:.4rem}",
   "a{color:#164e71;text-underline-offset:.2em}figure{margin:1rem 0}",
   "img{display:block;max-width:100%;height:auto}details{margin-top:.75rem;border-top:1px solid #d1dce6}",
   "summary{cursor:pointer;padding:.5rem 0;font-weight:600}pre{overflow:auto;background:#eef3f6;padding:1rem}",
   ".facts{display:grid;grid-template-columns:auto 1fr;gap:.2rem .75rem}.facts dt{font-weight:600}.facts dd{margin:0}",
+  "table{border-collapse:collapse;margin:1rem 0}th,td{padding:.6rem;border:1px solid #d1dce6;text-align:left;vertical-align:top}",
+  "th,td,.facts dd{overflow-wrap:anywhere}",
   "@media(max-width:38rem){nav>ul{columns:1}}",
-  "</style></head><body><main>",
-  "<h1>Study design workflow gallery</h1>",
+  "</style>",
+  if (site_mode) c('<link rel="stylesheet" href="../../extra.css">',
+                   '<script src="../../extra.js" defer></script>'),
+  '</head><body class="docs-gallery"><main>',
+  body, "</main></body></html>"
+)
+
+home_link <- if (site_mode) paste0("<p>", link("../../index.html", "Package documentation"), "</p>")
+published_contents <- vapply(published, function(case) {
+  paste0("<li>", link(paste0("#", case$id), case$title), "</li>")
+}, "")
+
+write_utf8(page("Study design workflow gallery", c(
+  home_link, "<h1>Study design workflow gallery</h1>",
   paste0("<p>", length(cases), " workflows with figures, written descriptions, and runnable R code.</p>"),
-  paste0('<p><a href="', shortlist, '">Published sources, licences, and count references</a></p>'),
+  "<p>The scripts use typed counts or example data created in R. When the browser form or a spreadsheet can also represent the steps, the example lists those input routes.</p>",
   '<nav aria-labelledby="contents"><h2 id="contents">Contents</h2><ul>', contents, "</ul></nav>",
-  sections, "</main></body></html>"
-), "index.html")
+  '<nav aria-labelledby="published"><h2 id="published">Published studies</h2><ul>',
+  published_contents, "</ul>",
+  paste0("<p>", link(shortlist, "Published sources, licences and count references"), "</p></nav>"),
+  sections
+)), "index.html")
+
+source_entries <- unlist(lapply(published, function(case) {
+  c(paste0('<article id="', case$id, '"><h3>', link(paste0("index.html#", case$id), case$title),
+           "</h3>"),
+    '<dl class="facts">', case_source(case), "</dl>", paper_references[[case$id]]$notes,
+    "</article>")
+}), use.names = FALSE)
+toc <- paste0("<ul>", paste(published_contents, collapse = "\n"), "</ul>")
+write_utf8(page("Published sources for the workflow gallery", c(
+  home_link, paste0("<p>", link("index.html", "Workflow gallery"), "</p>"),
+  "<h1>Published sources for the workflow gallery</h1>",
+  "<p>Each figure redraws the steps using the package and cites the publication for the reported facts.</p>",
+  '<nav aria-labelledby="source-index"><h2 id="source-index">Contents</h2>', toc, "</nav>",
+  "<section><h2>Sources and count references</h2>", source_entries, "</section>",
+  '<details><summary>Paper selection notes and original shortlist</summary>',
+  commonmark::markdown_html(paste(paper_notes[-1L], collapse = "\n"), extensions = "table"),
+  "</details>"
+)), shortlist)
 message(length(cases), " diagrams built and checked.")
