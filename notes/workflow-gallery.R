@@ -712,6 +712,7 @@ published_contents <- vapply(published, function(case) {
 
 write_utf8(page("Study design workflow gallery", c(
   home_link, "<h1>Study design workflow gallery</h1>",
+  "<p>Project contributors: Jerry Bannister, Yusuf Strong Mashat, and Esther Ben.</p>",
   paste0("<p>", length(cases), " workflows with figures, written descriptions, and runnable R code.</p>"),
   "<p>The scripts use typed counts or example data created in R. When the browser form or a spreadsheet can also represent the steps, the example lists those input routes.</p>",
   '<nav aria-labelledby="contents"><h2 id="contents">Contents</h2><ul>', contents, "</ul></nav>",

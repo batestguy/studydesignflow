@@ -16,5 +16,11 @@ Authors:
   \item Jerry Bannister \email{jzbannister@atbu.edu.ng} (aka batestguy)
 }
 
+Other contributors:
+\itemize{
+  \item Yusuf Strong Mashat [contributor]
+  \item Esther Ben [contributor]
+}
+
 }
 \keyword{internal}

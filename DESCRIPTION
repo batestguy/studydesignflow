@@ -2,8 +2,10 @@ Package: studydesignflow
 Title: Publication-Quality Study-Design Flow Diagrams
 Version: 0.1.0
 Authors@R:
-    person("Jerry", "Bannister", email = "jzbannister@atbu.edu.ng",
-           role = c("aut", "cre"), comment = "aka batestguy")
+    c(person("Jerry", "Bannister", email = "jzbannister@atbu.edu.ng",
+             role = c("aut", "cre"), comment = "aka batestguy"),
+      person("Yusuf Strong", "Mashat", role = "ctb"),
+      person("Esther", "Ben", role = "ctb"))
 Description: Build study-design flow diagrams (sampling, clustering,
     selection, assignment, splits, exclusions, merges and machine-learning
     data splits with outcome events) with a small set of pipe-friendly

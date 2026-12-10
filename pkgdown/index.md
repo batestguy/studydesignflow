@@ -1,6 +1,6 @@
 <section class="study-hero" aria-labelledby="study-title">
 <div class="study-hero-copy">
-<p class="study-byline">An R package by <a href="https://github.com/batestguy">Jerry Bannister</a></p>
+<p class="study-byline">An R package by <a href="https://github.com/batestguy">Jerry Bannister</a> with contributions from Yusuf Strong Mashat and Esther Ben</p>
 <h1 id="study-title">Draw the path<br class="study-title-break"> through a study.</h1>
 <p class="study-intro">Show where participants, samples, and records go. Use counts you already know or calculate them from your data.</p>
 <div class="study-actions">
