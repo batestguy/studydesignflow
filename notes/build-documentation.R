@@ -51,6 +51,21 @@ add_home_walkthrough <- function(destination) {
   xml2::xml_add_child(
     video, "a", "Download the walkthrough", href = "media/studydesignflow-walkthrough.mp4"
   )
+  paper_player <- xml2::xml_find_first(page, "//*[@id='study-paper-player']")
+  if (!inherits(paper_player, "xml_missing")) {
+    xml2::xml_remove(xml2::xml_children(paper_player))
+    paper_video <- xml2::xml_add_child(
+      paper_player, "video",
+      controls = "controls", preload = "none", width = "800", height = "450",
+      poster = "media/studydesignflow-paper-30s-poster.png",
+      src = "media/studydesignflow-paper-30s.mp4",
+      `aria-label` = "Caption-free scroll through the submitted paper (30 seconds)"
+    )
+    xml2::xml_add_child(
+      paper_video, "a", "Download the paper film",
+      href = "media/studydesignflow-paper-30s.mp4"
+    )
+  }
   xml2::write_html(page, path)
 }
 
@@ -85,6 +100,8 @@ build_documentation <- function(args = commandArgs(TRUE)) {
   poster <- file.path("web/media", "studydesignflow-walkthrough-poster.png")
   walkthrough <- c(walkthrough, poster)
   has_walkthrough <- all(file.exists(walkthrough)) && all(file.size(walkthrough) > 0)
+  paper_film <- file.path("web/media", paste0("studydesignflow-paper-30s.", c("mp4", "png")))
+  has_paper_film <- all(file.exists(paper_film)) && all(file.size(paper_film) > 0)
   if (has_walkthrough) {
     stopifnot(file.copy(walkthrough[2L], file.path(source, "vignettes", "articles")))
   }
@@ -111,6 +128,7 @@ build_documentation <- function(args = commandArgs(TRUE)) {
                                           "study-survey.csv", "study-partition.csv",
                                           "study-template.csv")))
   if (has_walkthrough) media <- c(media, walkthrough[c(1L, 3L, 4L)])
+  if (has_paper_film) media <- c(media, paper_film)
   media_dir <- file.path(destination, "media")
   dir.create(media_dir, recursive = TRUE, showWarnings = FALSE)
   stopifnot(all(file.copy(file.path(project, media), media_dir, overwrite = TRUE)))

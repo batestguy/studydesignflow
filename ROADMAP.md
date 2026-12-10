@@ -2171,3 +2171,16 @@ what is still open.
 - Reproducible build: `dev/make-paper-scroll-video.py` (PyMuPDF + Pillow
   piping frames to ffmpeg). First, middle and final frames extracted and
   inspected; the old captioned film is backed up in `dev/` (gitignored).
+
+### 2026-12-10 — Paper film published on the site
+
+- The site build (`notes/build-documentation.R`) copied only the
+  walkthrough film into `_site/media/`, so the paper film returned 404
+  on GitHub Pages (seen when verifying the first publish of
+  `1f2b3cc`). The build now also copies
+  `studydesignflow-paper-30s.mp4` and its poster, and the homepage
+  (`pkgdown/index.md`) gains a second `study-watch` section, "Scroll
+  the paper" (30 seconds), whose player is filled by
+  `add_home_walkthrough()`. No captions are added, matching the film.
+  The film itself is unchanged (rebuilt earlier by
+  `dev/make-paper-scroll-video.py`).
