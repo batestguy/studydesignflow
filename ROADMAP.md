@@ -2155,3 +2155,19 @@ what is still open.
 - Session closed out pending only external events: CRAN maintainer
   confirmation click (by the corresponding author), CRAN review, and
   JSS prescreening.
+
+### 2026-12-10 — 30-second paper film replaced by a paper scroll-through
+
+- `web/media/studydesignflow-paper-30s.mp4` replaced (same filename and
+  links): the previous captioned figure-slides film is now a caption-free
+  scroll through all eight pages of the submitted JSS paper
+  (`notes/jss/submission/studydesignflow.pdf`), top page 1 to the bottom
+  of page 8. No captions, overlays or subtitle stream.
+- Specification kept: 1280x720, 30 fps, exactly 30.0 s, H.264/AAC, and the
+  same opening 30 s of "My All" (Mariah Carey, performed by Polina
+  Ponomaryova) as the walkthrough and previous film (audio correlation
+  with the previous film 0.998). Poster regenerated from the first frame
+  (paper title page) and the README film caption updated.
+- Reproducible build: `dev/make-paper-scroll-video.py` (PyMuPDF + Pillow
+  piping frames to ffmpeg). First, middle and final frames extracted and
+  inspected; the old captioned film is backed up in `dev/` (gitignored).
