@@ -30,7 +30,7 @@ milestone step; the progress log at the bottom is append-only.
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
 | 13 | CRAN submission | ⏸ separate decision, later; JSS prefers a standard repository, so it now leads the submission work | — |
-| 14 | Journal of Statistical Software submission | ⏳ Shared comparisons rendered. Reproduction and outside review next. | — |
+| 14 | Journal of Statistical Software submission | ⏳ Phases 1–4 drafted/verified locally (public install, clean-room reproduction, `code.html`, manuscript draft). Outside review, author details and submission remain. | — |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -455,9 +455,9 @@ current state, instructions, references, and completion checks for each phase.
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 1. Shared comparison | Reproduce the published `vtree` trial, then compare a cluster survey and a prospective model evaluation using common inputs and a written answer key. | Three cases run. Independent review goes in phase 3. |
-| 2. Release and CRAN decision | Verify a public install of the exact source version, check the package for CRAN, and record the distribution decision for milestone 13. | Can run alongside phase 1 |
-| 3. Reproduction and outside review | Produce `code.R` and `code.html`. Have an outside reader reproduce the paper's results and check the comparison. Run the planned OpenCode `ship-reviewer` review with a reviewer from a different model family and record the findings. | Open |
-| 4. Manuscript | Prepare the JSS-style PDF and check its claims and results against the evidence. Use Jerry Bannister, Yusuf Strong Mashat, and Esther Ben in that order on the byline. | Open |
+| 2. Release and CRAN decision | Verify a public install of the exact source version, check the package for CRAN, and record the distribution decision for milestone 13. | Public `v0.1.0` download/install verified; `--as-cran` check 0 errors, 0 warnings, 2 known NOTEs. Caveat: the tagged archive predates the co-author credits. CRAN-vs-Zenodo decision awaits author approval. See `notes/jss/verification-2026-12-10.md`. |
+| 3. Reproduction and outside review | Produce `code.R` and `code.html`. Have an outside reader reproduce the paper's results and check the comparison. Run the planned OpenCode `ship-reviewer` review with a reviewer from a different model family and record the findings. | Clean-room reproduction passed from the materials alone (~35 s, all assertions); `code.html` generated. OpenCode `ship-reviewer` review still open. |
+| 4. Manuscript | Prepare the JSS-style PDF and check its claims and results against the evidence. Use Jerry Bannister, Yusuf Strong Mashat, and Esther Ben in that order on the byline. | Draft compiles (9 pp., `notes/jss/manuscript/`). TODOs: affiliations/ORCIDs/CRediT, four bibliography entries, author read-through. |
 | 5. Submission | Send the checked PDF, software, reproduction materials, and required data or access instructions after author approval. | Open |
 
 **Done when:** the journal's submission receipt and the versions of the
@@ -1986,3 +1986,23 @@ what is still open.
   with a shared seven-row input. Also rendered the survey and prospective
   model cases and recorded the parts represented by `selecta`, `dtrackr`,
   and `pycohortflow`. [Comparison inputs, scripts and results](notes/jss/comparison.md)
+
+### 2026-12-10 — Verify the release, reproduce from materials alone, draft the manuscript
+
+- Phase 2: the public `v0.1.0` archive downloads and installs cleanly;
+  `R CMD check --as-cran` on current source is 0 errors, 0 warnings,
+  2 NOTEs ("New submission"; unverifiable clock). Caveat found: the
+  tagged archive predates the Yusuf/Esther credit edits, so it lists
+  Jerry Bannister only. CRAN-vs-Zenodo decision still needs author
+  approval.
+- Phase 3: from a fresh folder with only the reproduction materials and
+  a clean install of the public archive, `code.R` ran in ~35 s and
+  produced all 13 outputs with every count assertion passing;
+  `code.html` generated via `knitr::spin`. Figures inspected. The
+  OpenCode `ship-reviewer` cross-family review remains open.
+- Phase 4: drafted the JSS manuscript (`notes/jss/manuscript/`,
+  official `jss.cls`) with the three verified figures; compiles to
+  9 pages locally (missing `pzc` header font on this machine only).
+  TODOs are author-only: affiliations/ORCIDs/CRediT, four bibliography
+  entries to verify from DOI records, author read-through.
+  [Verification record](notes/jss/verification-2026-12-10.md)
