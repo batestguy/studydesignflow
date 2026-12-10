@@ -2031,3 +2031,30 @@ what is still open.
   and shown to the authors for approval before any external submission.
   Not yet submitted to JSS or CRAN: both need author approval and
   Ben/Mashat ORCID confirmation.
+
+### 2026-12-10 — Fix PDF text-layer scramble, audit vs JSS, re-verify reproduction
+
+- Quoted fragments splicing abstract tail into the Introduction were a
+  raw-extraction artefact of the local build, not page order: visually the
+  pages were always correct. Root cause found in the compile log:
+  `\code{flow_check()}` inside `\Abstract` put `_` in math mode (spaces
+  lost in extraction, abstract tail swallowed in the text layer). Fixed by
+  using `\texttt{flow\_check()}` in the abstract and `\code{name()}`
+  directly (no wrapper macro) in the body; also added T1 fontenc +
+  glyphtounicode so extracted text keeps underscores/spaces. Rebuilt PDF
+  is 8 pages; abstract tail present printed and extracted; only remaining
+  local error is the missing Zapf Chancery header font on this machine
+  (JSS production TeX has it).
+- JSS compliance audit against https://www.jstatsoft.org/authors recorded
+  in `notes/jss/submission/SUBMISSION-CHECKLIST.md`: passes PDF/source/
+  MIT licence/replication/ASCII/S3/size requirements; CRAN availability
+  is JSS's stated preference (not a hard rule) and is disclosed in the
+  checklist's paste-ready editor comment.
+- Reproduction re-run fresh from the packet payload: clean-lib install of
+  the packet tarball (0.1.0), comparison deps installed locally
+  (`vtree` 5.7.0, `selecta` 0.6.1, `dtrackr` 0.5.0, `pycohortflow` 0.2.0),
+  `Rscript --vanilla code.R` exit 0, no Error/Warning lines, ~16 s,
+  all 13 expected outputs present.
+- Packet copies refreshed (8-page PDF/tex/bib) and opened for the authors.
+  Web submission still pending: JSS OJS needs the corresponding author's
+  own login; Milestone 14 stays open until the submission ID is recorded.

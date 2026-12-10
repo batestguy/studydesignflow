@@ -1,11 +1,17 @@
 \documentclass[article]{jss}
 
-%% -- LaTeX packages and custom commands ---------------------------------------
+%% -- LaTeX packages and custom commands
+%% Function names: \code{name()} directly. A wrapper macro tokenises
+%% its argument before jss.cls \code makes _ harmless, putting _ in math
+%% mode (lost spaces in PDF text extraction; swallowed abstract tail).
 \IfFileExists{orcidlink.sty}{\usepackage{orcidlink}}{\newcommand{\orcidlink}[1]{}}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{graphicx}
-%% \pkg and \code are provided by jss.cls; only \fct is custom.
-\newcommand{\fct}[1]{\code{#1()}}
+\input{glyphtounicode}\pdfgentounicode=1
+%% \pkg and \code are provided by jss.cls.
+%% NOTE: inside \Abstract, \code{} puts _ in math mode in some
+%% builds (lost spaces; swallowed tail). Use \texttt{flow\_check()}
 
 %% -- Article metainformation (author, title, ...) -----------------------------
 %% Byline order (corresponding author's instruction): Bannister, Ben, Mashat.
@@ -36,7 +42,7 @@
   record who did them, with what tool, and when, and every diagram carries
   a plain-language written description for screen-reader users.
   Alongside flow diagrams the package draws cross-validation fold grids and
-  study timelines on a scaled axis.  A separate \fct{flow_check} reports
+  study timelines on a scaled axis.  A separate \texttt{flow\_check()} reports
   numbers that do not add up without ever editing the figure.
   A spreadsheet reader and an in-browser builder let non-programmers draw
   the same designs with the same underlying calls.  The package is
@@ -87,10 +93,10 @@ figure, yet authors usually draw them by hand, in presentation software or
 with tools built for a single design.
 
 \pkg{studydesignflow} takes a different route: the diagram is code.
-Each stage of a study is one pipe-able verb --- \fct{flow_start},
-\fct{flow_split}, \fct{flow_assign}, \fct{flow_exclude}, \fct{flow_pool},
-\fct{flow_link}, \fct{flow_copy}, \fct{flow_loop},
-\fct{flow_partition} and others --- and the result is a restyleable
+Each stage of a study is one pipe-able verb --- \code{flow_start()},
+\code{flow_split()}, \code{flow_assign()}, \code{flow_exclude()}, \code{flow_pool()},
+\code{flow_link()}, \code{flow_copy()}, \code{flow_loop()},
+\code{flow_partition()} and others --- and the result is a restyleable
 \pkg{ggplot2} object at the diagram's natural size, saved as PDF or PNG.
 The layout engine guarantees, and the test suite checks as data, that no
 boxes overlap, no connector passes through a box, split parents sit
@@ -98,13 +104,13 @@ centred over their children, and brackets span exactly their sources.
 
 Two commitments shape the package.  First, counts are never silently
 altered: typed counts are drawn exactly as typed, and data-backed counts
-keep their source rows reachable through \fct{flow_data}, so every number
-in a box can be traced and audited.  \fct{flow_check} reports arithmetic
+keep their source rows reachable through \code{flow_data()}, so every number
+in a box can be traced and audited.  \code{flow_check()} reports arithmetic
 that does not add up --- splits larger than their parent, exclusion
 reasons that do not sum to their total, missing units or dates --- but it
 only reports; it never edits or blocks a diagram.  Second, every diagram
-has a plain-language description.  \fct{flow_describe} returns short
-alternative text and \fct{flow_long_description} a nested list following
+has a plain-language description.  \code{flow_describe()} returns short
+alternative text and \code{flow_long_description()} a nested list following
 the W3C complex-images guidance; saved SVG files embed title and
 description with linked identifiers.
 
@@ -113,15 +119,15 @@ kinds of study: lab experiments, trials with dropouts, multi-stage cluster
 surveys, systematic reviews with two streams, and machine-learning
 evaluations where the roles of training, validation and test data must
 stay visibly separate.  Two further diagram types reuse the idea:
-\fct{flow_folds} draws cross-validation grids (rows are folds, blocks are
+\code{flow_folds()} draws cross-validation grids (rows are folds, blocks are
 train/test assignments, including blocked, expanding-window and
-rolling-window time-series designs), and \fct{flow_timeline} draws study
+rolling-window time-series designs), and \code{flow_timeline()} draws study
 events on a scaled calendar or elapsed-time axis.  The package documents
 splits the user has already made; it never splits data at random and
 never fits models.
 
 Readers who do not program can use the same verbs indirectly:
-\fct{flow_read_sheet} reads a spreadsheet with one row per step, and a
+\code{flow_read_sheet()} reads a spreadsheet with one row per step, and a
 browser builder published with the documentation runs the identical flow
 calls in the visitor's browser, showing the equivalent \proglang{R} code
 and keeping data on the visitor's computer.
@@ -162,12 +168,12 @@ design <- flow_start("Patients assessed", n = 612, unit = "patients") |>
 
 The reproduction materials assert every one of these counts
 programmatically --- node counts, exclusion totals, reasons, parents ---
-and require \fct{flow_check} to report no problems, so the figure cannot
+and require \code{flow_check()} to report no problems, so the figure cannot
 drift from the numbers above without the script failing.
 
 Counts may instead come from a data frame: \code{flow_start(data = , count = )}
 stores the data once, and \code{by =} / \code{where =} arguments compute each
-box's count from its rows.  \fct{flow_edit} can then correct a label or a
+box's count from its rows.  \code{flow_edit()} can then correct a label or a
 typed count afterwards; edited counts are marked as typed so provenance
 is never ambiguous.
 
