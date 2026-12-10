@@ -33,10 +33,10 @@ open.
   [browser and spreadsheet guide](../vignettes/articles/browser-and-spreadsheet.Rmd).
 - **First release prepared.** `DESCRIPTION` moves to `0.1.0`, `NEWS.md`
   records the release, and `v0.1.0` is tagged.
-- **Outside review carried forward.** The OpenCode `ship-reviewer` run was
-  not started in this session because it needs an interactive OpenCode
-  session. It is now the first step of milestone 14, before the JSS
-  manuscript is assembled.
+- **Outside review omitted (2026-12-10).** The corresponding author
+  instructed that the OpenCode `ship-reviewer` review be omitted and the
+  work done in-session; a labelled self-review was recorded instead
+  (`notes/jss/self-review-2026-12-10.md`).
 
 ## What is complete
 

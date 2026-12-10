@@ -72,3 +72,21 @@ Python 3.14.4, Pandoc 3.8.
    draft PDF.
 5. Submit via the JSS system after author approval; record the receipt
    in `ROADMAP.md`.
+
+## Supplement (2026-12-10, author details and packet)
+
+- Byline order changed to Bannister, Ben, Mashat at the corresponding
+  author's instruction. Bannister ORCID 0009-0002-3302-9558 from his
+  GitHub profile link and ORCID record; verified e-mail
+  `jzbannister@atbu.edu.ng` used as the corresponding-author address.
+- Ben/Mashat affiliations from their shared published record
+  (Asian J Probab Stat 2025, doi:10.9734/ajpas/2025/v27i7779).
+  CRediT: Ben/Mashat conceptualization (ideas); Bannister software
+  lead and writing lead (built the product).
+- Outside review omitted by instruction; see
+  `notes/jss/self-review-2026-12-10.md`.
+- Submission packet: `notes/jss/submission/` (19 files). Archive
+  rebuilt from current source so the submitted package lists all
+  three authors.
+- Status: NOT submitted. JSS and CRAN (or Zenodo) submission await
+  the authors' approval after reviewing these copies.

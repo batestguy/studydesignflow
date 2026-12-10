@@ -32,13 +32,20 @@ and its [replication code](https://www.jstatsoft.org/article/download/v114i04/47
   Its author selected and graded the cases without blinding, and some cases
   were chosen because the package was built for them. It did not include
   `vtree` or a Python comparison.
-- The reviewed local site credits Jerry Bannister, Yusuf Strong Mashat, and
-  Esther Ben in that order. Those credit edits still await publication.
-  Record the same order on the planned manuscript byline. Collect each
-  person's confirmed affiliation, ORCID if available, and actual contribution
-  before submission. [CRediT role definitions](https://credit.niso.org/contributor-roles-defined/)
-- The refreshed comparison has run. The paper-specific reproduction script,
-  outside review, and manuscript are open. The roadmap records the milestone status.
+- The reviewed local site credits Jerry Bannister, Esther Ben, and Yusuf Strong Mashat in that
+  order (corresponding author's updated instruction, 2026-12-10). Those
+  credit edits still await publication. Affiliations confirmed from the
+  published record: Bannister and Ben, Department of Statistics, ATBU
+  Bauchi; Mashat, Plateau State College of Health Technology, Pankshin.
+  Contributions (CRediT): Ben and Mashat --- conceptualization (ideas);
+  Bannister --- software and writing (built the product). Bannister's
+  ORCID is 0009-0002-3302-9558; no public ORCID found for Ben/Mashat. [CRediT role definitions](https://credit.niso.org/contributor-roles-defined/)
+- The refreshed comparison has run; the reproduction script, `code.html`,
+  self-review (outside review omitted by the corresponding author's
+  instruction), and manuscript draft are complete. The submission packet
+  is assembled in `notes/jss/submission/` and shown to the authors before
+  submission. Remaining: author approval to submit, and CRAN/Zenodo
+  publication of the credit-updated archive. The roadmap records status.
   [Roadmap](../ROADMAP.md)
 
 ### Phase 1 — Compare the tools on shared cases

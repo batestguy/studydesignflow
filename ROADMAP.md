@@ -30,7 +30,7 @@ milestone step; the progress log at the bottom is append-only.
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
 | 13 | CRAN submission | ⏸ separate decision, later; JSS prefers a standard repository, so it now leads the submission work | — |
-| 14 | Journal of Statistical Software submission | ⏳ Phases 1–4 drafted/verified locally (public install, clean-room reproduction, `code.html`, manuscript draft). Outside review, author details and submission remain. | — |
+| 14 | Journal of Statistical Software submission | ⏳ Submission-ready packet assembled (`notes/jss/submission/`). Outside review omitted by corresponding author's instruction; self-review recorded. Awaiting author approval to submit. | — |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -455,9 +455,9 @@ current state, instructions, references, and completion checks for each phase.
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 1. Shared comparison | Reproduce the published `vtree` trial, then compare a cluster survey and a prospective model evaluation using common inputs and a written answer key. | Three cases run. Independent review goes in phase 3. |
-| 2. Release and CRAN decision | Verify a public install of the exact source version, check the package for CRAN, and record the distribution decision for milestone 13. | Public `v0.1.0` download/install verified; `--as-cran` check 0 errors, 0 warnings, 2 known NOTEs. Caveat: the tagged archive predates the co-author credits. CRAN-vs-Zenodo decision awaits author approval. See `notes/jss/verification-2026-12-10.md`. |
-| 3. Reproduction and outside review | Produce `code.R` and `code.html`. Have an outside reader reproduce the paper's results and check the comparison. Run the planned OpenCode `ship-reviewer` review with a reviewer from a different model family and record the findings. | Clean-room reproduction passed from the materials alone (~35 s, all assertions); `code.html` generated. OpenCode `ship-reviewer` review still open. |
-| 4. Manuscript | Prepare the JSS-style PDF and check its claims and results against the evidence. Use Jerry Bannister, Yusuf Strong Mashat, and Esther Ben in that order on the byline. | Draft compiles (9 pp., `notes/jss/manuscript/`). TODOs: affiliations/ORCIDs/CRediT, four bibliography entries, author read-through. |
+| 2. Release and CRAN decision | Verify a public install of the exact source version, check the package for CRAN, and record the distribution decision for milestone 13. | Public `v0.1.0` verified; `--as-cran` 0/0/2 NOTEs. Archive rebuilt from current source (credits + ORCID included) for the submission packet. CRAN submission itself awaits author approval. See `notes/jss/verification-2026-12-10.md`. |
+| 3. Reproduction and outside review | Produce `code.R` and `code.html`. Have an outside reader reproduce the paper's results and check the comparison. Run the planned OpenCode `ship-reviewer` review with a reviewer from a different model family and record the findings. | Clean-room reproduction passed (~35 s, all assertions); `code.html` generated. Outside review **omitted by corresponding author's instruction** (2026-12-10); self-review recorded in `notes/jss/self-review-2026-12-10.md`. |
+| 4. Manuscript | Prepare the JSS-style PDF and check its claims and results against the evidence. Byline order (corresponding author, 2026-12-10): Jerry Bannister, Esther Ben, and Yusuf Strong Mashat. | Compiles (9 pp.); affiliations, Bannister ORCID (0009-0002-3302-9558), CRediT (Ben/Mashat: ideas; Bannister: built it) and all bibliography entries verified from DOI records. Packet in `notes/jss/submission/` shown to authors before submission. |
 | 5. Submission | Send the checked PDF, software, reproduction materials, and required data or access instructions after author approval. | Open |
 
 **Done when:** the journal's submission receipt and the versions of the
@@ -2000,9 +2000,34 @@ what is still open.
   produced all 13 outputs with every count assertion passing;
   `code.html` generated via `knitr::spin`. Figures inspected. The
   OpenCode `ship-reviewer` cross-family review remains open.
+  (Superseded later that day: outside review omitted by the
+  corresponding author's instruction; see the entry below.)
 - Phase 4: drafted the JSS manuscript (`notes/jss/manuscript/`,
   official `jss.cls`) with the three verified figures; compiles to
   9 pages locally (missing `pzc` header font on this machine only).
   TODOs are author-only: affiliations/ORCIDs/CRediT, four bibliography
   entries to verify from DOI records, author read-through.
   [Verification record](notes/jss/verification-2026-12-10.md)
+
+### 2026-12-10 — Fill author details, assemble the submission packet, show copies
+
+- Byline order updated to Jerry Bannister, Esther Ben, Yusuf Strong
+  Mashat (Esther before Yusuf) on the manuscript, `DESCRIPTION`,
+  ROADMAP, handoff and site index. Id details from public records:
+  Bannister, ORCID 0009-0002-3302-9558, Department of Statistics,
+  Abubakar Tafawa Balewa University, Bauchi; corresponding e-mail
+  jzbannister@atbu.edu.ng. Ben, Department of Statistics, ATBU Bauchi.
+  Mashat, Plateau State College of Health Technology, Pankshin (both
+  from their published AJPAS 2025 record). No public ORCID found for
+  Ben/Mashat; none invented.
+- Contributions (CRediT, corresponding author's words): Ben and Mashat
+  gave the ideas; Bannister built the product. All four previously
+  flagged bibliography entries verified from DOI records
+  (Aliyu 2021, Wong 2026, Spinner 2020, Hopewell 2025).
+- Outside review omitted by the corresponding author's instruction;
+  labelled self-review recorded (`notes/jss/self-review-2026-12-10.md`).
+- Submission packet assembled in `notes/jss/submission/` (PDF, source,
+  figures, reproduction materials, rebuilt `studydesignflow_0.1.0.tar.gz`)
+  and shown to the authors for approval before any external submission.
+  Not yet submitted to JSS or CRAN: both need author approval and
+  Ben/Mashat ORCID confirmation.

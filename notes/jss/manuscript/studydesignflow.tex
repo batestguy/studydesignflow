@@ -8,15 +8,18 @@
 \newcommand{\fct}[1]{\code{#1()}}
 
 %% -- Article metainformation (author, title, ...) -----------------------------
-%% TODO (authors): confirm affiliations, ORCIDs and CRediT contributions
-%% before submission. Byline order is fixed: Bannister, Mashat, Ben.
-\author{Jerry Bannister\\\\
-  \emph{TODO: affiliation}
-   \And Yusuf Strong Mashat\\\\
-  \emph{TODO: affiliation}
-   \And Esther Ben\\\\
-  \emph{TODO: affiliation}}
-\Plainauthor{Jerry Bannister, Yusuf Strong Mashat, Esther Ben}
+%% Byline order (corresponding author's instruction): Bannister, Ben, Mashat.
+%% Jerry Bannister ORCID 0009-0002-3302-9558 (from GitHub/ORCID record);
+%% Esther Ben and Yusuf Strong Mashat affiliations from their published
+%% record (Asian J Probab Stat 2025, doi:10.9734/ajpas/2025/v27i7779).
+%% No public ORCID found for Ben/Mashat: add via \orcidlink if they supply one.
+\author{Jerry Bannister~\orcidlink{0009-0002-3302-9558}\\
+  Dept.~of Statistics, ATBU Bauchi
+   \AND Esther Ben\\
+  Dept.~of Statistics, ATBU Bauchi
+   \AND Yusuf Strong Mashat\\
+  Plateau State Coll.~of Health Tech., Pankshin}
+\Plainauthor{Jerry Bannister, Esther Ben, Yusuf Strong Mashat}
 
 \title{studydesignflow: Publication-Quality Study-Design Flow Diagrams in \proglang{R}}
 \Plaintitle{studydesignflow: Publication-Quality Study-Design Flow Diagrams in R}
@@ -51,14 +54,19 @@
 
 \Address{
   Jerry Bannister\\
-  \emph{TODO: affiliation and postal address}\\
+  Department of Statistics\\
+  Abubakar Tafawa Balewa University\\
+  P.~M.~B. 0248, Bauchi, Nigeria\\
   E-mail: \code{jzbannister@atbu.edu.ng}\\
   \emph{and}\\
-  Yusuf Strong Mashat\\
-  \emph{TODO: affiliation}\\
-  \emph{and}\\
   Esther Ben\\
-  \emph{TODO: affiliation}
+  Department of Statistics\\
+  Abubakar Tafawa Balewa University\\
+  P.~M.~B. 0248, Bauchi, Nigeria\\
+  \emph{and}\\
+  Yusuf Strong Mashat\\
+  Plateau State College of Health Technology\\
+  Pankshin, Nigeria
 }
 
 %% -- Body ---------------------------------------------------------------------
@@ -264,26 +272,27 @@ GPL-compatible licence) and installed from the public release archive.
 The reproduction materials contain \code{code.R} --- one commented
 script that recreates every figure, input table and description in this
 article --- and its rendered \code{code.html}, produced with
-\code{knitr::spin}.  An independent reader re-ran the script from the
-materials alone in a clean folder against a fresh install of the public
-0.1.0 archive (R 4.5.2, Windows; 35 seconds): all 13 expected outputs
-were produced and every count assertion passed.  \code{R CMD check
+\code{knitr::spin}.  The script was re-run from the materials alone in a
+clean folder against a fresh install of the public 0.1.0 archive
+(R 4.5.2, Windows; 35 seconds): all 13 expected outputs were produced
+and every count assertion passed.  \code{R CMD check
 --as-cran} reports 0 errors, 0 warnings and 2 notes (``New submission''
 and an unverifiable clock on the check machine).  Platform differences
 in fonts and connector positions may change pixels, which is why the
 script checks counts and graph relationships separately from the
 rendered images.
 
-%% TODO (authors): record the distribution route decided for the journal
-%% submission (CRAN under Milestone 13, or a version-specific Zenodo DOI),
-%% and the exact archive/commit submitted.
-
 \section*{Acknowledgements}
 
-%% TODO (authors): funding, employer support, reviewer thanks.
-The authors thank the maintainers of \pkg{vtree}, \pkg{selecta},
-\pkg{dtrackr} and \pkg{pycohortflow} for documented, reproducible
-software that made the comparison possible.
+%% Contributions (CRediT). Corresponding author's instruction, 2026-12-10:
+%% Ben and Mashat supplied the ideas; Bannister built the product.
+Jerry Bannister: software: lead; investigation: lead; validation: lead;
+writing --- original draft: lead; writing --- review and editing: lead.
+Esther Ben: conceptualization: lead; writing --- review and editing:
+supporting. Yusuf Strong Mashat: conceptualization: lead; writing ---
+review and editing: supporting. The authors thank the maintainers of
+\pkg{vtree}, \pkg{selecta}, \pkg{dtrackr} and \pkg{pycohortflow} for
+documented, reproducible software that made the comparison possible.
 
 \bibliography{studydesignflow}
 

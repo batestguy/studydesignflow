@@ -1,0 +1,299 @@
+\documentclass[article]{jss}
+
+%% -- LaTeX packages and custom commands ---------------------------------------
+\IfFileExists{orcidlink.sty}{\usepackage{orcidlink}}{\newcommand{\orcidlink}[1]{}}
+\usepackage{lmodern}
+\usepackage{graphicx}
+%% \pkg and \code are provided by jss.cls; only \fct is custom.
+\newcommand{\fct}[1]{\code{#1()}}
+
+%% -- Article metainformation (author, title, ...) -----------------------------
+%% Byline order (corresponding author's instruction): Bannister, Ben, Mashat.
+%% Jerry Bannister ORCID 0009-0002-3302-9558 (from GitHub/ORCID record);
+%% Esther Ben and Yusuf Strong Mashat affiliations from their published
+%% record (Asian J Probab Stat 2025, doi:10.9734/ajpas/2025/v27i7779).
+%% No public ORCID found for Ben/Mashat: add via \orcidlink if they supply one.
+\author{Jerry Bannister~\orcidlink{0009-0002-3302-9558}\\
+  Dept.~of Statistics, ATBU Bauchi
+   \AND Esther Ben\\
+  Dept.~of Statistics, ATBU Bauchi
+   \AND Yusuf Strong Mashat\\
+  Plateau State Coll.~of Health Tech., Pankshin}
+\Plainauthor{Jerry Bannister, Esther Ben, Yusuf Strong Mashat}
+
+\title{studydesignflow: Publication-Quality Study-Design Flow Diagrams in \proglang{R}}
+\Plaintitle{studydesignflow: Publication-Quality Study-Design Flow Diagrams in R}
+\Shorttitle{studydesignflow: Study-Design Flow Diagrams}
+
+\Abstract{
+  Study reports need a figure that shows how the analysed data came to be:
+  who was screened, sampled, assigned, excluded, linked or split, and in
+  what numbers.  The \pkg{studydesignflow} package draws such diagrams from
+  short pipe-able \proglang{R} code, one verb per stage.  Counts can be typed
+  and drawn as given, or computed from a data frame, in which case every
+  box keeps the rows behind it so a reader can trace each number to its
+  source records.  Exclusions hang beside the step they leave, steps can
+  record who did them, with what tool, and when, and every diagram carries
+  a plain-language written description for screen-reader users.
+  Alongside flow diagrams the package draws cross-validation fold grids and
+  study timelines on a scaled axis.  A separate \fct{flow_check} reports
+  numbers that do not add up without ever editing the figure.
+  A spreadsheet reader and an in-browser builder let non-programmers draw
+  the same designs with the same underlying calls.  The package is
+  released under the MIT licence.  This article explains the design,
+  shows worked examples redrawn from published studies, and compares
+  \pkg{studydesignflow} with \pkg{vtree}, \pkg{selecta}, \pkg{dtrackr} and
+  \pkg{pycohortflow} on three shared cases whose inputs and expected
+  results were fixed before drawing.
+}
+
+\Keywords{study design, flow diagram, CONSORT, PRISMA, cluster sample,
+  cross-validation, alternative text, \proglang{R}}
+\Plainkeywords{study design, flow diagram, CONSORT, PRISMA, cluster sample,
+  cross-validation, alternative text, R}
+
+\Address{
+  Jerry Bannister\\
+  Department of Statistics\\
+  Abubakar Tafawa Balewa University\\
+  P.~M.~B. 0248, Bauchi, Nigeria\\
+  E-mail: \code{jzbannister@atbu.edu.ng}\\
+  \emph{and}\\
+  Esther Ben\\
+  Department of Statistics\\
+  Abubakar Tafawa Balewa University\\
+  P.~M.~B. 0248, Bauchi, Nigeria\\
+  \emph{and}\\
+  Yusuf Strong Mashat\\
+  Plateau State College of Health Technology\\
+  Pankshin, Nigeria
+}
+
+%% -- Body ---------------------------------------------------------------------
+
+\begin{document}
+
+\section{Introduction}
+
+Every empirical paper must answer a deceptively simple question: how did
+these data come to be?  A randomised trial reports how many patients were
+screened, excluded, randomised and started treatment in each arm.  A
+household survey describes how enumeration areas were sampled, households
+listed within them, and adults interviewed.  A prediction-model study
+distinguishes historical data used for tuning from later encounters used
+for evaluation.  Reporting guidelines such as CONSORT~\citep{Hopewell2025},
+PRISMA~\citep{Page2021} and TRIPOD+AI~\citep{Collins2024} all require a flow
+figure, yet authors usually draw them by hand, in presentation software or
+with tools built for a single design.
+
+\pkg{studydesignflow} takes a different route: the diagram is code.
+Each stage of a study is one pipe-able verb --- \fct{flow_start},
+\fct{flow_split}, \fct{flow_assign}, \fct{flow_exclude}, \fct{flow_pool},
+\fct{flow_link}, \fct{flow_copy}, \fct{flow_loop},
+\fct{flow_partition} and others --- and the result is a restyleable
+\pkg{ggplot2} object at the diagram's natural size, saved as PDF or PNG.
+The layout engine guarantees, and the test suite checks as data, that no
+boxes overlap, no connector passes through a box, split parents sit
+centred over their children, and brackets span exactly their sources.
+
+Two commitments shape the package.  First, counts are never silently
+altered: typed counts are drawn exactly as typed, and data-backed counts
+keep their source rows reachable through \fct{flow_data}, so every number
+in a box can be traced and audited.  \fct{flow_check} reports arithmetic
+that does not add up --- splits larger than their parent, exclusion
+reasons that do not sum to their total, missing units or dates --- but it
+only reports; it never edits or blocks a diagram.  Second, every diagram
+has a plain-language description.  \fct{flow_describe} returns short
+alternative text and \fct{flow_long_description} a nested list following
+the W3C complex-images guidance; saved SVG files embed title and
+description with linked identifiers.
+
+The same approach describes how observations move through very different
+kinds of study: lab experiments, trials with dropouts, multi-stage cluster
+surveys, systematic reviews with two streams, and machine-learning
+evaluations where the roles of training, validation and test data must
+stay visibly separate.  Two further diagram types reuse the idea:
+\fct{flow_folds} draws cross-validation grids (rows are folds, blocks are
+train/test assignments, including blocked, expanding-window and
+rolling-window time-series designs), and \fct{flow_timeline} draws study
+events on a scaled calendar or elapsed-time axis.  The package documents
+splits the user has already made; it never splits data at random and
+never fits models.
+
+Readers who do not program can use the same verbs indirectly:
+\fct{flow_read_sheet} reads a spreadsheet with one row per step, and a
+browser builder published with the documentation runs the identical flow
+calls in the visitor's browser, showing the equivalent \proglang{R} code
+and keeping data on the visitor's computer.
+
+\section{Building a flow}
+
+Figure~\ref{fig:trial} redraws the three-arm remdesivir trial of
+\citet{Spinner2020} as simplified by \citet{BarrowmanWebster2025},
+\S4 and Figure~25.  The code is short enough to audit against the
+published counts:
+
+\begin{verbatim}
+design <- flow_start("Patients assessed", n = 612, unit = "patients") |>
+  flow_exclude("Excluded", n = 16,
+    reasons = c("Ineligible" = 13, "Withdrew consent" = 3)) |>
+  flow_split("Randomisation", "Randomised", n = 596) |>
+  flow_assign("Allocation",
+    c("10-day remdesivir", "5-day remdesivir", "Standard care"),
+    n = c(197, 199, 200), method = "random") |>
+  flow_exclude("Did not start", n = c(4, 8),
+    from = c("10-day remdesivir", "5-day remdesivir")) |>
+  flow_outcome("Intervention start", "Started remdesivir",
+    n = c(193, 191),
+    from = c("10-day remdesivir", "5-day remdesivir"))
+\end{verbatim}
+
+\begin{figure}[tbp]
+\begin{center}
+\includegraphics[width=0.82\textwidth]{figures/trial-studydesignflow.png}
+\end{center}
+\caption{The published three-arm trial redrawn with
+  \pkg{studydesignflow}. 612 patients assessed, 16 excluded (13
+  ineligible, 3 withdrew consent), 596 randomised into arms of 197, 199
+  and 200; 193 and 191 started remdesivir in the two remdesivir arms.
+  The standard-care branch stops at allocation, as in the published
+  comparison.}\label{fig:trial}
+\end{figure}
+
+The reproduction materials assert every one of these counts
+programmatically --- node counts, exclusion totals, reasons, parents ---
+and require \fct{flow_check} to report no problems, so the figure cannot
+drift from the numbers above without the script failing.
+
+Counts may instead come from a data frame: \code{flow_start(data = , count = )}
+stores the data once, and \code{by =} / \code{where =} arguments compute each
+box's count from its rows.  \fct{flow_edit} can then correct a label or a
+typed count afterwards; edited counts are marked as typed so provenance
+is never ambiguous.
+
+Steps can also say what was done to the records: \code{unit =} states what
+a number counts (patients, households, encounters), \code{kind =} marks
+steps done to data rather than to physical units (drawn with a dashed
+edge, never colour alone), and \code{step_details(who, tool, when, where, how)}
+attaches provenance that is printed as a numbered key under the figure
+and always included in the written description.  Figure~\ref{fig:model}
+shows these in use.
+
+\section{Examples redrawn from published studies}
+
+The package was tested against 117 textbook designs, graded against
+answer keys written before drawing, and against 25 workflow figures
+redrawn from published papers (11 openly licensed, each count traced to
+its source).  Two of those cases also anchor the comparison in
+Section~\ref{sec:comparison}.
+
+Figure~\ref{fig:survey} shows the cluster household survey of
+\citet{Aliyu2021}: a 2006 census frame of 662,855 enumeration areas, 3,848
+areas selected with probability proportional to size, 97,250 households
+within sampled areas, and 186,405 adults interviewed.  The three counting
+units --- areas, households, people --- stay distinct and labelled at
+every stage.
+
+\begin{figure}[tbp]
+\begin{center}
+\includegraphics[width=0.72\textwidth]{figures/survey-studydesignflow.png}
+\end{center}
+\caption{Aliyu et al.'s cluster household survey. Selection is with
+  probability proportional to size; units change from enumeration areas
+  to households to people and are labelled as such.}\label{fig:survey}
+\end{figure}
+
+Figure~\ref{fig:model} shows the prospective evaluation of locally tuned
+sepsis models by \citet{Wong2026}.  Historical inpatient data lead to a
+locally tuned model at each site; a separate prospective stream reports
+227,091 encounters (7,401 meeting Sepsis-3 criteria and 219,690 not)
+dated 31 August 2023 to 11 March 2025 across four health systems.  Only
+the prospective stream feeds the reported cohort, unreported counts stay
+blank rather than being invented, and the two streams meet only at the
+comparison step.  Dashed edges mark steps done to data.  (The article's
+prose gives 221,695 encounters without sepsis; its Abstract and Table~1
+agree on 219,690, which reconciles with the site counts and the overall
+total, so the reproduction uses 219,690.)
+
+\begin{figure}[tbp]
+\begin{center}
+\includegraphics[width=0.62\textwidth]{figures/model-studydesignflow.png}
+\end{center}
+\caption{Prospective evaluation of locally tuned models. Historical
+  tuning and later evaluation are separate streams until the comparison;
+  dashed edges mark steps done to data.}\label{fig:model}
+\end{figure}
+
+\section{Comparison on shared cases}\label{sec:comparison}
+
+Claims about neighbouring packages are easy to make and hard to check.
+We therefore reproduced three published cases with shared inputs and an
+expected-results key fixed before drawing (\code{comparison.md} in the
+reproduction materials), using \pkg{studydesignflow} 0.1.0,
+\pkg{vtree} 5.7.0, \pkg{selecta} 0.6.1, \pkg{dtrackr} 0.5.0 and
+\pkg{pycohortflow} 0.2.0.  Each script asserts the key counts, so a
+render is evidence that the script runs, while direction and meaning of
+connections were read against the key.  Cases outside a tool's documented
+scope were tested only on the slice that scope covers and are reported
+as such, not scored as failures.
+
+The trial (Figure~\ref{fig:trial}) is \pkg{vtree}'s home ground: it
+reproduces the published nested-subset diagram from reconstructed
+participant rows, and the same allocation and start facts are recoverable
+from both outputs.  \pkg{pycohortflow}'s documented vertical sequence
+calculates the 16 screening exclusions from the 612 assessed and 596
+randomised inputs; its parallel allocations are outside that slice.
+For the survey, \pkg{selecta} expresses the area frame and sampled areas
+as a same-unit flow; the later changes of unit are outside this slice,
+and \pkg{studydesignflow} carries all three units through one figure.
+For the model case, \pkg{selecta} partitions the reported cohort and
+\pkg{dtrackr} tracks the four published site aggregates --- four rows
+representing sites, with encounter counts summed explicitly --- while
+neither attempts the historical-tuning plus prospective-evaluation
+workflow that \pkg{studydesignflow} draws in full.
+
+The honest summary is division of labour.  \pkg{vtree} is the natural
+tool when the data are participant rows with nested subsets;
+\pkg{selecta} warns about typed numbers that do not add up at entry
+time; \pkg{dtrackr} follows an \proglang{R} data pipeline;
+\pkg{pycohortflow} draws a linear cohort sequence in Python.  What
+\pkg{studydesignflow} adds is one caption-wide picture type that keeps
+several counting units, converging and diverging branches, data-steps
+and physical steps, and outcome events in a single checked, described
+figure --- and counts that trace back to their source rows when the
+rows exist.  Specialist packages such as \pkg{PRISMA2020} remain better
+for their single reporting standard, and nothing here attempts to replace
+them.
+
+\section{Availability and reproduction}
+
+\pkg{studydesignflow} 0.1.0 is released under the MIT licence (a
+GPL-compatible licence) and installed from the public release archive.
+The reproduction materials contain \code{code.R} --- one commented
+script that recreates every figure, input table and description in this
+article --- and its rendered \code{code.html}, produced with
+\code{knitr::spin}.  The script was re-run from the materials alone in a
+clean folder against a fresh install of the public 0.1.0 archive
+(R 4.5.2, Windows; 35 seconds): all 13 expected outputs were produced
+and every count assertion passed.  \code{R CMD check
+--as-cran} reports 0 errors, 0 warnings and 2 notes (``New submission''
+and an unverifiable clock on the check machine).  Platform differences
+in fonts and connector positions may change pixels, which is why the
+script checks counts and graph relationships separately from the
+rendered images.
+
+\section*{Acknowledgements}
+
+%% Contributions (CRediT). Corresponding author's instruction, 2026-12-10:
+%% Ben and Mashat supplied the ideas; Bannister built the product.
+Jerry Bannister: software: lead; investigation: lead; validation: lead;
+writing --- original draft: lead; writing --- review and editing: lead.
+Esther Ben: conceptualization: lead; writing --- review and editing:
+supporting. Yusuf Strong Mashat: conceptualization: lead; writing ---
+review and editing: supporting. The authors thank the maintainers of
+\pkg{vtree}, \pkg{selecta}, \pkg{dtrackr} and \pkg{pycohortflow} for
+documented, reproducible software that made the comparison possible.
+
+\bibliography{studydesignflow}
+
+\end{document}
