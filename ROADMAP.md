@@ -29,7 +29,7 @@ milestone step; the progress log at the bottom is append-only.
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
-| 13 | CRAN submission | ⏸ separate decision, later; JSS prefers a standard repository, so it now leads the submission work | — |
+| 13 | CRAN submission | ⏳ Submitted 2026-12-10 (resubmission pkg_id 366053), awaiting maintainer email confirmation, then CRAN review | 2026-12-10 |
 | 14 | Journal of Statistical Software submission | ✅ Submitted 2026-12-10 (JSS submission #7098), awaiting editorial prescreening. Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
@@ -439,7 +439,7 @@ milestone 14, before the JSS manuscript is assembled. The roadmap's open
 risk about a cross-family review is unchanged until it runs.
 [First-release status](notes/release-status-2026-12-09.md)
 
-### Milestone 13 — CRAN submission ⏸
+### Milestone 13 — CRAN submission ⏳ (submitted, confirmation pending)
 
 A separate decision, taken after milestone 12. JSS prefers software that is
 available from a standard repository rather than only GitHub, so this
@@ -2113,3 +2113,27 @@ what is still open.
   from Brave). Awaiting the author's GitHub sign-in in that window
   before enabling `batestguy/studydesignflow` and publishing a new
   GitHub release (existing `v0.1.0` predates `.zenodo.json`).
+
+### 2026-12-10 — Zenodo DOI minted (10.5281/zenodo.25059599)
+
+- Zenodo GitHub integration enabled for `batestguy/studydesignflow`
+  (toggle ON) after the corresponding author's GitHub sign-in +
+  **Authorize zenodo** in the Playwright session. Earlier sync hit a
+  403 stale-state page, then synced normally (repo listed, ON).
+- Two failed archive attempts diagnosed from Zenodo's Errors tab:
+  (1) `resource_type` as an object -> "Not a valid string";
+  (2) `resource_type` as a string -> "Missing data for required
+  field" (GitHub agent ignores `resource_type`; official example
+  uses `"upload_type": "software"`).
+- Fixed `.zenodo.json` to `"upload_type": "software"`, deleted and
+  recreated the canonical GitHub release/tag `v0.1.0` at commit
+  `09a9d30` (the failed `v0.1.0-zenodo` release remains as a record
+  and was not archived). CRAN wording in the metadata was also
+  corrected to "submitted, confirmation pending" (not yet on CRAN).
+- Published: **version DOI 10.5281/zenodo.25059599**
+  (https://doi.org/10.5281/zenodo.25059599), concept DOI
+  10.5281/zenodo.25059598. Record verified via the Zenodo API:
+  Software, MIT, open access, 2026-12-10, creators Bannister
+  (ORCID 0009-0002-3302-9558, ATBU) / Ben (ATBU) / Mashat (Plateau
+  State University, Bokkos), file
+  `batestguy/studydesignflow-v0.1.0.zip`.

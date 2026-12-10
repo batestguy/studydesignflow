@@ -36,6 +36,12 @@ work. What comes next is in
 
 The test behind this list, and its limits: `notes/comparison-2026-11-25.md`.
 
+## Cite this software
+
+Bannister, Jerry, Esther Ben, and Yusuf Strong Mashat (2026). *studydesignflow: Publication-Quality Study-Design Flow Diagrams in R* (Version v0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25059599 (concept DOI: https://doi.org/10.5281/zenodo.25059598).
+
+Accompanying article submitted to the *Journal of Statistical Software* (submission #7098, 2026-12-10). CRAN submission of version 0.1.0 is pending maintainer confirmation / CRAN review.
+
 ## Install
 
 ```r
