@@ -10,13 +10,11 @@ the lessons, task guides or galleries.
 
 ## Journal submission handoff
 
-**Start here:** use [Section 4 of the vtree paper](https://www.jstatsoft.org/article/download/v114i04/4757)
-and its [replication code](https://www.jstatsoft.org/article/download/v114i04/4759)
-to recreate the published three-arm trial diagram in `vtree` and
-`studydesignflow`. Extract the counts and branches into a shared input and
-write the expected result before grading either figure. The trial is the
-first comparison because it tests a task already demonstrated in the
-*Journal of Statistical Software* (JSS).
+**Resume here:** the [three shared comparisons](jss/comparison.md) have run.
+Use their saved inputs and scripts to assemble the paper's reproduction
+materials and prepare the independent review. The direct trial comparison
+follows [Section 4 of the vtree paper](https://www.jstatsoft.org/article/download/v114i04/4757)
+and its [replication code](https://www.jstatsoft.org/article/download/v114i04/4759).
 
 ### Starting state
 
@@ -39,8 +37,8 @@ first comparison because it tests a task already demonstrated in the
   Record the same order on the planned manuscript byline. Collect each
   person's confirmed affiliation, ORCID if available, and actual contribution
   before submission. [CRediT role definitions](https://credit.niso.org/contributor-roles-defined/)
-- The refreshed comparison, paper-specific reproduction script, outside
-  review, and manuscript are open. The roadmap records the milestone status.
+- The refreshed comparison has run. The paper-specific reproduction script,
+  outside review, and manuscript are open. The roadmap records the milestone status.
   [Roadmap](../ROADMAP.md)
 
 ### Phase 1 — Compare the tools on shared cases

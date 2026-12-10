@@ -30,7 +30,7 @@ milestone step; the progress log at the bottom is append-only.
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
 | 13 | CRAN submission | ⏸ separate decision, later; JSS prefers a standard repository, so it now leads the submission work | — |
-| 14 | Journal of Statistical Software submission | ⏳ Handoff ready. Next is the shared trial comparison with `vtree`. | — |
+| 14 | Journal of Statistical Software submission | ⏳ Shared comparisons rendered. Reproduction and outside review next. | — |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -454,7 +454,7 @@ current state, instructions, references, and completion checks for each phase.
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
-| 1. Shared comparison | Reproduce the published `vtree` trial, then compare a cluster survey and an external-validation study using common inputs and a written answer key. | Next |
+| 1. Shared comparison | Reproduce the published `vtree` trial, then compare a cluster survey and a prospective model evaluation using common inputs and a written answer key. | Three cases run. Independent review goes in phase 3. |
 | 2. Release and CRAN decision | Verify a public install of the exact source version, check the package for CRAN, and record the distribution decision for milestone 13. | Can run alongside phase 1 |
 | 3. Reproduction and outside review | Produce `code.R` and `code.html`. Have an outside reader reproduce the paper's results and check the comparison. Run the planned OpenCode `ship-reviewer` review with a reviewer from a different model family and record the findings. | Open |
 | 4. Manuscript | Prepare the JSS-style PDF and check its claims and results against the evidence. Use Jerry Bannister, Yusuf Strong Mashat, and Esther Ben in that order on the byline. | Open |
@@ -1979,3 +1979,10 @@ what is still open.
   The [submission handoff](notes/documentation-handoff.md#journal-submission-handoff)
   records the five phases and completion checks. Comparison, review, and
   manuscript work are still open.
+
+### 2026-12-10 — Run the shared comparisons
+
+- Reproduced the published three-arm trial in `vtree` and `studydesignflow`
+  with a shared seven-row input. Also rendered the survey and prospective
+  model cases and recorded the parts represented by `selecta`, `dtrackr`,
+  and `pycohortflow`. [Comparison inputs, scripts and results](notes/jss/comparison.md)
