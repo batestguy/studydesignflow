@@ -1,0 +1,39 @@
+{
+  "creators": [
+    {
+      "name": "Bannister, Jerry",
+      "affiliation": "Department of Statistics, Abubakar Tafawa Balewa University, Bauchi, Nigeria",
+      "orcid": "0009-0002-3302-9558"
+    },
+    {
+      "name": "Ben, Esther",
+      "affiliation": "Department of Statistics, Abubakar Tafawa Balewa University, Bauchi, Nigeria"
+    },
+    {
+      "name": "Mashat, Yusuf Strong",
+      "affiliation": "Plateau State University, Bokkos, Nigeria"
+    }
+  ],
+  "title": "studydesignflow: Publication-Quality Study-Design Flow Diagrams in R",
+  "description": "R package for documenting study designs with publication-quality flow diagrams and cross-validation grids. Built with pipe-friendly verbs (flow_start, flow_split, flow_assign, flow_cluster, flow_select, flow_exclude, flow_apply, flow_outcome, flow_copy, flow_pool, flow_link, flow_loop, flow_partition, flow_timeline, flow_folds); counts may be typed as given or computed from a data frame with every box keeping its source rows (flow_data); flow_check reports counts that do not add up without editing the diagram; every diagram carries a plain-language description for alternative text (flow_describe). Also available from CRAN as studydesignflow. Accompanies the Journal of Statistical Software article (submission #7098, 2026-12-10).",
+  "license": "MIT",
+  "resource_type": {
+    "type": "software",
+    "subtype": "package"
+  },
+  "keywords": [
+    "R",
+    "study design",
+    "flow diagram",
+    "CONSORT",
+    "PRISMA",
+    "cluster sample",
+    "cross-validation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/batestguy/studydesignflow",
+      "relation": "isSupplementTo"
+    }
+  ]
+}

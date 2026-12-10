@@ -21,3 +21,5 @@
 ^web$
 ^vignettes/articles$
 ^[^/]+\.[Mm][Pp]3$
+^\.zenodo\.json$
+^cran-comments\.md$
