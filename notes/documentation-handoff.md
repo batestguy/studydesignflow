@@ -36,7 +36,7 @@ and its [replication code](https://www.jstatsoft.org/article/download/v114i04/47
   order (corresponding author's updated instruction, 2026-12-10). Those
   credit edits still await publication. Affiliations confirmed from the
   published record: Bannister and Ben, Department of Statistics, ATBU
-  Bauchi; Mashat, Plateau State College of Health Technology, Pankshin.
+  Bauchi; Mashat, Plateau State University, Bokkos.
   Contributions (CRediT): Ben and Mashat --- conceptualization (ideas);
   Bannister --- software and writing (built the product). Bannister's
   ORCID is 0009-0002-3302-9558; no public ORCID found for Ben/Mashat. [CRediT role definitions](https://credit.niso.org/contributor-roles-defined/)

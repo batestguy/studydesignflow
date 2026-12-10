@@ -48,7 +48,7 @@ different route..." in correct order.
      Bauchi, Nigeria. ORCID 0009-0002-3302-9558 (Jerry's own only — do not
      assign it to co-authors).
   2. Esther Ben — Dept. of Statistics, Abubakar Tafawa Balewa University, Bauchi.
-  3. Yusuf Strong Mashat — Plateau State College of Health Technology, Pankshin.
+  3. Yusuf Strong Mashat — Plateau State University, Bokkos.
 - **Corresponding author:** Jerry Bannister, jzbannister@atbu.edu.ng
 - **Licence:** MIT
 - **Funding / conflicts:** none declared — **confirm with both co-authors

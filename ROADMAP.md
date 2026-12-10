@@ -2058,3 +2058,13 @@ what is still open.
 - Packet copies refreshed (8-page PDF/tex/bib) and opened for the authors.
   Web submission still pending: JSS OJS needs the corresponding author's
   own login; Milestone 14 stays open until the submission ID is recorded.
+
+### 2026-12-10 — Correct Yusuf Strong Mashat affiliation (Bokkos)
+
+- Corresponding author corrected Mashat's affiliation: Plateau State
+  University, Bokkos, Nigeria (previously recorded from the AJPAS 2025
+  record as Plateau State College of Health Technology, Pankshin).
+  Updated in the manuscript (byline + Affiliation block), submission
+  packet copies, SUBMISSION-CHECKLIST.md and
+  `notes/documentation-handoff.md`; PDF rebuilt (8 pp., clean except the
+  local `pzc` header font) and packet refreshed.
