@@ -2089,3 +2089,27 @@ what is still open.
   sole primary contact. Add their real addresses when they confirm
   them. Milestone 14 is complete on submission; the journal's peer
   review follows separately.
+
+### 2026-12-10 — Submit to CRAN (resubmission, pkg_id 366053)
+
+- First CRAN attempt (same day) reached Step 3 with pkg_id 366050, but
+  the maintainer confirmation email to `jzbannister@atbu.edu.ng` never
+  arrived and the package never entered CRAN's incoming queue.
+- Resubmitted at the corresponding author's request ("resubmit the
+  CRAN") via https://xmpalantir.wu.ac.at/cransubmit/ with the comment
+  referencing pkg_id 366050 and asking CRAN to cancel/ignore the
+  unconfirmed attempt. New submission **pkg_id 366053**.
+- Tarball unchanged: `studydesignflow_0.1.0.tar.gz`, 250,532 bytes,
+  MD5 `ec3cbb29cd7d704c02facb5e222a404c`; `R CMD check --as-cran
+  --no-manual` 0 errors, 0 warnings, 2 NOTEs ("New submission";
+  "unable to verify current time").
+- Still awaiting maintainer confirmation click on the emailed link;
+  only then does the package pass to CRAN review.
+
+### 2026-12-10 — Zenodo GitHub archiving pending GitHub sign-in in Playwright
+
+- Corresponding author is logged into Zenodo; "Sync now" redirects the
+  Playwright window to a fresh GitHub OAuth sign-in (separate session
+  from Brave). Awaiting the author's GitHub sign-in in that window
+  before enabling `batestguy/studydesignflow` and publishing a new
+  GitHub release (existing `v0.1.0` predates `.zenodo.json`).
