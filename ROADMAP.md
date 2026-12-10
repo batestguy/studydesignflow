@@ -2137,3 +2137,21 @@ what is still open.
   (ORCID 0009-0002-3302-9558, ATBU) / Ben (ATBU) / Mashat (Plateau
   State University, Bokkos), file
   `batestguy/studydesignflow-v0.1.0.zip`.
+
+### 2026-12-10 — README close-out and 30-second paper film
+
+- README rewritten thoroughly: current status table (milestones 0–14),
+  JSS submission #7098, Zenodo DOI 10.5281/zenodo.25059599, CRAN
+  pkg_id 366053 awaiting maintainer confirmation, test/check/reproduction
+  evidence, snapshot table of the three paper figures, and links to the
+  site, browser builder, textbook and workflow galleries.
+- New 30-second paper film `web/media/studydesignflow-paper-30s.mp4`
+  (765 KB, H.264/AAC, verified 30.0 s; poster
+  `studydesignflow-paper-30s-poster.png`) built from the paper figures
+  with the same soundtrack as the existing captioned walkthrough.
+  Frames at 3 s and 15 s extracted and inspected. Linked from the README
+  hero and Watch section. No claim is made that it is published on the
+  site until the Pages workflow next runs.
+- Session closed out pending only external events: CRAN maintainer
+  confirmation click (by the corresponding author), CRAN review, and
+  JSS prescreening.

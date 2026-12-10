@@ -3,23 +3,127 @@
 <!-- badges: start -->
 <!-- badges: end -->
 
-studydesignflow draws publication-quality study-design flow diagrams (splits,
-brackets that bring groups back together, outcomes) from a few lines of
-pipe-friendly R code. The result is a ggplot object you can restyle, save as
-PDF or PNG, and describe in plain sentences for alternative text. The
-aim: draw how your data came to be, in any field.
+**Publication-quality study-design flow diagrams in R** — draw how your data
+came to be, check that the counts add up, and describe the result in plain
+sentences for alternative text.
 
-**Status:** early development (milestones 0 to 6 and parts of 7 done).
-Splits, bracket merges, outcomes, random assignment, exclusion boxes with
-reasons, cluster sampling, selection, summary rows, several starting
-streams, pooling, copies (every branch gets all the units), the method of
-assignment or sampling shown in the picture, a number check, counts
-computed from a data frame, machine-learning data splits with outcome
-events, and fold grids for cross-validation and time-series evaluation
-work. What comes next is in
-`ROADMAP.md`. Built-in examples: `flow_example("lab")`, `"trial"`,
-`"survey"`, `"review"`, `"factorial"`, `"trial_data"`, `"ml"`, `"cv"` and
-`"forecast"`.
+[![30-second paper film — watch the video](web/media/studydesignflow-paper-30s-poster.png)](web/media/studydesignflow-paper-30s.mp4)
+
+studydesignflow draws publication-quality study-design flow diagrams
+(splits, brackets that bring groups back together, outcomes) from a few
+lines of pipe-friendly R code. The result is a ggplot object you can
+restyle, save as PDF or PNG, and describe in plain sentences for
+alternative text. The aim: draw how your data came to be, in any field.
+
+- **Package site:** https://batestguy.github.io/studydesignflow/
+- **Browser builder (no code):** https://batestguy.github.io/studydesignflow/builder/
+- **Software DOI (Zenodo):** https://doi.org/10.5281/zenodo.25059599
+- **Source:** https://github.com/batestguy/studydesignflow
+
+## Watch
+
+### 30-second paper film (new)
+
+[![Paper film poster](web/media/studydesignflow-paper-30s-poster.png)](web/media/studydesignflow-paper-30s.mp4)
+
+[▶ `studydesignflow-paper-30s.mp4`](web/media/studydesignflow-paper-30s.mp4)
+— title, the trial / survey / model-named-population figures, and the
+submission status in 30 seconds. Same soundtrack as the full walkthrough
+(“My All”, performed by Polina Ponomaryova — see the walkthrough credits).
+All text is on screen, so it reads with the sound off.
+
+### Full captioned walkthrough (≈ 4 minutes)
+
+[![Walkthrough poster](web/media/studydesignflow-walkthrough-poster.png)](https://batestguy.github.io/studydesignflow/articles/walkthrough.html)
+
+- **Watch on the site:** https://batestguy.github.io/studydesignflow/articles/walkthrough.html
+- **Video file in this repo:** [`web/media/studydesignflow-walkthrough.mp4`](web/media/studydesignflow-walkthrough.mp4) with captions ([`.vtt`](web/media/studydesignflow-walkthrough.vtt), [transcript](web/media/studydesignflow-walkthrough.md))
+- **Builder demo video:** [`web/media/study-builder-demo.mp4`](web/media/study-builder-demo.mp4)
+
+The walkthrough builds a 100-person trial in the browser, fixes a
+two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows,
+and ends with the textbook and A/B-test workflow examples.
+
+## Snapshots
+
+The three figures below are the paper’s figures, drawn by the package from
+the shared comparison data (replication script: `notes/jss/code.R`).
+
+| Trial (randomised) | Survey (two-stage) | Model-named population |
+| --- | --- | --- |
+| [![Trial flow diagram](notes/jss/submission/figures/trial-studydesignflow.png)](notes/jss/submission/figures/trial-studydesignflow.png) | [![Survey flow diagram](notes/jss/submission/figures/survey-studydesignflow.png)](notes/jss/submission/figures/survey-studydesignflow.png) | [![Model population flow diagram](notes/jss/submission/figures/model-studydesignflow.png)](notes/jss/submission/figures/model-studydesignflow.png) |
+
+More pictures, live on the site:
+
+- **Textbook study designs:** https://batestguy.github.io/studydesignflow/examples/textbook/
+- **Study workflow gallery (25 workflows):** https://batestguy.github.io/studydesignflow/examples/workflows/
+- **Function-by-function reference pictures:** https://batestguy.github.io/studydesignflow/reference/flow_example.html
+
+## Progress so far
+
+Version **0.1.0** is tagged (`v0.1.0`), documented, and submitted. The full
+append-only record is in [`ROADMAP.md`](ROADMAP.md).
+
+| Milestone / work | Status |
+| --- | --- |
+| 0–6 · Core flow verbs, layout, rendering | ✅ done |
+| 7 · Extensions: pools, copies, linked records, loops, step details, ML splits, timelines, fold grids, planned/actual counts | ✅ done |
+| 8 · Explain: plain-language and long descriptions, exports | ✅ done |
+| 9 · Comparison with vtree / selecta / dtrackr / pycohortflow | ✅ done — see `notes/jss/comparison.md` |
+| 10 · Textbook vignettes + gallery of 25 workflows | ✅ done — all 25 figures passed user review |
+| 11 · No-code routes: spreadsheet reader + browser builder (Shinylive) | ✅ done, live on the site |
+| 12 · Documentation site, first release tag `v0.1.0` | ✅ done (2026-12-09) |
+| 13 · CRAN submission | ⏳ submitted 2026-12-10 (resubmission `pkg_id 366053`), awaiting maintainer confirmation click, then CRAN review — **not yet on CRAN** |
+| 14 · *Journal of Statistical Software* (JSS) article | ✅ submitted 2026-12-10, **submission #7098**, awaiting editorial prescreening |
+| Zenodo software archive | ✅ DOI minted 2026-12-10 — `10.5281/zenodo.25059599` |
+| Tests | testthat suite (13,788 tests passing, recorded 2026-12-09); `R CMD check --as-cran` on the submitted tarball: **0 errors, 0 warnings, 2 NOTEs** (new submission; current-time check) |
+| Reproducibility | Clean-room rerun of the paper’s `code.R`: exit 0, all 13 outputs, all count assertions passed (trial 612 → 16 excluded → 596 randomised; survey 662,855 → 186,405; model 227,091 = 7,401 + 219,690) |
+
+### Paper and software submissions (as of 2026-12-10)
+
+- **JSS article submitted.** Bannister, Ben & Mashat, “studydesignflow:
+  Publication-Quality Study-Design Flow Diagrams in R”, submitted to the
+  *Journal of Statistical Software* on 2026-12-10 (**#7098**), with the
+  PDF + sources, three figures, the rebuilt `studydesignflow_0.1.0.tar.gz`,
+  and the single commented replication script (`code.R` + `code.html`).
+  Next step: journal prescreening. The packet is in
+  `notes/jss/submission/`; checklist in `SUBMISSION-CHECKLIST.md` there.
+- **Zenodo DOI minted.** Version DOI https://doi.org/10.5281/zenodo.25059599
+  (concept DOI `10.5281/zenodo.25059598`) for release `v0.1.0`: Software,
+  MIT, open access; creators Jerry Bannister (ORCID
+  `0009-0002-3302-9558`, Abubakar Tafawa Balewa University) · Esther Ben
+  (ATBU) · Yusuf Strong Mashat (Plateau State University, Bokkos).
+  Shorthand citations in this README link the DOI, not this paragraph.
+- **CRAN submitted, confirmation pending.** First submission `366050`
+  never entered the CRAN queue (confirmation email not received), so the
+  same verified tarball was resubmitted as `366053` on 2026-12-10,
+  referencing `366050` for cancellation. It enters CRAN review only after
+  the maintainer clicks the confirmation link emailed to
+  `jzbannister@atbu.edu.ng` — until then it is correctly **absent** from
+  https://CRAN.R-project.org/incoming/. Do not report it as “on CRAN”
+  until that click and CRAN’s review are done.
+- **Authors.** Jerry Bannister (builder / corresponding author,
+  `jzbannister@atbu.edu.ng`, ORCID `0009-0002-3302-9558`), Esther Ben and
+  Yusuf Strong Mashat (ideas credited, in that byline order). Jerry’s
+  ORCID is never reused for the co-authors; their ORCIDs and emails are
+  not public yet and will be added when they confirm them.
+
+## Features at a glance
+
+Splits, bracket merges (`flow_pool()`), outcomes, random assignment,
+exclusion boxes with reasons, cluster sampling, selection, summary rows,
+several starting streams, pooling, copies (every branch gets all the
+units), the method of assignment or sampling shown in the picture, a
+number check (`flow_check()`), counts computed from a data frame (every
+box traceable to its rows via `flow_data()`), machine-learning data
+splits with outcome events (`flow_partition()`), study timelines
+(`flow_timeline()`), and fold grids for cross-validation and time-series
+evaluation (`flow_folds()`).
+
+Built-in examples: `flow_example("lab")`, `"trial"`, `"survey"`,
+`"review"`, `"factorial"`, `"trial_data"`, `"ml"`, `"cv"` and `"forecast"`.
+
+What comes next is in `ROADMAP.md`.
 
 ## When another package fits better
 
@@ -48,6 +152,18 @@ Accompanying article submitted to the *Journal of Statistical Software* (submiss
 # install.packages("remotes")
 remotes::install_github("batestguy/studydesignflow")
 ```
+
+Or download the archived release from Zenodo:
+https://doi.org/10.5281/zenodo.25059599
+
+CRAN: submitted 2026-12-10 (`pkg_id 366053`), confirmation pending — once
+accepted it will be:
+
+```r
+# install.packages("studydesignflow")   # not yet live — see Progress above
+```
+
+Requires R ≥ 4.1.0 and ggplot2 ≥ 3.5.0.
 
 ## Example
 
@@ -87,10 +203,12 @@ If a step cannot be read, the message gives the row to fix. See
 
 ## Build a diagram in a browser
 
-The study design builder has fields for adding steps, drawing the diagram,
-reading its description, downloading a PDF, and viewing the R code.
-See the [browser build instructions](web/README.md) for local preview and
-publishing.
+No R needed: the [study design builder](https://batestguy.github.io/studydesignflow/builder/)
+has fields for adding steps, drawing the diagram, reading its description,
+downloading a PDF, and viewing the R code. Everything runs in your
+browser; your data stays on your computer. See the
+[browser build instructions](web/README.md) for local preview and
+publishing, and the [walkthrough video](#watch) above to see it in action.
 
 ## Several starting streams and pools
 
@@ -155,8 +273,8 @@ flow_start("Records to review", n = 50) |>
 `flow_split()` divides units between boxes. When every box gets all of
 them (two people label the same records, every person tries every
 treatment), use `flow_copy()`. Each copied box then says so in the picture
-("the same 1,960 as above"), in the description ("each of Annotator 1 and
-Annotator 2 receives all the units left in Records"), and to the number
+(“the same 1,960 as above”), in the description (“each of Annotator 1 and
+Annotator 2 receives all the units left in Records”), and to the number
 check:
 
 ```r
@@ -391,6 +509,13 @@ Use `Date` for calendar dates or `POSIXct` for clock times displayed in UTC.
 - It does not split data or fit models: it draws and checks the split you
   made.
 
+## Development and records
+
+- Roadmap and dated progress log: [`ROADMAP.md`](ROADMAP.md)
+- JSS manuscript, replication script and submission packet: `notes/jss/`
+- Package comparison behind the design choices: `notes/jss/comparison.md`
+- Released version history: [`NEWS.md`](NEWS.md)
+
 ## Licence
 
-MIT.
+MIT. See `LICENSE.md` / the `LICENSE` file in the Zenodo archive.
