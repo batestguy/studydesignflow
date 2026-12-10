@@ -7,42 +7,17 @@
 came to be, check that the counts add up, and describe the result in plain
 sentences for alternative text.
 
-[![30-second paper film — watch the video](web/media/studydesignflow-paper-30s-poster.png)](web/media/studydesignflow-paper-30s.mp4)
+| **▶ Paper film — 30 seconds** | **▶ Original walkthrough — full captioned film** |
+|---|---|
+| [![30-second paper film poster](web/media/studydesignflow-paper-30s-poster.png)](web/media/studydesignflow-paper-30s.mp4) | [![Original walkthrough video poster](web/media/studydesignflow-walkthrough-poster.png)](web/media/studydesignflow-walkthrough.mp4) |
+| [▶ Play the 30-second film](web/media/studydesignflow-paper-30s.mp4)<br>Title, trial / survey / model figures and submission status. Same soundtrack as the walkthrough. | [▶ Play the original walkthrough MP4](web/media/studydesignflow-walkthrough.mp4)<br>Builds a 100-person trial in the browser, fixes a two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows, and ends with the textbook and A/B-test examples. [Captions (.vtt)](web/media/studydesignflow-walkthrough.vtt) · [Transcript](web/media/studydesignflow-walkthrough.md) · [Watch it on the site instead](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) |
 
-studydesignflow draws publication-quality study-design flow diagrams
-(splits, brackets that bring groups back together, outcomes) from a few
-lines of pipe-friendly R code. The result is a ggplot object you can
-restyle, save as PDF or PNG, and describe in plain sentences for
-alternative text. The aim: draw how your data came to be, in any field.
+### More to watch
 
-- **Package site:** https://batestguy.github.io/studydesignflow/
-- **Browser builder (no code):** https://batestguy.github.io/studydesignflow/builder/
-- **Software DOI (Zenodo):** https://doi.org/10.5281/zenodo.25059599
-- **Source:** https://github.com/batestguy/studydesignflow
+- **Builder demo video:** [`web/media/study-builder-demo.mp4`](web/media/study-builder-demo.mp4) — the shorter builder-only demo.
+- **No-code builder (live, runs in your browser):** https://batestguy.github.io/studydesignflow/builder/
 
-## Watch
-
-### 30-second paper film (new)
-
-[![Paper film poster](web/media/studydesignflow-paper-30s-poster.png)](web/media/studydesignflow-paper-30s.mp4)
-
-[▶ `studydesignflow-paper-30s.mp4`](web/media/studydesignflow-paper-30s.mp4)
-— title, the trial / survey / model-named-population figures, and the
-submission status in 30 seconds. Same soundtrack as the full walkthrough
-(“My All”, performed by Polina Ponomaryova — see the walkthrough credits).
-All text is on screen, so it reads with the sound off.
-
-### Full captioned walkthrough (≈ 4 minutes)
-
-[![Walkthrough poster](web/media/studydesignflow-walkthrough-poster.png)](https://batestguy.github.io/studydesignflow/articles/walkthrough.html)
-
-- **Watch on the site:** https://batestguy.github.io/studydesignflow/articles/walkthrough.html
-- **Video file in this repo:** [`web/media/studydesignflow-walkthrough.mp4`](web/media/studydesignflow-walkthrough.mp4) with captions ([`.vtt`](web/media/studydesignflow-walkthrough.vtt), [transcript](web/media/studydesignflow-walkthrough.md))
-- **Builder demo video:** [`web/media/study-builder-demo.mp4`](web/media/study-builder-demo.mp4)
-
-The walkthrough builds a 100-person trial in the browser, fixes a
-two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows,
-and ends with the textbook and A/B-test workflow examples.
+Click either thumbnail above to play its MP4 directly from this repository.
 
 ## Snapshots
 
