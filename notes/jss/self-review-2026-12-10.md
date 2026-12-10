@@ -73,3 +73,13 @@ is mentioned; it does not claim independence.
 3. Ben/Mashat ORCIDs unknown publicly — add if they provide them.
 4. Fonts/connector pixels vary by platform; scripts assert counts and
    graph structure, not pixels.
+
+## Post-submission addendum (2026-12-10)
+
+- Submitted to JSS as submission #7098. The journal's prescreening and
+  peer review are separate from this self-review and remain mandatory.
+- Mashat's affiliation was corrected by the corresponding author to
+  Plateau State University, Bokkos, before submission (superseding the
+  Pankshin record above).
+- Ben/Mashat OJS contributor e-mails use the corresponding author's
+  address (no public addresses found); update when they confirm theirs.

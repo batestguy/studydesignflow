@@ -30,7 +30,7 @@ milestone step; the progress log at the bottom is append-only.
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
 | 13 | CRAN submission | ⏸ separate decision, later; JSS prefers a standard repository, so it now leads the submission work | — |
-| 14 | Journal of Statistical Software submission | ⏳ Submission-ready packet assembled (`notes/jss/submission/`). Outside review omitted by corresponding author's instruction; self-review recorded. Awaiting author approval to submit. | — |
+| 14 | Journal of Statistical Software submission | ✅ Submitted 2026-12-10 (JSS submission #7098), awaiting editorial prescreening. Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -445,7 +445,7 @@ A separate decision, taken after milestone 12. JSS prefers software that is
 available from a standard repository rather than only GitHub, so this
 decision now sits directly in front of the submission.
 
-### Milestone 14 — Journal of Statistical Software submission ⏳
+### Milestone 14 — Journal of Statistical Software submission ✅
 
 **Delivers:** a software paper, its source package and reproduction materials
 submitted to the *Journal of Statistical Software*. The [journal submission
@@ -458,7 +458,7 @@ current state, instructions, references, and completion checks for each phase.
 | 2. Release and CRAN decision | Verify a public install of the exact source version, check the package for CRAN, and record the distribution decision for milestone 13. | Public `v0.1.0` verified; `--as-cran` 0/0/2 NOTEs. Archive rebuilt from current source (credits + ORCID included) for the submission packet. CRAN submission itself awaits author approval. See `notes/jss/verification-2026-12-10.md`. |
 | 3. Reproduction and outside review | Produce `code.R` and `code.html`. Have an outside reader reproduce the paper's results and check the comparison. Run the planned OpenCode `ship-reviewer` review with a reviewer from a different model family and record the findings. | Clean-room reproduction passed (~35 s, all assertions); `code.html` generated. Outside review **omitted by corresponding author's instruction** (2026-12-10); self-review recorded in `notes/jss/self-review-2026-12-10.md`. |
 | 4. Manuscript | Prepare the JSS-style PDF and check its claims and results against the evidence. Byline order (corresponding author, 2026-12-10): Jerry Bannister, Esther Ben, and Yusuf Strong Mashat. | Compiles (9 pp.); affiliations, Bannister ORCID (0009-0002-3302-9558), CRediT (Ben/Mashat: ideas; Bannister: built it) and all bibliography entries verified from DOI records. Packet in `notes/jss/submission/` shown to authors before submission. |
-| 5. Submission | Send the checked PDF, software, reproduction materials, and required data or access instructions after author approval. | Open |
+| 5. Submission | Send the checked PDF, software, reproduction materials, and required data or access instructions after author approval. | Submitted 2026-12-10 via JSS OJS, submission #7098 (20 files: PDF manuscript, source tarball, LaTeX source, figures, replication materials). Awaiting prescreening. |
 
 **Done when:** the journal's submission receipt and the versions of the
 submitted materials are recorded. [JSS submission requirements](https://www.jstatsoft.org/about/submissions)
@@ -2068,3 +2068,24 @@ what is still open.
   packet copies, SUBMISSION-CHECKLIST.md and
   `notes/documentation-handoff.md`; PDF rebuilt (8 pp., clean except the
   local `pzc` header font) and packet refreshed.
+
+### 2026-12-10 — Submit to JSS (submission #7098)
+
+- Submitted through the JSS OJS wizard after the corresponding author's
+  go-ahead ("finish"): **submission #7098**, "studydesignflow:
+  Publication-Quality Study-Design Flow Diagrams in R", by Jerry
+  Bannister, Esther Ben and Yusuf Strong Mashat. JSS confirmed
+  "Submission complete"; the article is now in editorial prescreening.
+- Uploaded 20 files: the 8-page JSS-style PDF, rebuilt
+  `studydesignflow_0.1.0.tar.gz`, LaTeX source (`.tex`/`.bib`/`jss.cls`/
+  `jss.bst`/logo), three figures, and the replication materials
+  (`code.R`, `code.html`, `replication.md`, `comparison.md`,
+  `comparison.R`, trial scripts/data, `pycohortflow-trial.py`).
+  Editor comment discloses that CRAN submission is planned as a
+  follow-up (Milestone 13) and the tarball accompanies the article.
+- Contributor e-mails: OJS requires an e-mail per contributor and no
+  public addresses exist for Ben/Mashat, so both carry the
+  corresponding author's `jzbannister@atbu.edu.ng`; Bannister is the
+  sole primary contact. Add their real addresses when they confirm
+  them. Milestone 14 is complete on submission; the journal's peer
+  review follows separately.

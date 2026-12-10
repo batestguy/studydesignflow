@@ -90,3 +90,16 @@ Python 3.14.4, Pandoc 3.8.
   three authors.
 - Status: NOT submitted. JSS and CRAN (or Zenodo) submission await
   the authors' approval after reviewing these copies.
+
+## Submission record (2026-12-10)
+
+- Submitted via the JSS OJS wizard on the corresponding author's
+  confirmation: **submission #7098**, "Bannister et al." JSS showed
+  "Submission complete" and placed the article in prescreening.
+- 20 files uploaded and classified (PDF manuscript, source tarball,
+  LaTeX source, 3 figures, replication materials). Ben/Mashat
+  contributor e-mails were set to the corresponding author's address
+  (no public addresses found; OJS requires one per contributor);
+  replace with theirs when confirmed. Mashat's affiliation in the
+  submitted record is Plateau State University, Bokkos (corresponding
+  author's correction, 2026-12-10).
