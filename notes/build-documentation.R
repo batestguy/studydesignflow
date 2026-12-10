@@ -57,13 +57,13 @@ add_home_walkthrough <- function(destination) {
     paper_video <- xml2::xml_add_child(
       paper_player, "video",
       controls = "controls", preload = "none", width = "800", height = "450",
-      poster = "media/studydesignflow-paper-30s-poster.png",
-      src = "media/studydesignflow-paper-30s.mp4",
+      poster = "media/studydesignflow-paper-scroll-poster.png",
+      src = "media/studydesignflow-paper-scroll.mp4",
       `aria-label` = "Caption-free scroll through the submitted paper (30 seconds)"
     )
     xml2::xml_add_child(
       paper_video, "a", "Download the paper film",
-      href = "media/studydesignflow-paper-30s.mp4"
+      href = "media/studydesignflow-paper-scroll.mp4"
     )
   }
   xml2::write_html(page, path)
@@ -100,7 +100,7 @@ build_documentation <- function(args = commandArgs(TRUE)) {
   poster <- file.path("web/media", "studydesignflow-walkthrough-poster.png")
   walkthrough <- c(walkthrough, poster)
   has_walkthrough <- all(file.exists(walkthrough)) && all(file.size(walkthrough) > 0)
-  paper_film <- file.path("web/media", paste0("studydesignflow-paper-30s.", c("mp4", "png")))
+  paper_film <- file.path("web/media", paste0("studydesignflow-paper-scroll.", c("mp4", "png")))
   has_paper_film <- all(file.exists(paper_film)) && all(file.size(paper_film) > 0)
   if (has_walkthrough) {
     stopifnot(file.copy(walkthrough[2L], file.path(source, "vignettes", "articles")))

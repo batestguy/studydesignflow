@@ -46,9 +46,9 @@ plot(design)
 
 <section class="study-watch" aria-labelledby="watch-paper">
 <div class="study-watch-copy">
-<p class="study-watch-time">30 seconds</p>
+<p class="study-watch-time">About 2 minutes</p>
 <h2 id="watch-paper">Scroll the paper</h2>
-<p>A caption-free scroll through all eight pages of the submitted article, title page to references, to the walkthrough soundtrack.</p>
+<p>A caption-free scroll through all eight pages of the submitted article, pausing on the title page and each of the three figures, to the walkthrough soundtrack.</p>
 </div>
 <div id="study-paper-player" class="study-watch-player"></div>
 </section>

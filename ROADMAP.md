@@ -2184,3 +2184,20 @@ what is still open.
   `add_home_walkthrough()`. No captions are added, matching the film.
   The film itself is unchanged (rebuilt earlier by
   `dev/make-paper-scroll-video.py`).
+
+### 2026-12-10 — Paper film slowed down: pauses, and renamed
+
+- The too-fast 30-second scroll (`1f2b3cc`) blurred past the figures.
+  Rebuilt by `dev/make-paper-scroll-video.py` at a readable scroll
+  speed (150 px/s) with pauses at the right moments: 4 s on the title
+  page, 5 s on each figure (Figure 1 trial, Figure 2 survey, Figure 3
+  model — located from the PDF's image/caption geometry), 4 s at the
+  end. Film length 116 s; the song keeps playing and fades out over
+  the last 3 s. Still caption-free, same Mariah Carey track.
+- Renamed `studydesignflow-paper-30s.mp4` ->
+  `studydesignflow-paper-scroll.mp4` (poster likewise): it is no
+  longer 30 seconds. README, homepage section ("Scroll the paper",
+  now "About 2 minutes") and the site-build copy list updated.
+  Verified by motion: frame pairs inside pauses are static
+  (mean|diff| ~0) while travel pairs move; pause frames inspected —
+  each figure fills the screen with its caption.

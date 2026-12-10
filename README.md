@@ -7,10 +7,10 @@
 came to be, check that the counts add up, and describe the result in plain
 sentences for alternative text.
 
-| **▶ Paper film — 30 seconds** | **▶ Original walkthrough — full captioned film** |
+| **▶ Paper film — scroll through (about 2 minutes)** | **▶ Original walkthrough — full captioned film** |
 |---|---|
-| [![30-second paper film poster](web/media/studydesignflow-paper-30s-poster.png)](web/media/studydesignflow-paper-30s.mp4) | [![Original walkthrough video poster](web/media/studydesignflow-walkthrough-poster.png)](web/media/studydesignflow-walkthrough.mp4) |
-| [▶ Play the 30-second film](web/media/studydesignflow-paper-30s.mp4)<br>A caption-free scroll through all eight pages of the submitted paper. Same soundtrack as the walkthrough. Build script: [`dev/make-paper-scroll-video.py`](dev/make-paper-scroll-video.py). | [▶ Play the original walkthrough MP4](web/media/studydesignflow-walkthrough.mp4)<br>Builds a 100-person trial in the browser, fixes a two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows, and ends with the textbook and A/B-test examples. [Captions (.vtt)](web/media/studydesignflow-walkthrough.vtt) · [Transcript](web/media/studydesignflow-walkthrough.md) · [Watch it on the site instead](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) |
+| [![Paper scroll film poster](web/media/studydesignflow-paper-scroll-poster.png)](web/media/studydesignflow-paper-scroll.mp4) | [![Original walkthrough video poster](web/media/studydesignflow-walkthrough-poster.png)](web/media/studydesignflow-walkthrough.mp4) |
+| [▶ Play the paper scroll film](web/media/studydesignflow-paper-scroll.mp4)<br>A caption-free scroll through all eight pages of the submitted paper, pausing on the title page and each figure. Same soundtrack as the walkthrough. Build script: [`dev/make-paper-scroll-video.py`](dev/make-paper-scroll-video.py). | [▶ Play the original walkthrough MP4](web/media/studydesignflow-walkthrough.mp4)<br>Builds a 100-person trial in the browser, fixes a two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows, and ends with the textbook and A/B-test examples. [Captions (.vtt)](web/media/studydesignflow-walkthrough.vtt) · [Transcript](web/media/studydesignflow-walkthrough.md) · [Watch it on the site instead](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) |
 
 ### More to watch
 
