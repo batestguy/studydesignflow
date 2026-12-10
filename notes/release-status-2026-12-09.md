@@ -71,10 +71,11 @@ in Scopus (Q1). Its checklist needs four things beyond the package itself:
 | Replication materials for every result, preferably one script with an output log | Partly: the galleries and `notes/check-documentation.R` reproduce the figures; they need collecting into one commented script with `code.html`. |
 | GPL-2, GPL-3 or GPL-compatible licence | MIT, which is GPL-compatible. Confirm in the submission checklist. |
 
-The package comparison in `notes/comparison-2026-11-25.md` already supplies
-the "similar scope, advantages and disadvantages" review JSS asks for. The
-cross-family review in the roadmap's open risks should run before the
-manuscript is submitted.
+The [original package comparison](comparison-2026-11-25.md) provides pilot
+evidence. The [journal submission handoff](documentation-handoff.md#journal-submission-handoff)
+records the expanded comparison, starting with the published `vtree` trial,
+and the phases for release preparation, independent reproduction and review,
+manuscript drafting, and submission.
 
 ## Recheck this status
 

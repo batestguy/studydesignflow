@@ -30,7 +30,7 @@ milestone step; the progress log at the bottom is append-only.
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
 | 13 | CRAN submission | ⏸ separate decision, later; JSS prefers a standard repository, so it now leads the submission work | — |
-| 14 | Journal of Statistical Software submission | ⏳ Outside review first, then the JSS manuscript and replication materials | — |
+| 14 | Journal of Statistical Software submission | ⏳ Handoff ready. Next is the shared trial comparison with `vtree`. | — |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -447,32 +447,21 @@ decision now sits directly in front of the submission.
 
 ### Milestone 14 — Journal of Statistical Software submission ⏳
 
-**Delivers:** a submission to the *Journal of Statistical Software*, which
-charges no author fees and is indexed in Scopus. Its own checklist sets the
-work:
+**Delivers:** a software paper, its source package and reproduction materials
+submitted to the *Journal of Statistical Software*. The [journal submission
+handoff](notes/documentation-handoff.md#journal-submission-handoff) gives the
+current state, instructions, references, and completion checks for each phase.
 
-1. Run the outside review (OpenCode `ship-reviewer`), including a
-   cross-family reviewer, and resolve or record its findings.
-2. Decide milestone 13. JSS asks for a standard repository if at all
-   possible, so either submit to CRAN or archive the tagged release in a
-   repository with a DOI.
-3. Collect one commented replication script that reproduces every figure and
-   number in the manuscript, with its output log (JSS asks for `code.html`).
-   The galleries and `notes/check-documentation.R` already reproduce the
-   approved examples.
-4. Write the manuscript in JSS LaTeX style from the JSS templates, with the
-   technique, the code, the code listing, worked examples, and the
-   comparison with other packages from `notes/comparison-2026-11-25.md`.
-5. Submit the PDF manuscript, source code and replication materials, and
-   confirm the licence entry (MIT is GPL-compatible).
+| Phase | Deliverable | Status |
+| --- | --- | --- |
+| 1. Shared comparison | Reproduce the published `vtree` trial, then compare a cluster survey and an external-validation study using common inputs and a written answer key. | Next |
+| 2. Release and CRAN decision | Verify a public install of the exact source version, check the package for CRAN, and record the distribution decision for milestone 13. | Can run alongside phase 1 |
+| 3. Reproduction and outside review | Produce `code.R` and `code.html`. Have an outside reader reproduce the paper's results and check the comparison. Run the planned OpenCode `ship-reviewer` review with a reviewer from a different model family and record the findings. | Open |
+| 4. Manuscript | Prepare the JSS-style PDF and check its claims and results against the evidence. Use Jerry Bannister, Yusuf Strong Mashat, and Esther Ben in that order on the byline. | Open |
+| 5. Submission | Send the checked PDF, software, reproduction materials, and required data or access instructions after author approval. | Open |
 
-**Done when:** the submission package is assembled, checked against the JSS
-preparation checklist, and sent.
-
-**Notes:** JSS discourages extensive simulation studies and expects a
-careful review of existing implementations; the 2026-11-25 side-by-side test
-supplies that material. Publication times are long, and the paper is
-reviewed alongside the software.
+**Done when:** the journal's submission receipt and the versions of the
+submitted materials are recorded. [JSS submission requirements](https://www.jstatsoft.org/about/submissions)
 
 ### Scope rules
 
@@ -1978,3 +1967,15 @@ what is still open.
   step of the submission, because it needs an interactive OpenCode session
   and should finish before the manuscript is assembled.
   [JSS submission status](notes/release-status-2026-12-09.md)
+
+### 2026-12-10 — Turn the JSS plan into a handoff
+
+- Reviewed the JSS requirements and the papers for `vtree`, `PRISMA2020`,
+  and `dtrackr`. The existing comparison remains pilot evidence. The first
+  new task is to reproduce the published trial used in the `vtree` paper
+  with shared inputs and an expected result fixed before comparison.
+- Moved the outside review after the comparison and reproduction materials
+  are ready for a reviewer to run. Release checks can proceed in parallel.
+  The [submission handoff](notes/documentation-handoff.md#journal-submission-handoff)
+  records the five phases and completion checks. Comparison, review, and
+  manuscript work are still open.

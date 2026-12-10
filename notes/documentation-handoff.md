@@ -1,12 +1,158 @@
 # Documentation handoff
 
-Updated 2026-12-03. The public documentation builds from
+Updated 2026-12-10. The public documentation builds from
 `website-publication`. The [first-release status](release-status-2026-12-09.md)
 records completion and the remaining work. The
 [roadmap](../ROADMAP.md) records milestone status and the
 [documentation plan](documentation-plan.md) defines coverage and checks.
 Use the [documentation standard](documentation-standard.md) when editing
 the lessons, task guides or galleries.
+
+## Journal submission handoff
+
+**Start here:** use [Section 4 of the vtree paper](https://www.jstatsoft.org/article/download/v114i04/4757)
+and its [replication code](https://www.jstatsoft.org/article/download/v114i04/4759)
+to recreate the published three-arm trial diagram in `vtree` and
+`studydesignflow`. Extract the counts and branches into a shared input and
+write the expected result before grading either figure. The trial is the
+first comparison because it tests a task already demonstrated in the
+*Journal of Statistical Software* (JSS).
+
+### Starting state
+
+- The package has a local `v0.1.0` tag and source archive. The public download
+  for that exact release remains unverified. The saved local package check
+  passed the tests and reported two notes, one for a first submission and one
+  because it could not verify the current time.
+- The two galleries, browser builder, worked examples, and source index for
+  11 published studies supply material for the paper. Use the published-study
+  entries in [the workflow gallery script](workflow-gallery.R) to find the
+  survey and external-validation cases, their citations, licences, and count
+  sources. The existing examples can be checked with
+  `Rscript --vanilla notes/check-documentation.R`.
+- The [original eight-case comparison](comparison-2026-11-25.md) is a pilot.
+  Its author selected and graded the cases without blinding, and some cases
+  were chosen because the package was built for them. It did not include
+  `vtree` or a Python comparison.
+- The reviewed local site credits Jerry Bannister, Yusuf Strong Mashat, and
+  Esther Ben in that order. Those credit edits still await publication.
+  Record the same order on the planned manuscript byline. Collect each
+  person's confirmed affiliation, ORCID if available, and actual contribution
+  before submission. [CRediT role definitions](https://credit.niso.org/contributor-roles-defined/)
+- The refreshed comparison, paper-specific reproduction script, outside
+  review, and manuscript are open. The roadmap records the milestone status.
+  [Roadmap](../ROADMAP.md)
+
+### Phase 1 — Compare the tools on shared cases
+
+1. Start with the published trial above. Transcribe the relevant source
+   figure into a count and branch key. Label any reconstructed rows as such
+   and cite the source figure or table for each count. Save the input, the
+   expected result, both scripts, and the two rendered diagrams.
+2. Apply the same procedure to a published cluster household survey and a
+   prediction model with external validation from the workflow gallery.
+   Test `selecta`, `dtrackr`, and Python's `pycohortflow` where their documented
+   scope fits the case. Include a specialist tool such as `PRISMA2020` in the
+   related-work discussion. It illustrates what a focused R package and
+   browser demonstration can do for a single reporting standard.
+3. Record tool versions, documented setup, and any manual edits. For each
+   figure, check counts, units, exclusions, and branch or join meaning against
+   the key. Record when a tool was outside its documented scope or when the
+   team could not reproduce the result. Give credit for useful features and
+   report where a specialist tool serves the case better.
+
+**Done when:** the three cases have sourced, shared inputs and expected
+outputs, the comparison runs from saved scripts, and a results table links
+each finding to the relevant figure or output. Send that evidence to the
+outside reviewer in Phase 3.
+
+[vtree paper and materials](https://www.jstatsoft.org/article/view/v114i04) ·
+[selecta comparison](https://phmcc.github.io/selecta/articles/feature_comparison.html) ·
+[dtrackr paper and review](https://joss.theoj.org/papers/10.21105/joss.04707) ·
+[pycohortflow package](https://pypi.org/project/pycohortflow/) ·
+[PRISMA2020 paper and demo](https://journals.sagepub.com/doi/full/10.1002/cl2.1230)
+
+### Phase 2 — Prepare the public package in parallel
+
+1. Identify the exact source version for the paper. Confirm which commit and
+   archive include the credit edits, and record the version, commit, and
+   public download or installation command. Check the new credits on the
+   published home page, contributor page, and both galleries when that site
+   update is authorized and deployed.
+2. Build the candidate archive and run `R CMD check --as-cran` on a current
+   development version of R. Use Winbuilder for a Windows check if helpful.
+   Save the output, resolve warnings and significant notes, and explain any
+   remaining notes in the CRAN submission comments if that route is chosen.
+3. Decide whether to submit to CRAN under milestone 13. JSS prefers a standard
+   package repository where possible. A version-specific Zenodo DOI is a
+   permanent citation for an archive. If CRAN is deferred, record the reason
+   and the exact installation route the journal will receive.
+
+**Done when:** the candidate can be downloaded and installed following the
+written instructions, the check results are recorded, and the chosen
+distribution route is recorded. Obtain authorization before publishing,
+archiving, or submitting anything externally.
+
+[CRAN submission checklist](https://cran.r-project.org/web/packages/submission_checklist.html) ·
+[JSS author requirements](https://www.jstatsoft.org/authors) ·
+[GitHub and Zenodo archiving](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content)
+
+### Phase 3 — Assemble the reproduction materials and run the outside review
+
+1. Reuse the checked gallery inputs and comparison scripts to make a single
+   commented `code.R` that recreates each manuscript figure, table, and
+   reported number. Document installation, data sources and redistribution
+   terms, and platform requirements. Use paths relative to the materials,
+   set any random seeds, and end with `sessionInfo()`. Generate `code.html`
+   with `knitr::spin("code.R")` and record the run time and platform.
+2. Ask a reviewer outside the project to install the package and reproduce
+   the results using only the handoff materials. Give them the source key so
+   they can also check whether the figures convey the study designs correctly
+   and whether the comparison treats the other tools fairly. Run the planned
+   OpenCode `ship-reviewer` review, including a reviewer from a different
+   model family, to check the package and evidence. Record which review was
+   actually completed and what it covered.
+3. Record findings with the affected case or file, the correction or
+   documented limitation, and the result of the recheck. Carry unresolved
+   limitations into the paper and repeat the clean run after substantive edits.
+
+**Done when:** an outside reviewer reproduces the results from the materials
+alone, the planned software review is recorded, and material findings are
+resolved or documented in the submission materials. Aim for a run under an
+hour on a regular computer, in line with the journal's guideline.
+
+[JSS reproduction and review guidance](https://www.jstatsoft.org/authors)
+
+### Phase 4 — Draft and verify the manuscript
+
+Use the JSS template. Explain what the package represents, show how a reader
+can produce and verify each example, and discuss what the comparison shows
+about the strengths and limits of each approach. A working claim to test is
+that the same approach can describe how observations move through different
+kinds of study, using checked counts and traceable source rows where those
+rows are available. Identify reported aggregate counts and reconstructed
+data in the examples. Include the browser route where it helps explain the
+workflow and keep the article's claims within the verified evidence.
+
+**Done when:** the PDF follows JSS style, all authors have reviewed it, and
+each figure, table, and reported number matches the final reproduction run.
+
+[JSS style guide and templates](https://www.jstatsoft.org/style)
+
+### Phase 5 — Submit and handle reviews
+
+Assemble the JSS-style PDF, the exact source archive with package help files,
+the reproduction script and its HTML output, and any required data or access
+instructions. Confirm the MIT licence entry, author metadata, and agreement
+to submit. After an authorized submission, record the date, submission ID,
+and version of each attachment. For revisions, keep a point-by-point reply
+and rerun the materials after changes to the code or paper.
+
+**Done when:** the submission is sent and its receipt is recorded in the
+roadmap. Editorial acceptance is a later outcome.
+
+[JSS submission checklist](https://www.jstatsoft.org/about/submissions) ·
+[JSS submission guide](https://www.jstatsoft.org/guides/submission)
 
 ## Local documentation
 
