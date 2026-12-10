@@ -2201,3 +2201,14 @@ what is still open.
   Verified by motion: frame pairs inside pauses are static
   (mean|diff| ~0) while travel pairs move; pause frames inspected —
   each figure fills the screen with its caption.
+
+### 2026-12-10 — Site fix: paper film/poster actually copied to _site/media/
+
+- The build constructed the poster path as
+  `studydesignflow-paper-scroll.png` (via paste0 with "png"), but the
+  file is `studydesignflow-paper-scroll-poster.png` (matching the
+  walkthrough's `...-poster.png` naming). `has_paper_film` was
+  therefore FALSE in CI, neither file was copied, and the homepage
+  player added in `6728080` pointed at a 404. Fixed by naming both
+  files explicitly; aria-label updated to "about 2 minutes". The
+  homepage section itself was already live ("Scroll the paper").
