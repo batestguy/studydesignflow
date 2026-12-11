@@ -3,7 +3,8 @@ Title: Publication-Quality Study-Design Flow Diagrams
 Version: 0.1.0
 Authors@R:
     c(person("Jerry", "Bannister", email = "jzbannister@atbu.edu.ng",
-             role = c("aut", "cre"), comment = c("aka batestguy", "0009-0002-3302-9558")),
+             role = c("aut", "cre", "cph"),
+             comment = c("aka batestguy", ORCID = "0009-0002-3302-9558")),
       person("Esther", "Ben", role = "ctb"),
       person("Yusuf Strong", "Mashat", role = "ctb"))
 Description: Build study-design flow diagrams (sampling, clustering,
@@ -13,14 +14,15 @@ Description: Build study-design flow diagrams (sampling, clustering,
     diagram type shows cross-validation folds and time-series evaluation
     windows. Study timelines show events, intervals, and gaps on a scaled
     calendar or elapsed-time axis. Counts are either drawn exactly as typed,
-    or computed from a data frame, in which case every box records the rows behind it. The
-    package documents splits made by the user; it does not split data or
-    fit models.
+    or computed from a data frame, in which case every box records the
+    rows behind it. The package documents splits made by the user; it
+    does not split data or fit models.
     Every diagram also has a plain-language written description for use as
     alternative text.
 License: MIT + file LICENSE
 URL: https://batestguy.github.io/studydesignflow/,
     https://github.com/batestguy/studydesignflow
+BugReports: https://github.com/batestguy/studydesignflow/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:

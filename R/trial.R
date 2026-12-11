@@ -93,6 +93,7 @@ check_method <- function(method) {
 #'   formulas is an error. An exclusion box with typed counts only (no
 #'   formulas, no `where`) does not say which rows left, so automatic counts
 #'   below it stay blank.
+#' @return The updated `studydesignflow`.
 #' @export
 #' @examples
 #' people <- data.frame(age = c(17, 25, 40, 33, 15, 52),

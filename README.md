@@ -9,12 +9,12 @@ sentences for alternative text.
 
 | **▶ Paper film — scroll through (about 2 minutes)** | **▶ Original walkthrough — full captioned film** |
 |---|---|
-| [![Paper scroll film poster](web/media/studydesignflow-paper-scroll-poster.png)](web/media/studydesignflow-paper-scroll.mp4) | [![Original walkthrough video poster](web/media/studydesignflow-walkthrough-poster.png)](web/media/studydesignflow-walkthrough.mp4) |
-| [▶ Play the paper scroll film](web/media/studydesignflow-paper-scroll.mp4)<br>A caption-free scroll through all eight pages of the submitted paper, pausing on the title page and each figure. Same soundtrack as the walkthrough. Build script: [`dev/make-paper-scroll-video.py`](dev/make-paper-scroll-video.py). | [▶ Play the original walkthrough MP4](web/media/studydesignflow-walkthrough.mp4)<br>Builds a 100-person trial in the browser, fixes a two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows, and ends with the textbook and A/B-test examples. [Captions (.vtt)](web/media/studydesignflow-walkthrough.vtt) · [Transcript](web/media/studydesignflow-walkthrough.md) · [Watch it on the site instead](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) |
+| [![Paper scroll film poster](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/studydesignflow-paper-scroll-poster.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-paper-scroll.mp4) | [![Original walkthrough video poster](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/studydesignflow-walkthrough-poster.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.mp4) |
+| [▶ Play the paper scroll film](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-paper-scroll.mp4)<br>A caption-free scroll through all eight pages of the submitted paper, pausing on the title page and each figure. Same soundtrack as the walkthrough. Build script: `dev/make-paper-scroll-video.py` (kept outside the repository). | [▶ Play the original walkthrough MP4](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.mp4)<br>Builds a 100-person trial in the browser, fixes a two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows, and ends with the textbook and A/B-test examples. [Captions (.vtt)](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.vtt) · [Transcript](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.md) · [Watch it on the site instead](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) |
 
 ### More to watch
 
-- **Builder demo video:** [`web/media/study-builder-demo.mp4`](web/media/study-builder-demo.mp4) — the shorter builder-only demo.
+- **Builder demo video:** [`web/media/study-builder-demo.mp4`](https://github.com/batestguy/studydesignflow/blob/main/web/media/study-builder-demo.mp4) — the shorter builder-only demo.
 - **No-code builder (live, runs in your browser):** https://batestguy.github.io/studydesignflow/builder/
 
 Click either thumbnail above to play its MP4 directly from this repository.
@@ -26,7 +26,7 @@ the shared comparison data (replication script: `notes/jss/code.R`).
 
 | Trial (randomised) | Survey (two-stage) | Model-named population |
 | --- | --- | --- |
-| [![Trial flow diagram](notes/jss/submission/figures/trial-studydesignflow.png)](notes/jss/submission/figures/trial-studydesignflow.png) | [![Survey flow diagram](notes/jss/submission/figures/survey-studydesignflow.png)](notes/jss/submission/figures/survey-studydesignflow.png) | [![Model population flow diagram](notes/jss/submission/figures/model-studydesignflow.png)](notes/jss/submission/figures/model-studydesignflow.png) |
+| [![Trial flow diagram](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/jss/submission/figures/trial-studydesignflow.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/jss/submission/figures/trial-studydesignflow.png) | [![Survey flow diagram](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/jss/submission/figures/survey-studydesignflow.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/jss/submission/figures/survey-studydesignflow.png) | [![Model population flow diagram](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/jss/submission/figures/model-studydesignflow.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/jss/submission/figures/model-studydesignflow.png) |
 
 More pictures, live on the site:
 
@@ -37,7 +37,7 @@ More pictures, live on the site:
 ## Progress so far
 
 Version **0.1.0** is tagged (`v0.1.0`), documented, and submitted. The full
-append-only record is in [`ROADMAP.md`](ROADMAP.md).
+append-only record is in [`ROADMAP.md`](https://github.com/batestguy/studydesignflow/blob/main/ROADMAP.md).
 
 | Milestone / work | Status |
 | --- | --- |
@@ -182,7 +182,7 @@ No R needed: the [study design builder](https://batestguy.github.io/studydesignf
 has fields for adding steps, drawing the diagram, reading its description,
 downloading a PDF, and viewing the R code. Everything runs in your
 browser; your data stays on your computer. See the
-[browser build instructions](web/README.md) for local preview and
+[browser build instructions](https://github.com/batestguy/studydesignflow/blob/main/web/README.md) for local preview and
 publishing, and the [walkthrough video](#watch) above to see it in action.
 
 ## Several starting streams and pools
@@ -486,7 +486,7 @@ Use `Date` for calendar dates or `POSIXct` for clock times displayed in UTC.
 
 ## Development and records
 
-- Roadmap and dated progress log: [`ROADMAP.md`](ROADMAP.md)
+- Roadmap and dated progress log: [`ROADMAP.md`](https://github.com/batestguy/studydesignflow/blob/main/ROADMAP.md)
 - JSS manuscript, replication script and submission packet: `notes/jss/`
 - Package comparison behind the design choices: `notes/jss/comparison.md`
 - Released version history: [`NEWS.md`](NEWS.md)
