@@ -10,10 +10,9 @@ Software (2026-12-10). The source is also archived on Zenodo
 
 ## Test environments
 
-* GitHub Actions: windows-latest (R release), ubuntu-latest (R devel,
-  release and oldrel-1)
-* macOS: TODO, record the GitHub Actions macos-latest (R release) result
-  and the mac.r-project.org/macbuilder result
+* GitHub Actions: windows-latest (R release), macos-latest (R release),
+  ubuntu-latest (R devel, release and oldrel-1)
+* macOS: TODO, record the mac.r-project.org/macbuilder result
 * win-builder: TODO, record the R-devel and R-release results
 
 ## R CMD check results

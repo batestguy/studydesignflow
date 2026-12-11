@@ -29,7 +29,7 @@ milestone step; the progress log at the bottom is append-only.
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
-| 13 | CRAN submission | ⏳ Submitted 2026-12-10 (resubmission pkg_id 366053), awaiting maintainer email confirmation, then CRAN review | 2026-12-10 |
+| 13 | CRAN submission | ⏳ Uploads of 2026-12-10 never confirmed; CRAN fixes on main (`3f0b478`), new tarball to build and submit, see `CRAN-SUBMISSION-STEPS.md` | 2026-12-11 |
 | 14 | Journal of Statistical Software submission | ✅ Submitted 2026-12-10 (JSS submission #7098), awaiting editorial prescreening. Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
@@ -2212,3 +2212,23 @@ what is still open.
   player added in `6728080` pointed at a 404. Fixed by naming both
   files explicitly; aria-label updated to "about 2 minutes". The
   homepage section itself was already live ("Scroll the paper").
+
+### 2026-12-11 — CRAN fixes for 0.1.0, and the steps to resubmit
+
+- The two 2026-12-10 uploads (pkg_id 366050 and 366053) were never
+  confirmed, and CRAN's incoming checks would have flagged them: three
+  help pages (`flow_apply`, `flow_exclude`, `flow_outcome`) lacked
+  `\value`, and 12 README and vignette links pointed to files not in
+  the package. Fixed in `3f0b478`, which also adds the maintainer as
+  copyright holder with the ORCID iD, a BugReports field, and an SVG
+  test skip for machines where `grDevices::svg()` cannot open (GitHub's
+  macOS runner has no XQuartz, which made the macOS check fail).
+- Checked by GitHub Actions R CMD check on `3f0b478`: all five
+  platforms pass, macOS included (0 failures, 13,786 tests passing).
+- `CRAN-SUBMISSION-STEPS.md` (repository root, kept out of the package
+  by `.Rbuildignore`) lists the remaining steps: build the tarball
+  locally, `--as-cran` check, win-builder, Mac builder, fill
+  `cran-comments.md`, submit, confirm the email. `cran-comments.md`
+  now records the GitHub macOS result; win-builder and Mac builder
+  results are still to be added.
+- Open: the new tarball is not yet built or submitted (milestone 13).
