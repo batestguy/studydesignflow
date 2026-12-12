@@ -48,8 +48,8 @@ append-only record is in [`ROADMAP.md`](ROADMAP.md).
 | 10 · Textbook vignettes + gallery of 25 workflows | ✅ done — all 25 figures passed user review |
 | 11 · No-code routes: spreadsheet reader + browser builder (Shinylive) | ✅ done, live on the site |
 | 12 · Documentation site, first release tag `v0.1.0` | ✅ done (2026-12-09) |
-| 13 · CRAN submission | ⏳ submitted 2026-12-10 (resubmission `pkg_id 366053`), awaiting maintainer confirmation click, then CRAN review — **not yet on CRAN** |
-| 14 · *Journal of Statistical Software* (JSS) article | ✅ submitted 2026-12-10, **submission #7098**, awaiting editorial prescreening |
+| 13 · CRAN submission | ⏳ pkg_ids 366050/366053 (2026-12-10) and 366267 (2026-12-12) unconfirmed — no confirmation mail arrived; sysadmin mails sent 2026-12-12, awaiting confirmation, then CRAN review — **not yet on CRAN** |
+| 14 · *Journal of Statistical Software* (JSS) article | ⏳ submitted 2026-12-10, **submission #7098**; editor decision 2026-12-11 requires CRAN submission first — resubmit only after CRAN accepts |
 | Zenodo software archive | ✅ DOI minted 2026-12-10 — `10.5281/zenodo.25059599` |
 | Tests | testthat suite (13,788 tests passing, recorded 2026-12-09); `R CMD check --as-cran` on the submitted tarball: **0 errors, 0 warnings, 2 NOTEs** (new submission; current-time check) |
 | Reproducibility | Clean-room rerun of the paper’s `code.R`: exit 0, all 13 outputs, all count assertions passed (trial 612 → 16 excluded → 596 randomised; survey 662,855 → 186,405; model 227,091 = 7,401 + 219,690) |
@@ -69,14 +69,17 @@ append-only record is in [`ROADMAP.md`](ROADMAP.md).
   `0009-0002-3302-9558`, Abubakar Tafawa Balewa University) · Esther Ben
   (ATBU) · Yusuf Strong Mashat (Plateau State University, Bokkos).
   Shorthand citations in this README link the DOI, not this paragraph.
-- **CRAN submitted, confirmation pending.** First submission `366050`
-  never entered the CRAN queue (confirmation email not received), so the
-  same verified tarball was resubmitted as `366053` on 2026-12-10,
-  referencing `366050` for cancellation. It enters CRAN review only after
-  the maintainer clicks the confirmation link emailed to
-  `jzbannister@atbu.edu.ng` — until then it is correctly **absent** from
-  https://CRAN.R-project.org/incoming/. Do not report it as “on CRAN”
-  until that click and CRAN’s review are done.
+- **CRAN submitted, confirmation pending.** Submissions `366050`
+  and `366053` (2026-12-10) and `366267` (2026-12-12) never received
+  the maintainer confirmation email to `jzbannister@atbu.edu.ng` and
+  never entered the CRAN queue. Mails to `cran-sysadmin@r-project.org`
+  and `statmath-it@wu.ac.at` were sent 2026-12-12 asking CRAN to resend
+  the confirmation for `366267` and cancel the older attempts; see
+  `notes/cran-handoff-2026-12-12.md`. It enters CRAN review only after
+  the maintainer clicks the confirmation link — until then it is correctly
+  **absent** from https://CRAN.R-project.org/incoming/. Do not report it
+  as “on CRAN” until that click and CRAN’s review are done. Do not
+  submit again.
 - **Authors.** Jerry Bannister (builder / corresponding author,
   `jzbannister@atbu.edu.ng`, ORCID `0009-0002-3302-9558`), Esther Ben and
   Yusuf Strong Mashat (ideas credited, in that byline order). Jerry’s
@@ -131,7 +134,7 @@ remotes::install_github("batestguy/studydesignflow")
 Or download the archived release from Zenodo:
 https://doi.org/10.5281/zenodo.25059599
 
-CRAN: submitted 2026-12-10 (`pkg_id 366053`), confirmation pending — once
+CRAN: submitted 2026-12-10/12 (`pkg_id 366267`), confirmation pending — once
 accepted it will be:
 
 ```r

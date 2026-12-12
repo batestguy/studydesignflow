@@ -75,3 +75,13 @@ different route..." in correct order.
 Record the OJS submission ID and date here and in ROADMAP.md. JSS acknowledges
 receipt, assigns an associate editor, and runs its own peer review (the omitted
 outside ship-reviewer pass is a local step only; it does not replace JSS review).
+
+## Update 2026-12-12 — editor decision, CRAN first
+
+The JSS editor replied on 2026-12-11: for R packages, the software must be
+submitted to CRAN before JSS will consider the manuscript. Resubmit only
+when this requirement is fulfilled. CRAN attempts 366050 and 366053
+(2026-12-10) and 366267 (2026-12-12) received no confirmation mail;
+`cran-sysadmin@r-project.org` and `statmath-it@wu.ac.at` were written to
+on 2026-12-12. Full state and next steps: `notes/cran-handoff-2026-12-12.md`.
+Do not resubmit to JSS until CRAN accepts the package.

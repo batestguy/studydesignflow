@@ -29,8 +29,8 @@ milestone step; the progress log at the bottom is append-only.
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
-| 13 | CRAN submission | ⏳ Submitted 2026-12-10 (resubmission pkg_id 366053), awaiting maintainer email confirmation, then CRAN review | 2026-12-10 |
-| 14 | Journal of Statistical Software submission | ✅ Submitted 2026-12-10 (JSS submission #7098), awaiting editorial prescreening. Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
+| 13 | CRAN submission | ⏳ pkg_ids 366050/366053 (2026-12-10) and 366267 (2026-12-12) unconfirmed; sysadmin mails sent 2026-12-12, awaiting confirmation, then CRAN review | 2026-12-10 |
+| 14 | Journal of Statistical Software submission | ⏳ Submitted 2026-12-10 (JSS #7098); editor decision 2026-12-11 requires CRAN submission first — resubmit only after CRAN accepts. Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -2212,3 +2212,23 @@ what is still open.
   player added in `6728080` pointed at a 404. Fixed by naming both
   files explicitly; aria-label updated to "about 2 minutes". The
   homepage section itself was already live ("Scroll the paper").
+
+### 2026-12-12 — CRAN confirmation lost; sysadmin mails sent; JSS editor decision
+
+- JSS editor decision (2026-12-11, seen 2026-12-12): the manuscript
+  (#7098) must be resubmitted only after CRAN submission. Do not
+  resubmit to JSS until CRAN accepts the package.
+- Third CRAN attempt pkg_id 366267 (2026-12-12) reached Step 3. No
+  confirmation mail arrived for 366267, 366050, or 366053. Inbox and
+  Spam searches for `cran`, `cransubmit`, and each id found nothing.
+  The package is absent from CRAN incoming/newbies/pending.
+- Mail to `cran-sysadmin@r-project.org` sent 2026-12-12 10:34 AM
+  (subject: CRAN confirmation email not received - studydesignflow
+  pkg_id 366050, 366053, 366267). Automatic out-of-office reply at
+  10:35 AM from Günter Stohl directed urgent matters to
+  `statmath-it@wu.ac.at`; short mail sent there the same morning.
+  Both mails are in the Sent folder. Full text and next steps:
+  `notes/cran-handoff-2026-12-12.md`.
+- Decision: keep maintainer `jzbannister@atbu.edu.ng`; do not switch
+  to Gmail. Reuse the verified tarball (MD5
+  `ec3cbb29cd7d704c02facb5e222a404c`). Do not submit a fourth time.
