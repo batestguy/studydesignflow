@@ -48,7 +48,7 @@ plot(design)
 <div class="study-watch-copy">
 <p class="study-watch-time">About 2 minutes</p>
 <h2 id="watch-paper">Scroll the paper</h2>
-<p>A caption-free scroll through all eight pages of the submitted article, pausing on the title page and each of the three figures, to the walkthrough soundtrack.</p>
+<p>A caption-free scroll through all nine pages of the submitted article, pausing on the title page, each of the three figures, Table 1 and the Declarations, to the walkthrough soundtrack.</p>
 </div>
 <div id="study-paper-player" class="study-watch-player"></div>
 </section>

@@ -2292,3 +2292,12 @@ what is still open.
 - Details: `notes/compstat-submission/submission-checklist.txt`.
 - Still open: click the CRAN confirmation link for pkg_id 366504
   in the maintainer mailbox. The package is not on CRAN yet.
+
+### 2026-12-14 — Paper scroll film remade from the Computational Statistics paper
+
+- Rebuilt `web/media/studydesignflow-paper-scroll.mp4` and its poster
+  from `notes/compstat-submission/studydesignflow.pdf` (9 pages,
+  COST-S-26-01517), replacing the old JSS film. The film pauses on
+  the title page, Fig. 1-3, Table 1 and the Declarations. Length
+  114 seconds. Build script `dev/make-paper-scroll-video.py` now
+  searches both "Figure 1:" and "Fig. 1" captions.
