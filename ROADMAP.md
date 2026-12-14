@@ -31,6 +31,7 @@ milestone step; the progress log at the bottom is append-only.
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
 | 13 | CRAN submission | ⏳ pkg_ids 366050/366053 (2026-12-10) and 366267 (2026-12-12) unconfirmed; sysadmin mails sent 2026-12-12, awaiting confirmation, then CRAN review | 2026-12-10 |
 | 14 | Journal of Statistical Software submission | ⏳ Submitted 2026-12-10 (JSS #7098); editor decision 2026-12-11 requires CRAN submission first — resubmit only after CRAN accepts. Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
+| 15 | Computational Statistics submission | ⏳ Submitted 2026-12-14 (COST-S-26-01517, Software Article, subscription route). Processing folder shows 1. Proof shows 8 ?? cross-reference marks in the first copy only; local PDF is clean. | 2026-12-14 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -2232,3 +2233,42 @@ what is still open.
 - Decision: keep maintainer `jzbannister@atbu.edu.ng`; do not switch
   to Gmail. Reuse the verified tarball (MD5
   `ec3cbb29cd7d704c02facb5e222a404c`). Do not submit a fourth time.
+
+### 2026-12-14 — Co-author emails added; clean rebuild; resubmit to CRAN
+
+- Esther Ben email `benesther@atbu.edu.ng` and Yusuf Strong Mashat
+  email `bwehlak61@gmail.com` added as ctb in `DESCRIPTION` (and
+  regenerated `man/studydesignflow-package.Rd`, `README.md` authors).
+  Maintainer stays Jerry Bannister <jzbannister@atbu.edu.ng>.
+- `.Rbuildignore` now excludes `.playwright-cli`, `output/`, `.Rcheck`
+  so browser logs stay out of the tarball. Fixed `<method>` HTML
+  validation note in `flow_assign`.
+- New tarball `studydesignflow_0.1.0.tar.gz` (248K, MD5
+  `689f76f55faa688600727e1b3a1cd22e`): `R CMD check --as-cran
+  --no-manual` 0 errors, 0 warnings, 2 NOTEs (new submission; unable
+  to verify current time). Full manual check fails locally only:
+  TinyTeX missing `pcrr8t` font — not a package error.
+- Deleted stale R temp folders on C: incl. 2.4G `Rtmpm2XGwF` from the
+  timed-out build. C: free space 66G -> 69G.
+- Submitted to CRAN the same day (maintainer instruction): pkg_id
+  366504, Step 3 reached — confirmation mail sent to the maintainer.
+  Package enters the CRAN queue only after that mail's link is
+  clicked; not yet on CRAN. Details: `notes/cran-handoff-2026-12-14.md`.
+
+### 2026-12-14 — Computational Statistics submission COST-S-26-01517
+
+- Completed the Editorial Manager draft started 2026-12-13:
+  Software Article, Manuscript Data finished, proof built and
+  approved. Manuscript number COST-S-26-01517 (internal id 11542).
+  Main Menu: Submissions Being Processed (1).
+- Added co-author emails in Manuscript Data: Esther Ben
+  `benesther@atbu.edu.ng`, Yusuf Strong Mashat
+  `bwehlak61@gmail.com`. Both records show "Author Institution is
+  Unverified"; the system allowed proceed anyway.
+- Proof checked: title page, Fig. 1-3, Table 1 and References
+  render. One defect: 8 ?? cross-reference marks in the first
+  copy of the proof PDF (local PDF has 0). Citations resolve.
+  Subscription route only — no Open Choice / APC.
+- Details: `notes/compstat-submission/submission-checklist.txt`.
+- Still open: click the CRAN confirmation link for pkg_id 366504
+  in the maintainer mailbox. The package is not on CRAN yet.

@@ -4,8 +4,8 @@ Version: 0.1.0
 Authors@R:
     c(person("Jerry", "Bannister", email = "jzbannister@atbu.edu.ng",
              role = c("aut", "cre"), comment = c("aka batestguy", "0009-0002-3302-9558")),
-      person("Esther", "Ben", role = "ctb"),
-      person("Yusuf Strong", "Mashat", role = "ctb"))
+      person("Esther", "Ben", email = "benesther@atbu.edu.ng", role = "ctb"),
+      person("Yusuf Strong", "Mashat", email = "bwehlak61@gmail.com", role = "ctb"))
 Description: Build study-design flow diagrams (sampling, clustering,
     selection, assignment, splits, exclusions, merges and machine-learning
     data splits with outcome events) with a small set of pipe-friendly

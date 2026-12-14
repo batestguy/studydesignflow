@@ -1,0 +1,30 @@
+Dear Editor,
+
+We submit our manuscript "studydesignflow: Study-Design Flow Diagrams in R" for consideration in Computational Statistics.
+
+This paper presents the R package studydesignflow. The package draws study-design flow diagrams from short pipe-able R code, one verb per stage. It supports typed counts and data-backed counts with row trace, exclusions beside the step they leave, step details (who, tool, when, where, how), plain-language descriptions for screen-reader users, cross-validation fold grids, and study timelines. A check function reports numbers that do not add up, without editing the figure.
+
+The paper fits the journal. Computational Statistics publishes software articles and package reports. It also publishes work on statistical practice and reporting. Our paper shows how study flow figures required by CONSORT, PRISMA and TRIPOD+AI can be drawn, checked and described from code. It compares the package on three shared published cases with fixed expected results. It gives a reproduction script that recreates every figure and checks every count.
+
+Practical points for the Editor:
+
+- Prior submission: An earlier version was submitted to the Journal of Statistical Software (manuscript #7098). The Editor asked for CRAN availability first, on 11 December 2026. CRAN confirmation has not arrived. No CRAN listing is claimed in this manuscript. The paper, figures and results are correct as archived. The work is not under review elsewhere. The authors withdraw that prior submission and submit here as a new submission. We state this openly, so the Editor can decide with full facts.
+- Code availability: The package, version 0.1.0, is archived at Zenodo under DOI 10.5281/zenodo.25059599, MIT licence, published 2026-12-10. Source is public at https://github.com/batestguy/studydesignflow. Documentation is at https://batestguy.github.io/studydesignflow/. A reader needs no CRAN record to install, run or check the code.
+- Quality control: The tarball passes R CMD check --as-cran with 0 errors, 0 warnings and 2 NOTEs. The test suite has 13,788 tests. The package was tested against 117 textbook designs and 25 workflow figures. The reproduction script was re-run in a clean folder against a fresh install.
+- Publication route: We choose the subscription route. We do not choose Open Choice. We expect no article processing charge.
+
+All authors have approved this submission. The work has no external funding and no competing interests, as stated in the manuscript Declarations.
+
+Suggested reviewers:
+
+1. Professor Shaun Treweek, Chair in Health Services Research, School of Medicine, Medical Sciences and Nutrition, University of Aberdeen, United Kingdom. Email: s.treweek@abdn.ac.uk. Work on trial design, conduct, analysis and reporting, and the Trial Forge project.
+2. Dr Neal R. Haddaway, Leibniz-Centre for Agricultural Landscape Research (ZALF), Germany, and University of Johannesburg, South Africa. Email: neal_haddaway@hotmail.com. Lead author of the PRISMA2020 R package and Shiny app for PRISMA flow diagrams.
+3. Dr Fan Li, Associate Professor of Biostatistics, Yale School of Public Health, United States. Email: fan.f.li@yale.edu. Work on clinical trial design, causal inference, machine learning, and open-source statistical software in R.
+4. Professor Gary S. Collins, Professor of Medical Statistics, Department of Applied Health Sciences, University of Birmingham, United Kingdom. Email: g.s.collins@bham.ac.uk. Work on clinical prediction models, the TRIPOD and TRIPOD+AI reporting guidelines, and the EQUATOR Network. Note: Professor Collins is an author of cited reporting guidelines. The Editor can decide if this is acceptable.
+
+Thank you for your consideration.
+
+Yours faithfully,
+Jerry Bannister, on behalf of all authors
+Department of Statistics, Abubakar Tafawa Balewa University, Bauchi, Nigeria
+jzbannister@atbu.edu.ng

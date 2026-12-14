@@ -14,3 +14,7 @@ Rplots.pdf
 RDT_*.jpg
 # Session handover notes (transient)
 CLAUDE.local.md
+output/
+.playwright-cli/
+.Rcheck/
+*.Rcheck/

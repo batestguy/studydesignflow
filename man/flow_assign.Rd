@@ -40,7 +40,7 @@ With \code{display = "summary"}: one value, or one per summary box.}
 
 \item{method}{How boxes were assigned. \code{"random"} (the default) is
 described as "randomly assigned"; any other text is described as
-"assigned ... by \if{html}{\out{<method>}}", e.g. \code{method = "minimisation"}; \code{NULL} says
+"assigned ... by \if{html}{&lt;method&gt;}\if{latex}{<method>}", e.g. \code{method = "minimisation"}; \code{NULL} says
 only "assigned".}
 
 \item{from}{Optional box ids or labels to split instead of all current end

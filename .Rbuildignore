@@ -23,3 +23,6 @@
 ^[^/]+\.[Mm][Pp]3$
 ^\.zenodo\.json$
 ^cran-comments\.md$
+^\.playwright-cli$
+^output$
+^\.Rcheck$

@@ -1,0 +1,44 @@
+Computational Statistics - submission checklist
+Journal site: https://link.springer.com/journal/107
+Submission system: https://editorialmanager.com/cost/
+
+Files to upload (submission-ready only):
+- studydesignflow.tex
+- references.bib
+- sn-jnl.cls
+- sn-mathphys-num.bst
+- Fig1.png
+- Fig2.png
+- Fig3.png
+- studydesignflow.pdf  (for reviewer reading)
+- cover-letter.txt     (paste into Editorial Manager cover letter box; also upload if asked)
+
+Upload rules:
+- Upload the .tex, .bib, .cls, .bst and figures as separate files.
+- Do not put figures in a subfolder. Keep Fig1.png, Fig2.png, Fig3.png in the root.
+- Choose the subscription publication route at acceptance. Do NOT choose Open Choice / open access. The subscription route has no fee for authors (£0 / $0). The open access route would charge an APC.
+
+Before you submit:
+[x] Reviewers added in cover-letter.txt: Shaun Treweek (Aberdeen), Neal R. Haddaway (ZALF / Johannesburg), Fan Li (Yale), Gary S. Collins (Birmingham). Check the note on Professor Collins before you submit.
+[x] Read cover-letter.txt once. Confirm the JSS paragraph is true and you are happy to withdraw JSS #7098.
+[x] In Editorial Manager, select article type: Software / package report, if offered. Otherwise select the closest type. Done: Software Article selected.
+[x] Declare: no funding, no competing interests, authors approved, not under review elsewhere, prior JSS submission withdrawn (as in cover letter).
+[x] Confirm corresponding author: Jerry Bannister, jzbannister@atbu.edu.ng.
+[x] After upload, open the compiled proof in Editorial Manager. Check title page, Fig1-Fig3, Table 1 and References render correctly. Fix and re-upload if any figure is missing. Done 2026-12-14: proof COST-S-26-01517.pdf downloaded and checked. Fig. 1-3 and Table 1 render. References render in the second copy.
+
+Submission result (2026-12-14):
+- Manuscript number: COST-S-26-01517 (Editorial Manager internal id 11542).
+- Author approved the submission on 2026-12-14. Main Menu now shows Submissions Being Processed (1); Incomplete Submissions (0); Submissions Waiting for Author's Approval (0).
+- Co-author records completed in Manuscript Data: Esther Ben benesther@atbu.edu.ng and Yusuf Strong Mashat bwehlak61@gmail.com. Each record shows Author Institution is Unverified. The system allowed proceed anyway after the warning.
+- Known proof defect: the first copy in the proof has 8 ?? marks for cross-references (Figure ??, Table ??, Section ??). The second copy has 0. Citations resolve (numbered in the second copy). The local PDF has 0 ?? marks. If the editor reports the ?? marks, re-upload with a fixed .aux/.bbl set or ask the journal production office to rebuild from the .tex source.
+- CRAN note: pkg_id 366504 confirmation link still needs a click in the maintainer mailbox. The package is not on CRAN yet. Do not claim CRAN listing.
+
+Manuscript facts (checked 2026-12-14):
+- PDF: 9 pages, 0 LaTeX errors, 0 undefined references.
+- Abstract: about 163 words (journal range 150-250).
+- Declarations present: Funding none, Competing interests none, Author contributions, Data availability, Code availability with Zenodo DOI 10.5281/zenodo.25059599.
+- Figures: Fig1 trial, Fig2 cluster survey, Fig3 model evaluation. All named Fig1...Fig3 at root.
+
+Notes:
+- The local sn-jnl.cls copy has one line patched for this TinyTeX install (the allowdisplaybreaks begin-document hook was removed). Editorial Manager uses its own system; if its proof shows no fault, keep the file as uploaded. If the proof shows a fault, re-upload the clean Springer template class from the journal site.
+- Do not mention CRAN as available. The manuscript does not claim CRAN listing. Cite Zenodo and GitHub only.

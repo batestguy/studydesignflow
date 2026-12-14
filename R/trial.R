@@ -13,7 +13,7 @@
 #'   [flow_split()].
 #' @param method How boxes were assigned. `"random"` (the default) is
 #'   described as "randomly assigned"; any other text is described as
-#'   "assigned ... by <method>", e.g. `method = "minimisation"`; `NULL` says
+#'   "assigned ... by \if{html}{&lt;method&gt;}\if{latex}{<method>}", e.g. `method = "minimisation"`; `NULL` says
 #'   only "assigned".
 #' @return The updated `studydesignflow`.
 #' @export

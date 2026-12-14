@@ -1,0 +1,158 @@
+\RequirePackage{xcolor}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+
+\newcommand{\pkg}[1]{\texttt{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\providecommand{\proglang}[1]{#1}
+
+\begin{document}
+
+\title{studydesignflow: Study-Design Flow Diagrams in R}
+
+\author*[1]{\fnm{Jerry} \sur{Bannister}}\email{jzbannister@atbu.edu.ng}
+\author[1]{\fnm{Esther} \sur{Ben}}
+\author[2]{\fnm{Yusuf Strong} \sur{Mashat}}
+
+\affil[1]{\orgname{Department of Statistics, Abubakar Tafawa Balewa University}, \orgaddress{\city{Bauchi}, \country{Nigeria}}}
+\affil[2]{\orgname{Plateau State University}, \orgaddress{\city{Bokkos}, \country{Nigeria}}}
+
+\abstract{Study reports need a figure that shows how the analysed data came to be: who was screened, sampled, assigned, excluded, linked or split, and in what numbers. The \pkg{studydesignflow} package draws such diagrams from short pipe-able R code, one verb per stage. Counts can be typed and drawn as given, or computed from a data frame, in which case every box keeps the rows behind it so a reader can trace each number to its source records. Exclusions hang beside the step they leave, steps can record who did them, with what tool, and when, and every diagram carries a plain-language written description for screen-reader users. Alongside flow diagrams the package draws cross-validation fold grids and study timelines on a scaled axis. A separate \code{flow\_check()} reports numbers that do not add up without ever editing the figure. A spreadsheet reader and an in-browser builder let non-programmers draw the same designs with the same underlying calls. The package is released under the MIT licence.}
+
+\keywords{study design, flow diagram, CONSORT, PRISMA, cluster sample, cross-validation, alternative text, R}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Every empirical paper must answer a simple question: how did these data come to be? A randomised trial reports how many patients were screened, excluded, randomised and started treatment in each arm. A household survey describes how enumeration areas were sampled, households listed within them, and adults interviewed. A prediction-model study distinguishes historical data used for tuning from later encounters used for evaluation. Reporting guidelines such as CONSORT~\citep{Hopewell2025}, PRISMA~\citep{Page2021} and TRIPOD+AI~\citep{Collins2024} all require a flow figure, yet authors usually draw them by hand, in presentation software, or with tools built for a single design.
+
+\pkg{studydesignflow} takes a different route: the diagram is code. Each stage of a study is one pipe-able verb --- \code{flow\_start()}, \code{flow\_split()}, \code{flow\_assign()}, \code{flow\_exclude()}, \code{flow\_pool()}, \code{flow\_link()}, \code{flow\_copy()}, \code{flow\_loop()}, \code{flow\_partition()} and others --- and the result is a restyleable \pkg{ggplot2} object at the diagram's natural size, saved as PDF or PNG. The layout engine guarantees, and the test suite checks as data, that no boxes overlap, no connector passes through a box, split parents sit centred over their children, and brackets span exactly their sources.
+
+Two commitments shape the package. First, counts are never silently altered: typed counts are drawn exactly as typed, and data-backed counts keep their source rows reachable through \code{flow\_data()}, so every number in a box can be traced and audited. \code{flow\_check()} reports arithmetic that does not add up --- splits larger than their parent, exclusion reasons that do not sum to their total, missing units or dates --- but it only reports; it never edits or blocks a diagram. Second, every diagram has a plain-language description. \code{flow\_describe()} returns short alternative text and \code{flow\_long\_description()} a nested list following the W3C complex-images guidance; saved SVG files embed title and description with linked identifiers.
+
+The same approach describes how observations move through very different kinds of study: lab experiments, trials with dropouts, multi-stage cluster surveys, systematic reviews with two streams, and machine-learning evaluations where the roles of training, validation and test data must stay visibly separate. Two further diagram types reuse the idea: \code{flow\_folds()} draws cross-validation grids (rows are folds, blocks are train/test assignments, including blocked, expanding-window and rolling-window time-series designs), and \code{flow\_timeline()} draws study events on a scaled calendar or elapsed-time axis. The package documents splits the user has already made; it never splits data at random and never fits models.
+
+Neighbouring tools each cover part of this ground. \citet{BarrowmanWebster2025} introduced \pkg{vtree} for variable trees over nested subsets of a data frame, which also generates CONSORT diagrams from participant rows. \citet{Satorra2026} introduced \pkg{flowchart} for cohort flowcharts from filters over a data frame. \pkg{selecta} \citep{McClelland2026} builds EQUATOR-style diagrams for named reporting standards, and \pkg{dtrackr} \citep{Challen2025} tracks row flow through a data pipeline. Table~\ref{tab:comparison} compares these tools with \pkg{studydesignflow} on three shared published cases; Section~\ref{sec:comparison} describes the test.
+
+Readers who do not program can use the same verbs indirectly: \code{flow\_read\_sheet()} reads a spreadsheet with one row per step, and a browser builder published with the documentation runs the identical flow calls in the visitor's browser, showing the equivalent R code and keeping data on the visitor's computer.
+
+\section{Implementation and architecture}\label{sec:impl}
+
+The package is a single R package with no compiled code. The core object is a flow: an ordered list of steps, each step recording its label, count, counting unit, parent steps, and provenance details. Verbs append steps and return the flow, so code reads in study order through the pipe \code{|>}. A layout engine assigns coordinates: a parent is centred over its children, siblings never overlap, and connectors route around boxes. A renderer draws the laid-out flow with \pkg{ggplot2} \citep{ggplot2book} and returns a \pkg{ggplot} object the user can restyle with any \pkg{ggplot2} operation before printing.
+
+Counts have two sources. Typed counts (\code{n =}) are drawn exactly as typed. Data-backed counts store the data frame once at \code{flow\_start(data = , count = )} and compute each box from its rows with \code{by =} or \code{where =}; \code{flow\_data()} returns the rows behind any box. \code{flow\_edit()} corrects a label or a typed count afterwards, and edited counts are marked as typed so provenance is never ambiguous.
+
+Steps can say what was done to the records: \code{unit =} states what a number counts (patients, households, encounters), \code{kind =} marks steps done to data rather than to physical units (drawn with a dashed edge, never colour alone), and \code{step\_details(who, tool, when, where, how)} attaches provenance that is printed as a numbered key under the figure and always included in the written description.
+
+Figure~\ref{fig:trial} redraws the three-arm remdesivir trial of \citet{Spinner2020} as simplified by \citet{BarrowmanWebster2025}. The code is short enough to audit against the published counts:
+
+\begin{verbatim}
+design <- flow_start("Patients assessed", n = 612, unit = "patients") |>
+  flow_exclude("Excluded", n = 16,
+    reasons = c("Ineligible" = 13, "Withdrew consent" = 3)) |>
+  flow_split("Randomisation", "Randomised", n = 596) |>
+  flow_assign("Allocation",
+    c("10-day remdesivir", "5-day remdesivir", "Standard care"),
+    n = c(197, 199, 200), method = "random") |>
+  flow_exclude("Did not start", n = c(4, 8),
+    from = c("10-day remdesivir", "5-day remdesivir")) |>
+  flow_outcome("Intervention start", "Started remdesivir",
+    n = c(193, 191),
+    from = c("10-day remdesivir", "5-day remdesivir"))
+\end{verbatim}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{Fig1.png}
+\caption{The published three-arm trial redrawn with \pkg{studydesignflow}. 612 patients assessed, 16 excluded (13 ineligible, 3 withdrew consent), 596 randomised into arms of 197, 199 and 200; 193 and 191 started remdesivir in the two remdesivir arms. The standard-care branch stops at allocation, as in the published comparison.}
+\label{fig:trial}
+\end{figure}
+
+Figure~\ref{fig:survey} shows the cluster household survey of \citet{Aliyu2021}: a 2006 census frame of 662,855 enumeration areas, 3,848 areas selected with probability proportional to size, 97,250 households within sampled areas, and 186,405 adults interviewed. The three counting units --- areas, households, people --- stay distinct and labelled at every stage.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{Fig2.png}
+\caption{Aliyu et al.'s cluster household survey. Selection is with probability proportional to size; units change from enumeration areas to households to people and are labelled as such.}
+\label{fig:survey}
+\end{figure}
+
+Figure~\ref{fig:model} shows the prospective evaluation of locally tuned sepsis models by \citet{Wong2026}. Historical inpatient data lead to a locally tuned model at each site; a separate prospective stream reports 227,091 encounters (7,401 meeting Sepsis-3 criteria and 219,690 not) dated 31 August 2023 to 11 March 2025 across four health systems. Only the prospective stream feeds the reported cohort, unreported counts stay blank rather than being invented, and the two streams meet only at the comparison step. Dashed edges mark steps done to data.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{Fig3.png}
+\caption{Prospective evaluation of locally tuned models. Historical tuning and later evaluation are separate streams until the comparison; dashed edges mark steps done to data.}
+\label{fig:model}
+\end{figure}
+
+\section{Quality control and reproduction}\label{sec:qc}
+
+The package was tested against 117 textbook designs, graded against answer keys written before drawing, and against 25 workflow figures redrawn from published papers. The testthat suite contains 13,788 tests (recorded 2026-12-09) and checks layout coordinates and overlap separately from rendering, so a layout change cannot hide behind a picture. \code{R CMD check --as-cran} on the release tarball reports 0 errors, 0 warnings and 2 NOTEs (``New submission'' and an unverifiable clock on the check machine; R 4.5.2, Windows).
+
+The reproduction materials contain one commented script (\code{code.R}) that recreates every figure, input table and description in this article, plus its rendered \code{code.html}. The script asserts every count programmatically --- node counts, exclusion totals, reasons and parents --- and requires \code{flow\_check()} to report no problems, so a figure cannot drift from its numbers without the script failing. The script was re-run from the materials alone in a clean folder against a fresh install of the archived 0.1.0 release (35 seconds): all 13 expected outputs were produced and every count assertion passed. Platform differences in fonts and connector positions may change pixels, which is why the script checks counts and graph relationships separately from the rendered images.
+
+A quick check for a new user: install the package (see Data and code availability below), then run the trial example above. If the figure matches Figure~\ref{fig:trial} and \code{flow\_check(design)} reports no problems, the software is working.
+
+\section{Comparison on shared cases}\label{sec:comparison}
+
+Claims about neighbouring packages are easy to make and hard to check. We therefore reproduced three published cases with shared inputs and an expected-results key fixed before drawing (\code{comparison.md} in the reproduction materials), using \pkg{studydesignflow} 0.1.0, \pkg{vtree} 5.7.0, \pkg{selecta} 0.6.1, \pkg{dtrackr} 0.5.0 and \pkg{pycohortflow} 0.2.0. Each script asserts the key counts, so a render is evidence that the script runs, while direction and meaning of connections were read against the key. Cases outside a tool's documented scope were tested only on the slice that scope covers and are reported as such, not scored as failures.
+
+The trial (Figure~\ref{fig:trial}) is \pkg{vtree}'s home ground: it reproduces the published nested-subset diagram from reconstructed participant rows, and the same allocation and start facts are recoverable from both outputs. \pkg{pycohortflow}'s documented vertical sequence calculates the 16 screening exclusions from the 612 assessed and 596 randomised inputs; its parallel allocations are outside that slice. For the survey, \pkg{selecta} expresses the area frame and sampled areas as a same-unit flow; the later changes of unit are outside this slice, and \pkg{studydesignflow} carries all three units through one figure. For the model case, \pkg{selecta} partitions the reported cohort and \pkg{dtrackr} tracks the four published site aggregates --- four rows representing sites, with encounter counts summed explicitly --- while neither attempts the historical-tuning plus prospective-evaluation workflow that \pkg{studydesignflow} draws in full.
+
+The honest summary is division of labour. \pkg{vtree} is the natural tool when the data are participant rows with nested subsets; \pkg{selecta} warns about typed numbers that do not add up at entry time; \pkg{dtrackr} follows an R data pipeline; \pkg{pycohortflow} draws a linear cohort sequence in Python; \pkg{flowchart} builds cohort flowcharts from filter definitions over a data frame. What \pkg{studydesignflow} adds is one caption-wide picture type that keeps several counting units, converging and diverging branches, data-steps and physical steps, and outcome events in a single checked, described figure --- and counts that trace back to their source rows when the rows exist. Specialist single-standard tools remain better for their one reporting standard, and nothing here attempts to replace them.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of \pkg{studydesignflow} with neighbouring tools on the three shared cases. ``Slice'' means the case part inside the tool's documented scope was reproduced; it is not scored as a failure.}
+\label{tab:comparison}
+\newcolumntype{L}{>{\raggedright\arraybackslash}p{2.2cm}}
+\begin{tabular}{p{2.8cm}LLLL}
+\hline
+\textbf{Feature} & \textbf{studydesignflow} & \textbf{vtree} & \textbf{selecta} & \textbf{dtrackr} \\
+\hline
+Trial: allocation and start counts & Yes & Yes (participant rows) & Slice & Slice \\
+Survey: three counting units in one figure & Yes & No & Slice (same unit) & No \\
+Model case: two streams to one comparison & Yes & No & Slice (cohort only) & Slice (site rows) \\
+Typed or data-backed counts & Both, with row trace & Data-backed & Both & Data-backed \\
+Arithmetic warnings without editing & \code{flow\_check()} & No & At entry time & No \\
+Written description for screen readers & Yes & No & No & No \\
+Cross-validation fold grids & Yes (\code{flow\_folds()}) & No & No & No \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Reuse potential}\label{sec:reuse}
+
+The diagrams enforced by CONSORT~\citep{Hopewell2025}, PRISMA~\citep{Page2021} and TRIPOD+AI~\citep{Collins2024} are the most direct reuse: an author builds the flow that the guideline asks for, checks it with \code{flow\_check()}, and prints it for the paper, so the figure and its numbers cannot drift apart. Multi-stage surveys reuse the same verbs across counting units (Figure~\ref{fig:survey}): areas, then households, then people, each labelled where the unit changes. Machine-learning studies reuse \code{flow\_partition()} and \code{flow\_folds()} to keep tuning, validation and test data visibly separate, including blocked and rolling-window time-series evaluation, and \code{flow\_link()} for record linkage between sources. Systematic reviews with two identification streams converge through \code{flow\_pool()} in one figure.
+
+Authors who do not program reuse the identical calls through \code{flow\_read\_sheet()} (a spreadsheet with one row per step) or the browser builder on the documentation site, which shows the equivalent R code and keeps data on the visitor's computer, so a collaborator can read, check and modify a design without running R.
+
+Because every diagram returns a \pkg{ggplot2} object and a written description, reuse extends to teaching (students re-draw a published figure and audit its counts), to accessibility checking (the description must match the picture), and to journal production (embedded SVG text for screen readers). Extensions are ordinary R work: a new verb appends steps to the flow, and the layout engine and renderer handle the rest; step details and alternative text come from the flow object, so a new diagram type inherits checking and describing for free. Contributors should open an issue or pull request on the GitHub repository, or write to the maintainer at jzbannister@atbu.edu.ng.
+
+Support is the public repository: documented examples, a function reference with pictures, the textbook-design gallery (117 designs with answer keys), the 25-workflow gallery, and the test suite. The MIT licence permits use, modification and redistribution, including in commercial work, with the licence notice kept.
+
+\section*{Acknowledgements}
+
+The authors thank the maintainers of \pkg{vtree}, \pkg{selecta}, \pkg{dtrackr}, \pkg{flowchart} and \pkg{pycohortflow} for documented, reproducible software that made the comparison possible.
+
+\section*{Declarations}
+
+\textbf{Funding:} This software was developed with no external funding, as part of unfunded research work at the authors' institutions.
+
+\textbf{Competing interests:} The authors declare that they have no competing interests.
+
+\textbf{Author contributions:} Jerry Bannister: software: lead; investigation: lead; validation: lead; writing --- original draft: lead; writing --- review and editing: lead. Esther Ben: conceptualization: lead; writing --- review and editing: supporting. Yusuf Strong Mashat: conceptualization: lead; writing --- review and editing: supporting.
+
+\textbf{Data availability:} All data are counts published in the cited studies or reconstructed inputs in the reproduction materials. No new human-subject data were collected for this software paper. The reproduction script and its inputs are in the Zenodo archive and the GitHub repository listed under Code availability.
+
+\textbf{Code availability:} \pkg{studydesignflow} 0.1.0 is archived at Zenodo under DOI 10.5281/zenodo.25059599 (concept DOI 10.5281/zenodo.25059598), MIT licence, published 2026-12-10. Source code is at https://github.com/batestguy/studydesignflow (MIT licence). Install with \code{remotes::install\_github("batestguy/studydesignflow")} or from the Zenodo tarball. Documentation: https://batestguy.github.io/studydesignflow/. The package runs on Windows, macOS and Linux with R ($\geq$ 4.1.0) and \pkg{ggplot2} ($\geq$ 3.5.0); no compiled code is used.
+
+\bibliography{references}
+
+\end{document}

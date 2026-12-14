@@ -1,7 +1,9 @@
 # CRAN submission comments — studydesignflow 0.1.0
 
-First submission to CRAN.
-
+First submission to CRAN. Resubmitted 2026-12-14 with co-author e-mail
+addresses added (Esther Ben <benesther@atbu.edu.ng>,
+Yusuf Strong Mashat <bwehlak61@gmail.com>, both ctb). Maintainer
+unchanged.
 * R CMD check --as-cran (R 4.5.2, Windows): 0 errors, 0 warnings,
   2 NOTEs. Both notes are routine/automatic on this machine and
   are expected to clear in the CRAN check farm:

@@ -28,6 +28,20 @@ the shared comparison data (replication script: `notes/jss/code.R`).
 | --- | --- | --- |
 | [![Trial flow diagram](notes/jss/submission/figures/trial-studydesignflow.png)](notes/jss/submission/figures/trial-studydesignflow.png) | [![Survey flow diagram](notes/jss/submission/figures/survey-studydesignflow.png)](notes/jss/submission/figures/survey-studydesignflow.png) | [![Model population flow diagram](notes/jss/submission/figures/model-studydesignflow.png)](notes/jss/submission/figures/model-studydesignflow.png) |
 
+### Paper pages — *Computational Statistics* (COST-S-26-01517)
+
+Screenshots from the submitted 9-page paper
+([`notes/compstat-submission/studydesignflow.pdf`](notes/compstat-submission/studydesignflow.pdf)).
+Click a picture to open it full size.
+
+| Title page (p. 1) | Fig. 1 — Trial (p. 4) | Fig. 2 — Survey (p. 5) |
+| --- | --- | --- |
+| [![Paper title page](web/media/paper-title.png)](web/media/paper-title.png) | [![Paper Figure 1, trial](web/media/paper-fig1-trial.png)](web/media/paper-fig1-trial.png) | [![Paper Figure 2, survey](web/media/paper-fig2-survey.png)](web/media/paper-fig2-survey.png) |
+
+| Fig. 3 — Model evaluation (p. 6) | Table 1 — Tool comparison (p. 7) |  |
+| --- | --- | --- |
+| [![Paper Figure 3, model evaluation](web/media/paper-fig3-model.png)](web/media/paper-fig3-model.png) | [![Paper Table 1](web/media/paper-table1.png)](web/media/paper-table1.png) |  |
+
 More pictures, live on the site:
 
 - **Textbook study designs:** https://batestguy.github.io/studydesignflow/examples/textbook/
@@ -48,28 +62,29 @@ append-only record is in [`ROADMAP.md`](ROADMAP.md).
 | 10 · Textbook vignettes + gallery of 25 workflows | ✅ done — all 25 figures passed user review |
 | 11 · No-code routes: spreadsheet reader + browser builder (Shinylive) | ✅ done, live on the site |
 | 12 · Documentation site, first release tag `v0.1.0` | ✅ done (2026-12-09) |
-| 13 · CRAN submission | ⏳ pkg_ids 366050/366053 (2026-12-10) and 366267 (2026-12-12) unconfirmed — no confirmation mail arrived; sysadmin mails sent 2026-12-12, awaiting confirmation, then CRAN review — **not yet on CRAN** |
-| 14 · *Journal of Statistical Software* (JSS) article | ⏳ submitted 2026-12-10, **submission #7098**; editor decision 2026-12-11 requires CRAN submission first — resubmit only after CRAN accepts |
+| 13 · CRAN submission | ⏳ pkg_id 366504 (2026-12-14, with co-author emails added) — Step 3 reached, confirmation mail sent to maintainer; enters CRAN queue only after the maintainer clicks it — **not yet on CRAN** |
+| 14 · *Computational Statistics* article | ⏳ submitted 2026-12-14, **COST-S-26-01517** (Software Article); the earlier JSS submission #7098 is withdrawn |
 | Zenodo software archive | ✅ DOI minted 2026-12-10 — `10.5281/zenodo.25059599` |
 | Tests | testthat suite (13,788 tests passing, recorded 2026-12-09); `R CMD check --as-cran` on the submitted tarball: **0 errors, 0 warnings, 2 NOTEs** (new submission; current-time check) |
 | Reproducibility | Clean-room rerun of the paper’s `code.R`: exit 0, all 13 outputs, all count assertions passed (trial 612 → 16 excluded → 596 randomised; survey 662,855 → 186,405; model 227,091 = 7,401 + 219,690) |
 
-### Paper and software submissions (as of 2026-12-10)
+### Paper and software submissions (as of 2026-12-14)
 
-- **JSS article submitted.** Bannister, Ben & Mashat, “studydesignflow:
-  Publication-Quality Study-Design Flow Diagrams in R”, submitted to the
-  *Journal of Statistical Software* on 2026-12-10 (**#7098**), with the
+- **Journal article submitted.** Bannister, Ben & Mashat, "studydesignflow:
+  Publication-Quality Study-Design Flow Diagrams in R", submitted to
+  *Computational Statistics* on 2026-12-14 (**COST-S-26-01517**), with the
   PDF + sources, three figures, the rebuilt `studydesignflow_0.1.0.tar.gz`,
   and the single commented replication script (`code.R` + `code.html`).
-  Next step: journal prescreening. The packet is in
-  `notes/jss/submission/`; checklist in `SUBMISSION-CHECKLIST.md` there.
+  The earlier *Journal of Statistical Software* submission (#7098) is
+  withdrawn. The packet is in
+  `notes/compstat-submission/`; checklist in `submission-checklist.txt` there.
 - **Zenodo DOI minted.** Version DOI https://doi.org/10.5281/zenodo.25059599
   (concept DOI `10.5281/zenodo.25059598`) for release `v0.1.0`: Software,
   MIT, open access; creators Jerry Bannister (ORCID
   `0009-0002-3302-9558`, Abubakar Tafawa Balewa University) · Esther Ben
   (ATBU) · Yusuf Strong Mashat (Plateau State University, Bokkos).
   Shorthand citations in this README link the DOI, not this paragraph.
-- **CRAN submitted, confirmation pending.** Submissions `366050`
+- **CRAN submitted, confirmation pending.** Latest submission `366504` (2026-12-14) reached Step 3. Earlier submissions `366050`
   and `366053` (2026-12-10) and `366267` (2026-12-12) never received
   the maintainer confirmation email to `jzbannister@atbu.edu.ng` and
   never entered the CRAN queue. Mails to `cran-sysadmin@r-project.org`
@@ -81,10 +96,11 @@ append-only record is in [`ROADMAP.md`](ROADMAP.md).
   as “on CRAN” until that click and CRAN’s review are done. Do not
   submit again.
 - **Authors.** Jerry Bannister (builder / corresponding author,
-  `jzbannister@atbu.edu.ng`, ORCID `0009-0002-3302-9558`), Esther Ben and
-  Yusuf Strong Mashat (ideas credited, in that byline order). Jerry’s
-  ORCID is never reused for the co-authors; their ORCIDs and emails are
-  not public yet and will be added when they confirm them.
+  `jzbannister@atbu.edu.ng`, ORCID `0009-0002-3302-9558`), Esther Ben
+  (`benesther@atbu.edu.ng`) and Yusuf Strong Mashat
+  (`bwehlak61@gmail.com`) (ideas credited, in that byline order). Jerry’s
+  ORCID is never reused for the co-authors; their ORCIDs are not public
+  yet and will be added when they confirm them.
 
 ## Features at a glance
 
@@ -122,7 +138,7 @@ The test behind this list, and its limits: `notes/comparison-2026-11-25.md`.
 
 Bannister, Jerry, Esther Ben, and Yusuf Strong Mashat (2026). *studydesignflow: Publication-Quality Study-Design Flow Diagrams in R* (Version v0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25059599 (concept DOI: https://doi.org/10.5281/zenodo.25059598).
 
-Accompanying article submitted to the *Journal of Statistical Software* (submission #7098, 2026-12-10). CRAN submission of version 0.1.0 is pending maintainer confirmation / CRAN review.
+Accompanying article submitted to *Computational Statistics* (COST-S-26-01517, 2026-12-14). CRAN submission of version 0.1.0 is pending maintainer confirmation / CRAN review.
 
 ## Install
 
@@ -490,7 +506,7 @@ Use `Date` for calendar dates or `POSIXct` for clock times displayed in UTC.
 ## Development and records
 
 - Roadmap and dated progress log: [`ROADMAP.md`](ROADMAP.md)
-- JSS manuscript, replication script and submission packet: `notes/jss/`
+- Paper manuscript, replication script and submission packet: `notes/compstat-submission/` (earlier JSS packet: `notes/jss/`)
 - Package comparison behind the design choices: `notes/jss/comparison.md`
 - Released version history: [`NEWS.md`](NEWS.md)
 
