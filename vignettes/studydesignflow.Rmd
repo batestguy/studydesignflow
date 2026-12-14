@@ -72,7 +72,7 @@ losses in both groups. **Try a review**, **Try a survey** and **Try a split**
 load a two-source review, a cluster survey and a training, validation and
 test split. Use the blank form for this 100-person example.
 
-[Draw a cluster survey or a data split](articles/browser-and-spreadsheet.html#survey-example)
+[Draw a cluster survey or a data split](https://batestguy.github.io/studydesignflow/articles/browser-and-spreadsheet.html#survey-example)
 works through the other two examples with their field values and R code.
 
 ## Spreadsheet

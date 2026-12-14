@@ -13,15 +13,16 @@ Useful links:
 \itemize{
   \item \url{https://batestguy.github.io/studydesignflow/}
   \item \url{https://github.com/batestguy/studydesignflow}
+  \item Report bugs at \url{https://github.com/batestguy/studydesignflow/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Jerry Bannister \email{jzbannister@atbu.edu.ng} (aka batestguy, 0009-0002-3302-9558)
+\strong{Maintainer}: Jerry Bannister \email{jzbannister@atbu.edu.ng} (\href{https://orcid.org/0009-0002-3302-9558}{ORCID}) (aka batestguy) [copyright holder]
 
 Authors:
 \itemize{
-  \item Jerry Bannister \email{jzbannister@atbu.edu.ng} (aka batestguy, 0009-0002-3302-9558)
+  \item Jerry Bannister \email{jzbannister@atbu.edu.ng} (\href{https://orcid.org/0009-0002-3302-9558}{ORCID}) (aka batestguy) [copyright holder]
 }
 
 Other contributors:

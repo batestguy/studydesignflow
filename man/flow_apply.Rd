@@ -101,6 +101,9 @@ for that verb. Use \code{NA} for a box without a plan. Planned counts are
 explicitly set for each box and can be shown before actual data are
 available. They can be added, changed or cleared with \code{\link[=flow_edit]{flow_edit()}}.}
 }
+\value{
+The updated \code{studydesignflow}.
+}
 \description{
 Adds a box for a treatment, condition or task applied to the current
 boxes. With \code{over = NULL} each current box gets its own new box, joined by

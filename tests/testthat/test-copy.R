@@ -180,7 +180,7 @@ test_that("copies draw without overlaps and render", {
       abs(b$y[i] - b$y[j]) >= (b$h[i] + b$h[j]) / 2 - 1e-9
     expect_true(apart)
   }
-  expect_true(ggplot2::is_ggplot(ggplot2::autoplot(x)))
+  expect_true(inherits(ggplot2::autoplot(x), "ggplot"))
 })
 
 test_that("the copies diagram looks right", {

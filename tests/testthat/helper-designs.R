@@ -191,3 +191,17 @@ stream_designs <- function() {
       flow_pool("Joined", "All together", from = c("First", "u", "v"))
   )
 }
+
+# TRUE when grDevices::svg() can write a file on this machine.
+svg_device_works <- function() {
+  if (!capabilities("cairo")) return(FALSE)
+  f <- tempfile(fileext = ".svg")
+  on.exit(unlink(f), add = TRUE)
+  before <- grDevices::dev.cur()
+  ok <- tryCatch({
+    suppressWarnings(grDevices::svg(f))
+    grDevices::dev.cur() != before
+  }, error = function(e) FALSE)
+  if (ok) grDevices::dev.off()
+  ok && file.exists(f)
+}

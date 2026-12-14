@@ -267,7 +267,7 @@ test_that("grids can be edited by hand; edits are marked as typed", {
 test_that("grids draw, save and carry alt text", {
   g <- flow_example("forecast")
   p <- autoplot(g)
-  expect_true(ggplot2::is_ggplot(p))
+  expect_true(inherits(p, "ggplot"))
   expect_match(ggplot2::get_alt_text(p), "^Time-series evaluation grid")
   f <- tempfile(fileext = ".png")
   expect_equal(flow_save(g, f, dpi = 50), f)

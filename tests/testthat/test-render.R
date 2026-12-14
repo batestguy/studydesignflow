@@ -1,6 +1,6 @@
 test_that("autoplot returns a ggplot with alt text and natural size", {
   p <- autoplot(flow_example("lab"))
-  expect_true(ggplot2::is_ggplot(p))
+  expect_true(inherits(p, "ggplot"))
   expect_match(ggplot2::get_alt_text(p), "^Flow diagram with 8 stages")
   expect_named(attr(p, "studydesignflow_size"), c("width", "height"))
 })

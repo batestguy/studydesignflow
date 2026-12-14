@@ -29,8 +29,8 @@ milestone step; the progress log at the bottom is append-only.
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
-| 13 | CRAN submission | ⏳ pkg_ids 366050/366053 (2026-12-10) and 366267 (2026-12-12) unconfirmed; sysadmin mails sent 2026-12-12, awaiting confirmation, then CRAN review | 2026-12-10 |
-| 14 | Journal of Statistical Software submission | ⏳ Submitted 2026-12-10 (JSS #7098); editor decision 2026-12-11 requires CRAN submission first — resubmit only after CRAN accepts. Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
+| 13 | CRAN submission | ⏳ Uploads of 2026-12-10 and pkg_id 366267 (2026-12-12) never confirmed; resubmitted 2026-12-14 as pkg_id 366504 with co-author emails — Step 3 reached, confirmation mail sent to maintainer; enters CRAN queue only after that click, then CRAN review. See `notes/cran-handoff-2026-12-14.md`. | 2026-12-14 |
+| 14 | Journal of Statistical Software submission | ⏳ Submitted 2026-12-10 (JSS #7098); editor decision 2026-12-11 requires CRAN submission first — do not resubmit to JSS until CRAN accepts. This submission is now withdrawn (see milestone 15). Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
 | 15 | Computational Statistics submission | ⏳ Submitted 2026-12-14 (COST-S-26-01517, Software Article, subscription route). Processing folder shows 1. Proof shows 8 ?? cross-reference marks in the first copy only; local PDF is clean. | 2026-12-14 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
@@ -2213,6 +2213,26 @@ what is still open.
   player added in `6728080` pointed at a 404. Fixed by naming both
   files explicitly; aria-label updated to "about 2 minutes". The
   homepage section itself was already live ("Scroll the paper").
+
+### 2026-12-11 — CRAN fixes for 0.1.0, and the steps to resubmit
+
+- The two 2026-12-10 uploads (pkg_id 366050 and 366053) were never
+  confirmed, and CRAN's incoming checks would have flagged them: three
+  help pages (`flow_apply`, `flow_exclude`, `flow_outcome`) lacked
+  `\value`, and 12 README and vignette links pointed to files not in
+  the package. Fixed in `3f0b478`, which also adds the maintainer as
+  copyright holder with the ORCID iD, a BugReports field, and an SVG
+  test skip for machines where `grDevices::svg()` cannot open (GitHub's
+  macOS runner has no XQuartz, which made the macOS check fail).
+- Checked by GitHub Actions R CMD check on `3f0b478`: all five
+  platforms pass, macOS included (0 failures, 13,786 tests passing).
+- `CRAN-SUBMISSION-STEPS.md` (repository root, kept out of the package
+  by `.Rbuildignore`) lists the remaining steps: build the tarball
+  locally, `--as-cran` check, win-builder, Mac builder, fill
+  `cran-comments.md`, submit, confirm the email. `cran-comments.md`
+  now records the GitHub macOS result; win-builder and Mac builder
+  results are still to be added.
+- Open: the new tarball is not yet built or submitted (milestone 13).
 
 ### 2026-12-12 — CRAN confirmation lost; sysadmin mails sent; JSS editor decision
 

@@ -81,6 +81,9 @@ for that verb. Use \code{NA} for a box without a plan. Planned counts are
 explicitly set for each box and can be shown before actual data are
 available. They can be added, changed or cleared with \code{\link[=flow_edit]{flow_edit()}}.}
 }
+\value{
+The updated \code{studydesignflow}.
+}
 \description{
 Draws a box to the right of the line leaving each current end box (or each
 box chosen with \code{from}), joined to that line by an arrow: the people or

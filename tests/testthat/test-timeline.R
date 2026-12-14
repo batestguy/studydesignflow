@@ -46,7 +46,9 @@ test_that("timeline text and SVG carry accessible labels", {
   expect_match(flow_long_description(x, "html"), "Power &lt; 5 V (gap) from 1 to 4",
                fixed = TRUE)
   expect_match(flow_long_description(x), "Restart at hour 4", fixed = TRUE)
-  skip_if_not(capabilities("cairo"))
+  # capabilities("cairo") can be TRUE while grDevices::svg() still cannot
+  # open (on macOS without XQuartz), so try the device itself.
+  skip_if_not(svg_device_works(), "the SVG device cannot open on this machine")
   output <- tempfile(fileext = ".svg")
   flow_save(x, output, device = grDevices::svg)
   header <- readLines(output, n = 4L)

@@ -816,6 +816,7 @@ group_over <- function(x, targets, over) {
 #'   recycled like `n`, drawn as "(n = 412; events = 37)". In a flow started
 #'   with `flow_start(events = ~ ...)` they are computed from the data
 #'   instead; typed values win and are marked as typed.
+#' @return The updated `studydesignflow`.
 #' @export
 #' @examples
 #' flow_start("Cultures", n = 100) |>
@@ -893,6 +894,7 @@ flow_apply <- function(.flow, stage, label, n = NULL, note = NULL,
 #'   and is an error when the branches would get different labels, counts,
 #'   events or notes. With `planned`, each branch has its own target by
 #'   default. Use `join = TRUE` and one planned count for the shared box.
+#' @return The updated `studydesignflow`.
 #' @export
 #' @examples
 #' # one box per branch
