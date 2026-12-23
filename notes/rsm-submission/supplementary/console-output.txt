@@ -1,0 +1,89 @@
+## Example 1: published review, typed counts
+Number check: 0 problems, 0 notes (6 comparisons made)
+
+The numbers fit each other. That does not show they are right.
+
+--- written description ---
+Flow diagram with 7 stages, read from top to bottom. It starts with 2 boxes side by side: Records from database searches (6,587 records) and Full texts from other sources (60 records; 6 from reference lists, 12 from a call for evidence, 33 grey literature, 9 theses). Duplicates removed (990 records) after Records from database searches. Screening: Titles and abstracts screened (5,597 records), after Records from database searches. Done by Two reviewers, independently; how: Disagreements discussed; a third reviewer decided if needed. Excluded on title and abstract (5,454 records) after Titles and abstracts screened. Eligibility: Titles and abstracts screened and Full texts from other sources are combined into Full texts assessed (203 records; 143 from databases, 60 from other sources). Excluded at full text (192 records) after Full texts assessed. Included: the outcome is Studies and reports included (11 records; 7 RCTs, 1 cohort study, 3 grey-literature reports), after Full texts assessed. Steps done to data (drawn with a dashed edge): Duplicates removed; Screening; Excluded on title and abstract; Eligibility; Excluded at full text; Included. 
+
+## Example 1b: the same diagram with one typing error
+Number check: 1 problem, 0 notes (6 comparisons made)
+
+Problems
+- Eligibility: "Full texts assessed" has 203, but the boxes joined in it add up
+  to 212 (5,657 minus 5,445 excluded).
+
+## Example 2: counts computed from a screening log
+<studydesignflow> 7 stages, 5 boxes, 3 exclusion boxes
+  counts from data: database_log (6587 rows), other_sources_log (60 rows)
+  [start]   Start: Records from database searches, Full texts from other sources
+  [exclude] Duplicates removed: Duplicates removed
+  [apply]   Screening: Titles and abstracts screened
+  [exclude] Excluded on title and abstract: Excluded on title and abstract
+  [pool]    Eligibility: Full texts assessed
+  [exclude] Excluded at full text: Excluded at full text
+  [outcome] Included: Studies and reports included
+  kinds of step: 6 boxes done to data (dashed edge)
+                           label     n
+1 Records from database searches 6,587
+2  Full texts from other sources    60
+3  Titles and abstracts screened 5,597
+4            Full texts assessed   203
+5   Studies and reports included    11
+                           label     n
+1             Duplicates removed   990
+2 Excluded on title and abstract 5,454
+3          Excluded at full text   192
+Number check: 0 problems, 0 notes (0 comparisons made)
+$database_log
+     record_id ft_decision
+1923    DB1923     include
+2902    DB2902     include
+2959    DB2959     include
+3707    DB3707     include
+
+$other_sources_log
+   record_id ft_decision
+15      OS15     include
+48      OS48     include
+55      OS55     include
+
+     database_log other_sources_log 
+                8                 3 
+
+## Example 3: dual screening with adjudication (invented counts)
+Number check: 0 problems, 0 notes (7 comparisons made)
+
+The numbers fit each other. That does not show they are right.
+
+## Example 4: a trial from a published report (Spinner et al. 2020)
+Number check: 0 problems, 0 notes (8 comparisons made)
+
+The numbers fit each other. That does not show they are right.
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] studydesignflow_0.1.0
+
+loaded via a namespace (and not attached):
+ [1] labeling_0.4.3   utf8_1.2.4       R6_2.5.1         farver_2.1.1    
+ [5] magrittr_2.0.3   gtable_0.3.4     glue_1.7.0       tibble_3.2.1    
+ [9] pkgconfig_2.0.3  lifecycle_1.0.4  ggplot2_3.5.2    cli_3.6.2       
+[13] fansi_1.0.5      scales_1.3.0     grid_4.3.3       vctrs_0.6.5     
+[17] withr_2.5.0      compiler_4.3.3   tools_4.3.3      munsell_0.5.0   
+[21] pillar_1.9.0     colorspace_2.1-0 rlang_1.1.3     

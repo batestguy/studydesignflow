@@ -1,0 +1,54 @@
+RESEARCH SYNTHESIS METHODS - SUBMISSION SHEET (copy and paste into ScholarOne)
+Site: https://mc.manuscriptcentral.com/researchsynthesis
+
+ARTICLE TYPE: Software Focus
+
+TITLE:
+studydesignflow: checked, record-traceable and described flow diagrams for systematic reviews in R
+
+ABSTRACT (246 words):
+Every systematic review must show how thousands of retrieved records became a handful of included studies, and the PRISMA 2020 flow diagram is the standard way to do so. Yet these diagrams are usually typed by hand into templates, so their numbers cannot be traced to the screening records behind them, arithmetic slips go unnoticed, and the screening process itself (who screened, how disagreements were settled) is described only in the text. The R package studydesignflow builds flow diagrams from short pipe-able code, one verb per step. Counts can be typed, or computed from a record-level screening log, in which case every box keeps the records behind it and can return them on request. A separate checking function reports counts that do not fit each other, such as a pooled box that does not equal what reached it, without ever altering the figure. Steps can record who did them, with what tool, when and how, and dual independent screening with adjudication can be drawn as part of the flow. Every diagram also returns a plain-language written description for use as alternative text. We demonstrate it on a published review's flow diagram, a reconstructed screening log, a mistyped count and a dual-screening workflow. Because the same verbs also draw trial, survey and prediction-model flows, review teams can use one tool for the flow diagrams of their review and of the primary studies they appraise. The package is open source under the MIT licence and archived on Zenodo.
+
+KEYWORDS (4-6):
+flow diagram; PRISMA 2020; reproducibility; R package; data visualization; accessibility
+
+RESEARCH SYNTHESIS KEYWORDS (3-6):
+reporting of systematic reviews; study selection; screening; software; transparency
+
+AUTHORS (in order):
+1. Jerry Bannister (corresponding) - Department of Statistics, Abubakar Tafawa Balewa University, Bauchi, Nigeria - jzbannister@atbu.edu.ng - ORCID 0009-0002-3302-9558
+2. Esther Ben - Department of Statistics, Abubakar Tafawa Balewa University, Bauchi, Nigeria - benesther@atbu.edu.ng
+3. Yusuf Strong Mashat - Plateau State University, Bokkos, Nigeria - bwehlak61@gmail.com
+
+CREDIT ROLES:
+Jerry Bannister: Software (lead); Investigation (lead); Validation (lead); Writing - original draft (lead); Writing - review and editing (lead)
+Esther Ben: Conceptualization (lead); Writing - review and editing (supporting)
+Yusuf Strong Mashat: Conceptualization (lead); Writing - review and editing (supporting)
+
+FUNDING: This research received no specific grant from any funding agency, commercial or not-for-profit sectors.
+COMPETING INTERESTS: The authors declare none.
+DATA AVAILABILITY: studydesignflow 0.1.0 is archived on Zenodo (https://doi.org/10.5281/zenodo.25059599); source at https://github.com/batestguy/studydesignflow; reproduction script in the supplementary material.
+
+FILES TO UPLOAD (folder papers/rsm-studydesignflow):
+- Main document: studydesignflow-RSM-software-focus.docx
+- Figures: figures/Fig1.tiff, figures/Fig2.tiff, figures/Fig3.tiff
+- Supplementary: supplementary/rsm_examples.R, supplementary/console-output.txt
+- Cover letter: cover-letter.txt (paste into the cover letter box)
+
+HIGHLIGHTS (already in the manuscript, in case the form asks):
+**What is already known**
+
+- PRISMA 2020 requires a flow diagram that tracks records, reports and studies from every source, and many published diagrams are incomplete.
+- Existing tools draw PRISMA diagrams from typed counts in fixed templates.
+
+**What is new**
+
+- An open-source R package that draws review flow diagrams from code, with counts typed or computed from a record-level screening log, and every box traceable to its records.
+- A checking function that reports inconsistent counts without editing the figure, screening details shown inside the figure, and an automatic written description for accessibility.
+
+**Potential impact for Research Synthesis Methods readers**
+
+- Review teams can produce flow diagrams that stay consistent with their screening records through updates, and document dual screening and adjudication in the figure itself.
+- The same tool draws the flow diagrams of trials, surveys and prediction-model studies included in a review.
+
+YOUR STEPS ONLY: the authorship, originality and co-author consent statements, and the final Submit.

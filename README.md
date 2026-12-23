@@ -10,7 +10,7 @@ sentences for alternative text.
 | **▶ Paper film — scroll through (about 2 minutes)** | **▶ Original walkthrough — full captioned film** |
 |---|---|
 | [![Paper scroll film poster](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/studydesignflow-paper-scroll-poster.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-paper-scroll.mp4) | [![Original walkthrough video poster](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/studydesignflow-walkthrough-poster.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.mp4) |
-| [▶ Play the paper scroll film](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-paper-scroll.mp4)<br>A caption-free scroll through all nine pages of the submitted *Computational Statistics* paper, pausing on the title page, each figure, Table 1 and the Declarations. Same soundtrack as the walkthrough. Build script: `dev/make-paper-scroll-video.py` (kept outside the repository). | [▶ Play the original walkthrough MP4](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.mp4)<br>Builds a 100-person trial in the browser, fixes a two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows, and ends with the textbook and A/B-test examples. [Captions (.vtt)](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.vtt) · [Transcript](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.md) · [Watch it on the site instead](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) |
+| [▶ Play the paper scroll film](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-paper-scroll.mp4)<br>A caption-free scroll through all nine pages of the earlier *Computational Statistics* version of the paper (not accepted, 2026-12-22), pausing on the title page, each figure, Table 1 and the Declarations. Same soundtrack as the walkthrough. Build script: `dev/make-paper-scroll-video.py` (kept outside the repository). | [▶ Play the original walkthrough MP4](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.mp4)<br>Builds a 100-person trial in the browser, fixes a two-source review, reads a spreadsheet in R, counts `PlantGrowth` rows, and ends with the textbook and A/B-test examples. [Captions (.vtt)](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.vtt) · [Transcript](https://github.com/batestguy/studydesignflow/blob/main/web/media/studydesignflow-walkthrough.md) · [Watch it on the site instead](https://batestguy.github.io/studydesignflow/articles/walkthrough.html) |
 
 ### More to watch
 
@@ -28,9 +28,22 @@ the shared comparison data (replication script: `notes/jss/code.R`).
 | --- | --- | --- |
 | [![Trial flow diagram](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/jss/submission/figures/trial-studydesignflow.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/jss/submission/figures/trial-studydesignflow.png) | [![Survey flow diagram](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/jss/submission/figures/survey-studydesignflow.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/jss/submission/figures/survey-studydesignflow.png) | [![Model population flow diagram](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/jss/submission/figures/model-studydesignflow.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/jss/submission/figures/model-studydesignflow.png) |
 
-### Paper pages — *Computational Statistics* (COST-S-26-01517)
+### Research Synthesis Methods manuscript (Software Focus, December 2026)
 
-Screenshots from the submitted 9-page paper
+The paper has been rewritten for *Research Synthesis Methods* as a Software
+Focus article, with a PRISMA 2020 flow diagram from a published review as
+the lead example. Files are in [`notes/rsm-submission/`](notes/rsm-submission/):
+the Word manuscript, figures (TIFF and PNG), the reproduction script
+(`supplementary/rsm_examples.R`) with its console output, the cover letter
+and a field-by-field submission sheet.
+
+| Fig. 1 — Published review, PRISMA 2020 | Fig. 2 — Dual screening with adjudication | Fig. 3 — Published trial |
+| --- | --- | --- |
+| [![RSM Figure 1](notes/rsm-submission/figures/Fig1.png)](notes/rsm-submission/figures/Fig1.png) | [![RSM Figure 2](notes/rsm-submission/figures/Fig2.png)](notes/rsm-submission/figures/Fig2.png) | [![RSM Figure 3](notes/rsm-submission/figures/Fig3.png)](notes/rsm-submission/figures/Fig3.png) |
+
+### Paper pages — earlier *Computational Statistics* version (COST-D-26-01262)
+
+Screenshots from the earlier 9-page paper
 ([`notes/compstat-submission/studydesignflow.pdf`](notes/compstat-submission/studydesignflow.pdf)).
 Click a picture to open it full size.
 
@@ -63,16 +76,22 @@ append-only record is in [`ROADMAP.md`](https://github.com/batestguy/studydesign
 | 11 · No-code routes: spreadsheet reader + browser builder (Shinylive) | ✅ done, live on the site |
 | 12 · Documentation site, first release tag `v0.1.0` | ✅ done (2026-12-09) |
 | 13 · CRAN submission | ⏳ pkg_id 366504 (2026-12-14, with co-author emails added) — Step 3 reached, confirmation mail sent to maintainer; enters CRAN queue only after the maintainer clicks it — **not yet on CRAN** |
-| 14 · *Computational Statistics* article | ⏳ submitted 2026-12-14, **COST-S-26-01517** (Software Article); the earlier JSS submission #7098 is withdrawn |
+| 14 · Journal article | ⏳ rewritten as a *Research Synthesis Methods* Software Focus article (2026-12-23), submission in progress; *Computational Statistics* (COST-D-26-01262, submitted 2026-12-14) did not accept it on 2026-12-22; the earlier JSS submission #7098 was withdrawn |
 | Zenodo software archive | ✅ DOI minted 2026-12-10 — `10.5281/zenodo.25059599` |
 | Tests | testthat suite (13,788 tests passing, recorded 2026-12-09); `R CMD check --as-cran` on the submitted tarball: **0 errors, 0 warnings, 2 NOTEs** (new submission; current-time check) |
 | Reproducibility | Clean-room rerun of the paper’s `code.R`: exit 0, all 13 outputs, all count assertions passed (trial 612 → 16 excluded → 596 randomised; survey 662,855 → 186,405; model 227,091 = 7,401 + 219,690) |
 
-### Paper and software submissions (as of 2026-12-14)
+### Paper and software submissions (as of 2026-12-23)
 
-- **Journal article submitted.** Bannister, Ben & Mashat, "studydesignflow:
+- **Research Synthesis Methods.** The paper was rewritten as a Software
+  Focus article for *Research Synthesis Methods* (Scopus Q1), leading with
+  a PRISMA 2020 flow diagram redrawn from a published review, a
+  record-level screening log, a checked typing error and a dual-screening
+  workflow. Packet in `notes/rsm-submission/`; submission in progress.
+- **Earlier journal article (not accepted).** Bannister, Ben & Mashat, "studydesignflow:
   Publication-Quality Study-Design Flow Diagrams in R", submitted to
-  *Computational Statistics* on 2026-12-14 (**COST-S-26-01517**), with the
+  *Computational Statistics* on 2026-12-14 (**COST-D-26-01262**) and not
+  accepted on 2026-12-22, with the
   PDF + sources, three figures, the rebuilt `studydesignflow_0.1.0.tar.gz`,
   and the single commented replication script (`code.R` + `code.html`).
   The earlier *Journal of Statistical Software* submission (#7098) is
@@ -138,7 +157,7 @@ The test behind this list, and its limits: `notes/comparison-2026-11-25.md`.
 
 Bannister, Jerry, Esther Ben, and Yusuf Strong Mashat (2026). *studydesignflow: Publication-Quality Study-Design Flow Diagrams in R* (Version v0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25059599 (concept DOI: https://doi.org/10.5281/zenodo.25059598).
 
-Accompanying article submitted to *Computational Statistics* (COST-S-26-01517, 2026-12-14). CRAN submission of version 0.1.0 is pending maintainer confirmation / CRAN review.
+Accompanying article being submitted to *Research Synthesis Methods* (Software Focus, December 2026). CRAN submission of version 0.1.0 is pending maintainer confirmation / CRAN review.
 
 ## Install
 
@@ -506,7 +525,7 @@ Use `Date` for calendar dates or `POSIXct` for clock times displayed in UTC.
 ## Development and records
 
 - Roadmap and dated progress log: [`ROADMAP.md`](https://github.com/batestguy/studydesignflow/blob/main/ROADMAP.md)
-- Paper manuscript, replication script and submission packet: `notes/compstat-submission/` (earlier JSS packet: `notes/jss/`)
+- Paper manuscript, replication script and submission packet: `notes/rsm-submission/` (earlier packets: `notes/compstat-submission/`, `notes/jss/`)
 - Package comparison behind the design choices: `notes/jss/comparison.md`
 - Released version history: [`NEWS.md`](NEWS.md)
 

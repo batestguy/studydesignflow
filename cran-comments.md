@@ -12,8 +12,9 @@ is unchanged (Jerry Bannister <jzbannister@atbu.edu.ng>):
 * Esther Ben <benesther@atbu.edu.ng> (ctb)
 * Yusuf Strong Mashat <bwehlak61@gmail.com> (ctb)
 
-The package accompanies an article submitted to Computational Statistics
-(COST-S-26-01517, 2026-12-14). It was previously submitted to the Journal
+The package accompanies an article being submitted to Research Synthesis
+Methods (Software Focus, December 2026); an earlier version was submitted to
+Computational Statistics (COST-D-26-01262) and not accepted. It was previously submitted to the Journal
 of Statistical Software (#7098, 2026-12-10) and that submission is
 withdrawn. The source is also archived on Zenodo
 (doi:10.5281/zenodo.25059599).

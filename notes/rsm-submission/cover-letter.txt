@@ -1,0 +1,14 @@
+Dear Editors,
+
+We submit our manuscript "studydesignflow: checked, record-traceable and described flow diagrams for systematic reviews in R" for consideration as a Software Focus article in Research Synthesis Methods.
+
+The paper describes an open-source R package that draws systematic review flow diagrams from code. Counts can be typed or computed from a record-level screening log, in which case every box keeps the records behind it. A checking function reports counts that do not fit each other without altering the figure, dual screening and adjudication can be drawn inside the flow, and every diagram has a written description for screen readers. We demonstrate it on the flow diagram of a published systematic review, a reconstructed screening log, a deliberately mistyped count and a dual-screening workflow, and compare it with PRISMA2020, PRISMAstatement and consort.
+
+We believe the paper suits Research Synthesis Methods because it addresses the reporting and transparency of study selection, a step every systematic review must document under PRISMA 2020.
+
+The work is original, has not been published, and is not under consideration elsewhere. Competing interests: the authors declare none. The package is archived on Zenodo (doi:10.5281/zenodo.25059599) under the MIT licence, and a reproduction script for every figure and output is supplied as supplementary material.
+
+Yours faithfully,
+Jerry Bannister, on behalf of all authors
+Department of Statistics, Abubakar Tafawa Balewa University, Bauchi, Nigeria
+jzbannister@atbu.edu.ng

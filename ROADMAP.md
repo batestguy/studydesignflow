@@ -2301,3 +2301,28 @@ what is still open.
   the title page, Fig. 1-3, Table 1 and the Declarations. Length
   114 seconds. Build script `dev/make-paper-scroll-video.py` now
   searches both "Figure 1:" and "Fig. 1" captions.
+
+### 2026-12-22 to 2026-12-23 — Computational Statistics decision; Research Synthesis Methods rewrite
+
+- 2026-12-17: Computational Statistics sent the submission back for
+  technical fixes; it was re-approved the same day. Its number in the
+  journal's mail is COST-D-26-01262 (earlier notes said COST-S-26-01517).
+- 2026-12-22: Computational Statistics did not accept the paper; the
+  editor's comment was that its contribution to computational
+  statistics is limited.
+- 2026-12-23: Rewritten as a Software Focus article for *Research
+  Synthesis Methods* (Scopus Q1; no fee for Nigeria-based corresponding
+  authors under Cambridge's Open Equity initiative; no CRAN requirement).
+  Lead example: the PRISMA flow diagram of Mansfield et al. (2018, BMJ
+  Open, CC BY), plus a reconstructed screening log, a `flow_check()`
+  typing-error report, dual screening with adjudication, and the
+  remdesivir trial. Comparison with PRISMA2020 (source of v1.1.5
+  checked), PRISMAstatement and consort.
+- Figures rerun with R 4.3.3 and ggplot2 3.5.2; outcome boxes drawn
+  white (`outcome_fill = "white"`) because the journal asks for no tints.
+- Packet in `notes/rsm-submission/`. The journal's ScholarOne site
+  blocked the cloud browser at its human check; the corresponding author
+  is submitting from his own device.
+- Found while preparing: an empty-string `note` on one top box makes
+  `flow_describe()` print "(6,587 records; )" (use `NA`); loop arrows give
+  a ggplot2 3.5.2 warning that `arrow.fill` is ignored in `geom_path()`.
