@@ -2413,3 +2413,5 @@ what is still open.
   5.1 MB, same soundtrack. Table 1 and both figures are taller than the screen,
   so each is held at the top, panned and held at the bottom. Frames at all 11
   stops were looked at.
+- Zenodo record 25059599: description updated and read back from the public
+  record. Files, version, date and DOI unchanged.
