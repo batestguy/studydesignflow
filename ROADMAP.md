@@ -2355,3 +2355,56 @@ what is still open.
 - Open: the four manuscript fixes, the journal submission, the CRAN
   submission after 7 January and the confirmation click in Gmail.
   Everything needed is in `notes/handoff-2026-12-23.md`.
+
+### 2026-12-23: audit of published review flow diagrams
+
+- Followed `notes/prisma-audit/protocol.md`. 43 articles taken in random order,
+  3 excluded, 40 diagrams read.
+- The result is held back here and in the paper until a person has checked the
+  diagrams by eye.
+
+### 2026-12-23: selecta and Schematex run on the paper's examples
+
+- selecta 0.6.1 and Schematex 1.1.9 run on the Mansfield review, planted
+  errors, dual screening and reports becoming studies. Results, scripts and
+  output: `notes/rival-test/`.
+- selecta also counts records across several sources and returns them, so the
+  paper must not present that as new.
+- Found in ours: naming a unit hides an impossible change (28 reports, 40
+  studies), and section 3.4 of the manuscript calls a note an error.
+- Open: the new lead claim, then the rewrite and Table 1.
+
+- **2026-12-23, paper rewritten around how screening decisions were made.**
+  The user asked to focus on what is new. Journal stays *Research Synthesis
+  Methods*: its pages say Software Focus takes R packages, it is indexed in
+  Scopus, and Nigeria is on the Cambridge Open Equity Initiative list. The
+  invented examples were replaced by two real CC BY 4.0 screening logs from
+  Zenodo (24035894 and 24238717). First: 79 of 96 full texts and 13 of 19
+  included studies came from records on which the two reviewers' votes
+  differed. Second: 43 of 800 records were screened by two reviewers. Every
+  number comes from `notes/rsm-submission/supplementary/rsm_examples.R`, run
+  with the archived 0.1.0. Table 1 now compares PRISMA2020, selecta and
+  Schematex and has rows where they do better. Figures are 1000 dpi and about
+  1 MB each. New runs: `notes/rival-test/selecta3.R`, `manual_search.R`.
+  Package: `flow_check()` gives a note when studies outnumber their reports,
+  or when reports differ from the records left (not in 0.1.0). Full test
+  suite on the final code: 13,810 checks, 0 failed.
+  The audit is not in the paper. Nothing committed or submitted.
+  Review of the draft found that in the first log the first reviewer's vote
+  matches every title and abstract outcome (1,823 of 1,823), so the paper says
+  the conflicts show contested records, not that the second reviewer changed
+  the result. It also corrected the Schematex entries (warnings are printed in
+  its figure; it follows the template layout). Open: the Zenodo record and the
+  README still mention earlier journals.
+
+### 2026-12-23: public pages brought into line with the paper
+
+- All three authors approved the paper (reported by the user).
+- README, website home page, `.zenodo.json`, release notes and the profile
+  page now describe the current paper; earlier journals stay only in this log.
+- Development version numbered 0.1.0.9000. The archived 0.1.0 is unchanged.
+- Trial counts in Figure S1 (612, 13 and 3 excluded, 596, 193, 191, 200)
+  checked against the text of the trial report (PMC7442954): all match.
+- The audit files stay out of git for now.
+- Open: the description on the public Zenodo record, a person's check of the
+  audit, the journal submission, CRAN after 7 January 2027.

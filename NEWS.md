@@ -1,3 +1,9 @@
+# studydesignflow (development version)
+
+* `flow_check()` now gives a note when a review has more studies than the
+  reports they come from, or a number of reports that differs from the
+  records left. Units must be named "records", "reports" and "studies".
+
 # studydesignflow 0.1.0
 
 First tagged release.

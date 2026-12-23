@@ -1,0 +1,4 @@
+# Do the manuals of the compared R packages mention reviewers, disagreement or screen readers?
+# Usage: Rscript --vanilla notes/rival-test/manual_search.R (packages in dev/complib)
+l<-"dev/complib"; for(p in c("selecta","PRISMA2020","consort","flowchart")){db<-tools::Rd_db(p,lib.loc=l); t<-vapply(db,function(r) paste(as.character(r),collapse=""),""); cat("\n#####",p,as.character(packageVersion(p,lib.loc=l)),length(t),"pages\n")
+for(k in c("shiny","interactive","tooltip","alt.text|alternative text|screen.reader|accessib","reviewer|screener","independent","adjudicat|disagree|conflict")){h<-grep(k,t,ignore.case=TRUE); cat(k,":",names(t)[h],"\n"); if(length(h)){m<-regmatches(t[h],regexpr(paste0(".{0,60}(",k,").{0,60}"),t[h],ignore.case=TRUE,perl=TRUE)); for(z in head(m,3)) cat("     ",gsub("\\s+"," ",z),"\n")}}}

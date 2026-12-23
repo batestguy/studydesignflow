@@ -1,12 +1,14 @@
 Dear Editors,
 
-We submit our manuscript "studydesignflow: checked, record-traceable and described flow diagrams for systematic reviews in R" for consideration as a Software Focus article in Research Synthesis Methods.
+We submit our manuscript "studydesignflow: an R package for showing how screening decisions were made in systematic review flow diagrams" for consideration as a Software Focus article in Research Synthesis Methods.
 
-The paper describes an open-source R package that draws systematic review flow diagrams from code. Counts can be typed or computed from a record-level screening log, in which case every box keeps the records behind it. A checking function reports counts that do not fit each other without altering the figure, dual screening and adjudication can be drawn inside the flow, and every diagram has a written description for screen readers. We demonstrate it on the flow diagram of a published systematic review, a reconstructed screening log, a deliberately mistyped count and a dual-screening workflow, and compare it with PRISMA2020, PRISMAstatement and consort.
+A systematic review's flow diagram tells readers how many records were kept or removed. It does not tell them how those decisions were made, although PRISMA 2020 asks authors to report how many reviewers screened each record and whether they worked independently. Our open-source R package draws that process inside the diagram: two reviewers screening the same records, their disagreements and the resolution, and who did each step, with what tool and how.
 
-We believe the paper suits Research Synthesis Methods because it addresses the reporting and transparency of study selection, a step every systematic review must document under PRISMA 2020.
+We show why this matters with two openly published screening logs. In one review, the two reviewers' votes differed on 155 of 1,823 records, and 13 of the 19 included studies came from those records. In another, two reviewers had screened 43 of 800 records and one reviewer the rest, as its authors openly report. A standard flow diagram has no place for either fact.
 
-The work is original, has not been published, and is not under consideration elsewhere. Competing interests: the authors declare none. The package is archived on Zenodo (doi:10.5281/zenodo.25059599) under the MIT licence, and a reproduction script for every figure and output is supplied as supplementary material.
+Tools that draw flow diagrams and check their counts already exist, and we say so. We ran two of them, selecta and Schematex, on our test cases and report where they do as well as ours or better. To our knowledge, none has a documented feature for showing two reviewers screening the same records, or for recording in the figure who did each step.
+
+The work is original, has not been published, and is not under consideration elsewhere. The authors declare no competing interests. The package is archived on Zenodo (doi:10.5281/zenodo.25059599) under the MIT licence, and the supplementary material contains the script, data and output behind every figure and number. The use of AI tools is declared in the manuscript.
 
 Yours faithfully,
 Jerry Bannister, on behalf of all authors

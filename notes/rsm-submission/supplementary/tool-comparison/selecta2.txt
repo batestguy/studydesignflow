@@ -1,0 +1,31 @@
+
+## 7. Typing error (5,445) when built as one start split by source 
+warnings: 
+ - Combine 'Full texts assessed' is given as 203 but the incoming streams sum to 212. 
+       role                text    n
+1      main    Study Population 6647
+2     alloc          Stratified 6647
+3       arm           Databases 6587
+4       arm               Other   60
+5      side          Duplicates  990
+6      side          Duplicates    0
+7      side  Title and abstract 5445
+8      side  Title and abstract    0
+9      main Full texts assessed  203
+10 endpoint                 End  203
+
+## 8. A stated next count (published diagram 37: 297 - 229, 67 printed) in one stream 
+warnings: none 
+ERROR: combine() requires a preceding sources() or stratify() step 
+
+## 9. Reports to studies in one stream, by combine(n =) 
+warnings: none 
+ERROR: combine() requires a preceding sources() or stratify() step 
+
+## 10. Reasons (published diagram 40) 
+warnings: 
+ - Exclusion 'Reports excluded' sub-reasons sum to 77 but the exclusion total is 79. 
+      role             text   n
+1     main Study Population 150
+2     side Reports excluded  79
+3 endpoint              End  71

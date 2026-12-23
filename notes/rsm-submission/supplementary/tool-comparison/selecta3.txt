@@ -1,0 +1,30 @@
+
+## 11. Two reviewers on the same 1,823 records, typed 
+warnings: 
+ - Split 'Stratified' arm counts sum to 3646 but 1823 entered (a difference of 1823). 
+ - Combine 'Decisions compared' is given as 1823 but the incoming streams sum to 3646. 
+       role                           text    n
+1      main               Records screened 1823
+2     alloc                     Stratified 3646
+3       arm                     Reviewer 1 1823
+4       arm                     Reviewer 2 1823
+5      main             Decisions compared 1823
+6     alloc                     Stratified 1823
+7       arm                          Agree 1668
+8       arm                       Conflict  155
+9      side Excluded on title and abstract 1651
+10     side Excluded on title and abstract   76
+11     main            Full texts assessed   96
+12 endpoint                            End   96
+
+## 12. From the log, split by agreement (no reviewer boxes) 
+warnings: none 
+      role                           text    n
+1     main               Records screened 1823
+2    alloc                     Stratified 1823
+3      arm                          Agree 1668
+4      arm                       Conflict  155
+5     side Excluded on title and abstract 1651
+6     side Excluded on title and abstract   76
+7     main            Full texts assessed   96
+8 endpoint                            End   96

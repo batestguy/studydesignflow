@@ -65,7 +65,11 @@ Counts are never compared across a change of unit: where a box counts
 something else than the box above it (\verb{unit =} on the verbs, see
 \code{\link[=flow_split]{flow_split()}}), such as casks under deliveries, the two are not compared,
 and that comparison is not counted as made or as not possible. A box with
-a unit under a box without one is a change of unit too.
+a unit under a box without one is a change of unit too. Reviews are the one
+exception. Where the units are named \code{"records"}, \code{"reports"} and
+\code{"studies"}, a note is given for more studies than the reports or records
+they come from, and for a number of reports that differs from the records
+left. This look is not counted as a comparison made.
 
 Sampling steps (\code{\link[=flow_cluster]{flow_cluster()}}, \code{\link[=flow_select]{flow_select()}}) and summary boxes are not
 compared, except that a selection larger than its source is reported. Missing

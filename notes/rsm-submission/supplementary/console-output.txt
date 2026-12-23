@@ -1,78 +1,111 @@
-## Example 1: published review, typed counts
-Number check: 0 problems, 0 notes (6 comparisons made)
+## Example 1: dual screening drawn from a real screening log
+                label     n
+1    Records screened 1,823
+2          Reviewer 1 1,823
+3          Reviewer 2 1,823
+4  Decisions compared 1,823
+5               Agree 1,668
+6            Conflict   155
+7 Full texts assessed    96
+8     Data extraction    23
+9    Studies included    19
+
+--- where the full texts and the included studies came from ---
+
+   Agree Conflict 
+      17       79 
+
+   Agree Conflict 
+       6       13 
+         reviewer2
+reviewer1 Exclude Include Maybe
+  Include       6       4     1
+  Maybe         6       0     2
+
+--- written description ---
+Flow diagram with 10 stages, read from top to bottom. It starts with Records
+screened (1,823 records; 3,170 identified, 1,347 duplicates removed).
+Independent screening: each of Reviewer 1 (1,823 records) and Reviewer 2
+(1,823 records) receives all the units in Records screened. Done by Two
+reviewers, blinded, with Rayyan. Comparison: Reviewer 1 and Reviewer 2 are
+combined into Decisions compared (1,823 records), each unit counted once, as
+some of the boxes are copies of the same units. Agreement: Decisions compared
+is split into Agree (1,668 records) and Conflict (155 records). Excluded on
+title and abstract (1,651 records) after Agree; Excluded on title and
+abstract (76 records) after Conflict. How: Conflicts resolved by discussion.
+Eligibility: Agree and Conflict are combined into Full texts assessed (96
+reports); counted in reports. Excluded at full text (73 reports) after Full
+texts assessed. Extraction: Data extraction (23 reports), after Full texts
+assessed. Excluded at extraction (4 reports) after Data extraction. Included:
+the outcome is Studies included (19 studies), after Data extraction; counted
+in studies. Counts were computed from the data frame `log` (1,823 rows).
+
+## Example 2: a PRISMA 2020 flow whose sources were screened differently
+Number check: 0 problems, 0 notes (12 comparisons made)
 
 The numbers fit each other. That does not show they are right.
 
 --- written description ---
-Flow diagram with 7 stages, read from top to bottom. It starts with 2 boxes side by side: Records from database searches (6,587 records) and Full texts from other sources (60 records; 6 from reference lists, 12 from a call for evidence, 33 grey literature, 9 theses). Duplicates removed (990 records) after Records from database searches. Screening: Titles and abstracts screened (5,597 records), after Records from database searches. Done by Two reviewers, independently; how: Disagreements discussed; a third reviewer decided if needed. Excluded on title and abstract (5,454 records) after Titles and abstracts screened. Eligibility: Titles and abstracts screened and Full texts from other sources are combined into Full texts assessed (203 records; 143 from databases, 60 from other sources). Excluded at full text (192 records) after Full texts assessed. Included: the outcome is Studies and reports included (11 records; 7 RCTs, 1 cohort study, 3 grey-literature reports), after Full texts assessed. Steps done to data (drawn with a dashed edge): Duplicates removed; Screening; Excluded on title and abstract; Eligibility; Excluded at full text; Included. 
+Flow diagram with 10 stages, read from top to bottom. It starts with 3 boxes
+side by side: Original search (43 records; Scopus), Updated search (709
+records; Scopus) and Citation searching (56 records; reference lists).
+Duplicates removed (8 records) after Citation searching. Screening: Screened
+by two reviewers (43 records) after Original search; Screened by one reviewer
+(709 records) after Updated search; Screened by one reviewer (48 records)
+after Citation searching. For Screened by two reviewers: done by Both
+authors, independently. For Screened by one reviewer under Updated search:
+done by First author; how: From AI-assisted drafts. For Screened by one
+reviewer under Citation searching: done by First author; how: From
+AI-assisted drafts. Records excluded (9 records) after Screened by two
+reviewers; Records excluded (677 records) after Screened by one reviewer
+under Updated search; Records excluded (37 records) after Screened by one
+reviewer under Citation searching. Retrieval: Screened by two reviewers,
+Screened by one reviewer under Updated search and Screened by one reviewer
+under Citation searching are combined into Reports sought for retrieval (77
+reports); counted in reports. Reports not retrieved (3 reports) after Reports
+sought for retrieval. Eligibility: Reports assessed (74 reports), after
+Reports sought for retrieval. Reports excluded (17 reports) after Reports
+assessed: No non-visual light metric (7 reports), Not a learning space (5
+reports), No extractable results (3 reports) and Outside date or language
+limits (2 reports). Reports: the outcome is Reports included (57 reports),
+after Reports assessed. Studies: the outcome is Studies included (55
+studies), after Reports included; counted in studies.
 
-## Example 1b: the same diagram with one typing error
-Number check: 1 problem, 0 notes (6 comparisons made)
+--- the typed counts against the published log ---
+All typed counts match the log.
+Records screened by two reviewers: 43 of 800 
+Included reports from records screened by one reviewer: 29 of 57 
+
+## Example 3: one mistyped count
+Number check: 1 problem, 1 note (12 comparisons made)
 
 Problems
-- Eligibility: "Full texts assessed" has 203, but the boxes joined in it add up
-  to 212 (5,657 minus 5,445 excluded).
+- Eligibility: "Reports assessed" has 47, not 74 (77 minus 3 excluded).
 
-## Example 2: counts computed from a screening log
-<studydesignflow> 7 stages, 5 boxes, 3 exclusion boxes
-  counts from data: database_log (6587 rows), other_sources_log (60 rows)
-  [start]   Start: Records from database searches, Full texts from other sources
-  [exclude] Duplicates removed: Duplicates removed
-  [apply]   Screening: Titles and abstracts screened
-  [exclude] Excluded on title and abstract: Excluded on title and abstract
-  [pool]    Eligibility: Full texts assessed
-  [exclude] Excluded at full text: Excluded at full text
-  [outcome] Included: Studies and reports included
-  kinds of step: 6 boxes done to data (dashed edge)
-                           label     n
-1 Records from database searches 6,587
-2  Full texts from other sources    60
-3  Titles and abstracts screened 5,597
-4            Full texts assessed   203
-5   Studies and reports included    11
-                           label     n
-1             Duplicates removed   990
-2 Excluded on title and abstract 5,454
-3          Excluded at full text   192
-Number check: 0 problems, 0 notes (0 comparisons made)
-$database_log
-     record_id ft_decision
-1923    DB1923     include
-2902    DB2902     include
-2959    DB2959     include
-3707    DB3707     include
+Notes
+- Reports: "Reports included" has 57, more than the 30 above it. Fine if the
+  unit changes; the label should say so.
 
-$other_sources_log
-   record_id ft_decision
-15      OS15     include
-48      OS48     include
-55      OS55     include
-
-     database_log other_sources_log 
-                8                 3 
-
-## Example 3: dual screening with adjudication (invented counts)
-Number check: 0 problems, 0 notes (7 comparisons made)
-
-The numbers fit each other. That does not show they are right.
-
-## Example 4: a trial from a published report (Spinner et al. 2020)
+## Supplementary example: a trial report (Spinner et al. 2020)
 Number check: 0 problems, 0 notes (8 comparisons made)
 
 The numbers fit each other. That does not show they are right.
-R version 4.3.3 (2024-02-29)
-Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 24.04.5 LTS
+R version 4.5.2 (2025-10-31 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 22000)
 
 Matrix products: default
-BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
-LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+  LAPACK version 3.12.1
 
 locale:
-[1] C
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
 
-time zone: Etc/UTC
-tzcode source: system (glibc)
+time zone: Africa/Lagos
+tzcode source: internal
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
@@ -81,9 +114,10 @@ other attached packages:
 [1] studydesignflow_0.1.0
 
 loaded via a namespace (and not attached):
- [1] labeling_0.4.3   utf8_1.2.4       R6_2.5.1         farver_2.1.1    
- [5] magrittr_2.0.3   gtable_0.3.4     glue_1.7.0       tibble_3.2.1    
- [9] pkgconfig_2.0.3  lifecycle_1.0.4  ggplot2_3.5.2    cli_3.6.2       
-[13] fansi_1.0.5      scales_1.3.0     grid_4.3.3       vctrs_0.6.5     
-[17] withr_2.5.0      compiler_4.3.3   tools_4.3.3      munsell_0.5.0   
-[21] pillar_1.9.0     colorspace_2.1-0 rlang_1.1.3     
+ [1] labeling_0.4.3     RColorBrewer_1.1-3 R6_2.6.1           tidyselect_1.2.1  
+ [5] farver_2.1.2       magrittr_2.0.5     gtable_0.3.6       glue_1.8.1        
+ [9] tibble_3.3.1       pkgconfig_2.0.3    dplyr_1.2.1        generics_0.1.4    
+[13] lifecycle_1.0.5    ggplot2_4.0.3      cli_3.6.6          S7_0.2.2          
+[17] scales_1.4.0       grid_4.5.2         vctrs_0.7.3        withr_3.0.3       
+[21] textshaping_1.0.5  systemfonts_1.3.2  compiler_4.5.2     tools_4.5.2       
+[25] ragg_1.5.2         pillar_1.11.1      rlang_1.3.0       

@@ -42,7 +42,11 @@
 #' something else than the box above it (`unit =` on the verbs, see
 #' [flow_split()]), such as casks under deliveries, the two are not compared,
 #' and that comparison is not counted as made or as not possible. A box with
-#' a unit under a box without one is a change of unit too.
+#' a unit under a box without one is a change of unit too. Reviews are the one
+#' exception. Where the units are named `"records"`, `"reports"` and
+#' `"studies"`, a note is given for more studies than the reports or records
+#' they come from, and for a number of reports that differs from the records
+#' left. This look is not counted as a comparison made.
 #'
 #' Sampling steps ([flow_cluster()], [flow_select()]) and summary boxes are not
 #' compared, except that a selection larger than its source is reported. Missing
@@ -550,6 +554,44 @@ flow_check <- function(x, required = character(), stages = NULL) {
                "exclusion is drawn.", kind = "fewer")
       }
     }
+  }
+
+  # records, reports, studies: the unit changes, but studies rarely outnumber
+  # their reports, and reports are usually as many as the records left
+  rank_of <- function(u) {
+    match(sub("s$", "", sub("ies$", "y", tolower(trimws(u)))),
+          c("record", "report", "study"))
+  }
+  for (id in nd$id) {
+    src <- ed$from[ed$to == id]
+    if (!length(src)) next
+    r <- row_of(nd$stage[nd$id == id])
+    sides <- unlist(lapply(src, sides_of, r = r))
+    from <- rank_of(units[as.character(src)])
+    to <- rank_of(units[[as.character(id)]])
+    if (anyNA(c(from, to)) || any(from >= to) || !same_unit(src, sides) ||
+        all_computed(c(id, src), sides)) {
+      next
+    }
+    total <- sum(vapply(src, left_in, 1, r = r))
+    if (is.na(total) || is.na(N(id)) || !differs(N(id), total)) next
+    if (N(id) < total) {
+      if (to != 2L) next
+      report("note", st$name[st$id == nd$stage[nd$id == id]],
+             nice[[as.character(id)]], quoted(id), " has ", show_count(N(id)),
+             " ", units[[as.character(id)]], ", fewer than the ",
+             left_text(src, r), " ", units[[as.character(src[1])]],
+             " they come from. Fine if several of them describe one report; ",
+             "the label should say so.", kind = "unit_fewer")
+      next
+    }
+    report("note", st$name[st$id == nd$stage[nd$id == id]],
+           nice[[as.character(id)]], quoted(id), " has ", show_count(N(id)),
+           " ", units[[as.character(id)]], ", more than the ",
+           left_text(src, r), " ", units[[as.character(src[1])]],
+           " they come from. Fine if one of them covers several ",
+           units[[as.character(id)]], "; the label should say so.",
+           kind = "unit_more")
   }
 
   out <- if (length(found)) do.call(rbind, found) else

@@ -1,0 +1,131 @@
+selecta 0.6.1 
+
+## 1. Two streams joining after screening, typed counts 
+warnings: 
+ - Combine 'Full texts assessed' is given as 203 but the incoming streams sum to 6647. 
+ - Column 1 ['from'] of item 1 is length 0. This (and 1 other like it) has been filled with NA (NULL for list columns) to make each item uniform. 
+    phase          role   arm                           text     n
+    <int>        <char> <int>                         <char> <num>
+ 1:     1 source_header    NA                      Databases     0
+ 2:     1        source    NA             Records identified  6587
+ 3:     1 source_header    NA                          Other     0
+ 4:     1        source    NA             Records identified    60
+ 5:     2          side    NA             Duplicates removed   990
+ 6:     2          side    NA             Duplicates removed     0
+ 7:     2          main    NA  Titles and abstracts screened  5657
+ 8:     2          main    NA  Titles and abstracts screened  6647
+ 9:     3          side    NA Excluded on title and abstract  5454
+10:     3          side    NA Excluded on title and abstract     0
+11:     4          main    NA            Full texts assessed   203
+12:     5          side    NA          Excluded at full text   192
+13:     6      endpoint    NA   Studies and reports included    11
+DRAWING ERROR: NAs are not allowed in subscripted assignments 
+
+## 2. One typing error (5,445 for 5,454) 
+warnings: 
+ - Combine 'Full texts assessed' is given as 203 but the incoming streams sum to 6647. 
+ - Column 1 ['from'] of item 1 is length 0. This (and 1 other like it) has been filled with NA (NULL for list columns) to make each item uniform. 
+    phase          role   arm                           text     n
+    <int>        <char> <int>                         <char> <num>
+ 1:     1 source_header    NA                      Databases     0
+ 2:     1        source    NA             Records identified  6587
+ 3:     1 source_header    NA                          Other     0
+ 4:     1        source    NA             Records identified    60
+ 5:     2          side    NA             Duplicates removed   990
+ 6:     2          side    NA             Duplicates removed     0
+ 7:     2          main    NA  Titles and abstracts screened  5657
+ 8:     2          main    NA  Titles and abstracts screened  6647
+ 9:     3          side    NA Excluded on title and abstract  5445
+10:     3          side    NA Excluded on title and abstract     0
+11:     4          main    NA            Full texts assessed   203
+12:     5          side    NA          Excluded at full text   192
+13:     6      endpoint    NA   Studies and reports included    11
+
+## 1b. Same, but built as one start split by source 
+warnings: none 
+    phase     role   arm                           text     n
+    <int>   <char> <int>                         <char> <num>
+ 1:     1     main    NA                        Records  6647
+ 2:     2    alloc    NA                         Source  6647
+ 3:     3      arm     1                      Databases  6587
+ 4:     3      arm     2                  Other sources    60
+ 5:     4     side     1             Duplicates removed   990
+ 6:     4     main     1  Titles and abstracts screened  5597
+ 7:     4     side     2             Duplicates removed     0
+ 8:     4     main     2                  Other sources    60
+ 9:     5     side     1 Excluded on title and abstract  5454
+10:     5     side     2 Excluded on title and abstract     0
+11:     6     main    NA            Full texts assessed   203
+12:     7     side    NA          Excluded at full text   192
+13:     8 endpoint    NA   Studies and reports included    11
+Flowchart saved to dev/rivals/out/selecta-review-split.png (width = 11.0 in, height = 7.5 in)
+drawn: selecta-review-split.png 
+
+## 3. Counts from records of two sources (one table, split by a source column) 
+warnings: none 
+    phase     role   arm                           text     n
+    <int>   <char> <int>                         <char> <num>
+ 1:     1     main    NA                        Records  6647
+ 2:     2    alloc    NA                         Source  6647
+ 3:     3      arm     1                      Databases  6587
+ 4:     3      arm     2                  Other sources    60
+ 5:     4     side     1             Duplicates removed   990
+ 6:     4     main     1                       Screened  5597
+ 7:     4     side     2             Duplicates removed     0
+ 8:     4     main     2                       Screened    60
+ 9:     5     side     1 Excluded on title and abstract  5454
+10:     5     side     2 Excluded on title and abstract     0
+11:     6     main    NA            Full texts assessed   203
+12:     7     side    NA          Excluded at full text   192
+13:     8 endpoint    NA   Studies and reports included    11
+Flowchart saved to dev/rivals/out/selecta-records.png (width = 8.9 in, height = 7.5 in)
+drawn: selecta-records.png 
+cohorts(): _start | _arm | Duplicates removed | Excluded on title and abstract | Full texts assessed | Excluded at full text | Studies and reports included 
+
+    Databases Other sources 
+            8             3 
+List of 7
+ $ _start                        : int 6647
+ $ _arm                          :List of 2
+  ..$ Databases    : int 6587
+  ..$ Other sources: int 60
+ $ Duplicates removed            :List of 2
+  ..$ Databases    : int 5597
+  ..$ Other sources: int 60
+ $ Excluded on title and abstract:List of 2
+  ..$ Databases    : int 143
+  ..$ Other sources: int 60
+ $ Full texts assessed           : int 203
+ $ Excluded at full text         : int 11
+ $ Studies and reports included  : int 11
+
+## 3b. sources() given record tables: All source counts must be non-negative 
+
+## 4. Two reviewers, same 1,200 records, then compared 
+warnings: 
+ - Split 'Independent screening' arm counts sum to 2400 but 1200 entered (a difference of 1200). 
+ - Combine 'Decisions compared' is given as 1200 but the incoming streams sum to 2400. 
+    phase     role   arm                    text     n
+    <int>   <char> <int>                  <char> <num>
+ 1:     1     main    NA       Records to screen  1200
+ 2:     2    alloc    NA   Independent screening  2400
+ 3:     3      arm     1              Reviewer 1  1200
+ 4:     3      arm     2              Reviewer 2  1200
+ 5:     4     main    NA      Decisions compared  1200
+ 6:     5    alloc    NA               Agreement  1200
+ 7:     6      arm     1                  Agreed  1104
+ 8:     6      arm     2           Disagreements    96
+ 9:     7     main    NA One decision per record  1200
+10:     8 endpoint    NA         Final decisions  1200
+Flowchart saved to dev/rivals/out/selecta-dual.png (width = 3.1 in, height = 7.8 in)
+drawn: selecta-dual.png 
+
+## 5. Reports become studies (28 reports, 27 studies) 
+warnings: none 
+   phase     role   arm             text     n
+   <int>   <char> <int>           <char> <num>
+1:     1     main    NA Reports assessed    62
+2:     2     side    NA Reports excluded    34
+3:     3 endpoint    NA Studies included    28
+
+## 6. Exported functions: allocate, assess, cohort, cohorts, combine, endpoint, enroll, exclude, flowchart, flowsave, phase, recdims, selectaex0, selectaex2, selectaex3, selectaex6, sources, stratify 

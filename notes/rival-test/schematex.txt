@@ -1,0 +1,36 @@
+schematex 1.1.9
+
+## 1. Two streams joining after screening
+title: PRISMA 2020 flow diagram
+desc: PRISMA 2020 flow diagram (2020-dual, systematic-review) — 8 boxes, 7 arrows. Warnings: records-screened expected 5,657 (identified 6,647 − removed 990), got 5,597 (off by -60); full-text-assessed expected 143 (screened 5,597 − excluded 5,454), got 203
+role/aria: role="img" aria-label="PRISMA 2020 flow diagram"
+
+## 1b. Same, other sources left out of the counts
+title: PRISMA 2020 flow diagram
+desc: PRISMA 2020 flow diagram (2020-single, systematic-review) — 7 boxes, 6 arrows
+role/aria: role="img" aria-label="PRISMA 2020 flow diagram"
+
+## 2. One typing error (5,445 for 5,454), on 1b
+title: PRISMA 2020 flow diagram
+desc: PRISMA 2020 flow diagram (2020-single, systematic-review) — 7 boxes, 6 arrows. Warnings: full-text-assessed expected 152 (screened 5,597 − excluded 5,445), got 143
+role/aria: role="img" aria-label="PRISMA 2020 flow diagram"
+
+## 2b. Reasons do not add up (published diagram 40)
+title: PRISMA 2020 flow diagram
+desc: PRISMA 2020 flow diagram (2020-single, systematic-review) — 7 boxes, 6 arrows. Warnings: eligibility.excluded reasons sum to 77 but n = 79
+role/aria: role="img" aria-label="PRISMA 2020 flow diagram"
+
+## 2c. Sought does not follow (published diagram 37)
+title: PRISMA 2020 flow diagram
+desc: PRISMA 2020 flow diagram (2020-single, systematic-review) — 7 boxes, 6 arrows. Warnings: reports-sought expected 68 (screened 297 − excluded 229), got 67
+role/aria: role="img" aria-label="PRISMA 2020 flow diagram"
+
+## 5. Reports become studies (28 reports, 27 studies)
+title: PRISMA 2020 flow diagram
+desc: PRISMA 2020 flow diagram (2020-single, systematic-review) — 7 boxes, 6 arrows. Warnings: included reports/studies (27) is less than full-text-assessed − reports-excluded (28)
+role/aria: role="img" aria-label="PRISMA 2020 flow diagram"
+
+## 5b. Same, with reports: 28 stated
+title: PRISMA 2020 flow diagram
+desc: PRISMA 2020 flow diagram (2020-single, systematic-review) — 7 boxes, 6 arrows
+role/aria: role="img" aria-label="PRISMA 2020 flow diagram"

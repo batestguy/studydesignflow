@@ -1,6 +1,6 @@
 Package: studydesignflow
 Title: Publication-Quality Study-Design Flow Diagrams
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R:
     c(person("Jerry", "Bannister", email = "batesthommie@gmail.com",
              role = c("aut", "cre", "cph"),

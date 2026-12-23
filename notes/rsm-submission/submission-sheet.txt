@@ -4,16 +4,16 @@ Site: https://mc.manuscriptcentral.com/researchsynthesis
 ARTICLE TYPE: Software Focus
 
 TITLE:
-studydesignflow: checked, record-traceable and described flow diagrams for systematic reviews in R
+studydesignflow: an R package for showing how screening decisions were made in systematic review flow diagrams
 
-ABSTRACT (246 words):
-Every systematic review must show how thousands of retrieved records became a handful of included studies, and the PRISMA 2020 flow diagram is the standard way to do so. Yet these diagrams are usually typed by hand into templates, so their numbers cannot be traced to the screening records behind them, arithmetic slips go unnoticed, and the screening process itself (who screened, how disagreements were settled) is described only in the text. The R package studydesignflow builds flow diagrams from short pipe-able code, one verb per step. Counts can be typed, or computed from a record-level screening log, in which case every box keeps the records behind it and can return them on request. A separate checking function reports counts that do not fit each other, such as a pooled box that does not equal what reached it, without ever altering the figure. Steps can record who did them, with what tool, when and how, and dual independent screening with adjudication can be drawn as part of the flow. Every diagram also returns a plain-language written description for use as alternative text. We demonstrate it on a published review's flow diagram, a reconstructed screening log, a mistyped count and a dual-screening workflow. Because the same verbs also draw trial, survey and prediction-model flows, review teams can use one tool for the flow diagrams of their review and of the primary studies they appraise. The package is open source under the MIT licence and archived on Zenodo.
+ABSTRACT (248 words):
+A systematic review's flow diagram shows how many records were kept or removed, but not how those decisions were made. PRISMA 2020 asks authors to report how many reviewers screened each record and whether they worked independently, yet its flow diagram has no place for this. The R package studydesignflow draws the screening process as part of the diagram. Two reviewers can be shown screening the same records, with their disagreements followed to the final decision. Who did each step, with what tool, when and how is printed in a key under the figure. Counts can be typed or computed from a screening log, and the records behind any box can be returned. A separate function reports counts that do not fit each other and never changes the figure, and each diagram can be described in words, with every count, for readers who cannot see it. We applied the package to two openly published screening logs. In the first, 13 of 19 included studies came from records on which the two reviewers' votes differed, although the first reviewer had voted include or maybe on all 19. In the second, two reviewers had screened 43 of 800 records and one reviewer the other 757. A standard PRISMA 2020 diagram has no place for either fact. Of two other tools that check counts, one counted the records twice when two reviewers were drawn and the other had no boxes for reviewers. The package is open source under the MIT licence.
 
 KEYWORDS (4-6):
-flow diagram; PRISMA 2020; reproducibility; R package; data visualization; accessibility
+flow diagram; PRISMA 2020; dual screening; reproducibility; R package; accessibility
 
 RESEARCH SYNTHESIS KEYWORDS (3-6):
-reporting of systematic reviews; study selection; screening; software; transparency
+study selection; screening; reporting of systematic reviews; software; transparency
 
 AUTHORS (in order):
 1. Jerry Bannister (corresponding) - Department of Statistics, Abubakar Tafawa Balewa University, Bauchi, Nigeria - jzbannister@atbu.edu.ng - ORCID 0009-0002-3302-9558
@@ -27,28 +27,29 @@ Yusuf Strong Mashat: Conceptualization (lead); Writing - review and editing (sup
 
 FUNDING: This research received no specific grant from any funding agency, commercial or not-for-profit sectors.
 COMPETING INTERESTS: The authors declare none.
-DATA AVAILABILITY: studydesignflow 0.1.0 is archived on Zenodo (https://doi.org/10.5281/zenodo.25059599); source at https://github.com/batestguy/studydesignflow; reproduction script in the supplementary material.
+DATA AVAILABILITY: studydesignflow 0.1.0 is archived on Zenodo (https://doi.org/10.5281/zenodo.25059599) under the MIT licence, and the source code is at https://github.com/batestguy/studydesignflow. The two screening logs were published by their authors under CC BY 4.0 (https://doi.org/10.5281/zenodo.24035894 and https://doi.org/10.5281/zenodo.24238717); the reduced copies used here, with the reproduction script and its output, are in the supplementary material.
 
-FILES TO UPLOAD (folder papers/rsm-studydesignflow):
+FILES TO UPLOAD (folder notes/rsm-submission):
 - Main document: studydesignflow-RSM-software-focus.docx
-- Figures: figures/Fig1.tiff, figures/Fig2.tiff, figures/Fig3.tiff
-- Supplementary: supplementary/rsm_examples.R, supplementary/console-output.txt
+- Figures: figures/Fig1.tiff, figures/Fig2.tiff (1000 dpi)
+- Alternative text: at the end of the manuscript and inside the Word file
+- Supplementary: everything in supplementary/ (zip it first)
 - Cover letter: cover-letter.txt (paste into the cover letter box)
 
 HIGHLIGHTS (already in the manuscript, in case the form asks):
 **What is already known**
 
-- PRISMA 2020 requires a flow diagram that tracks records, reports and studies from every source, and many published diagrams are incomplete.
-- Existing tools draw PRISMA diagrams from typed counts in fixed templates.
+- PRISMA 2020 asks authors to report how many reviewers screened each record and whether they worked independently, but its flow diagram has no place for this.
+- Several tools draw review flow diagrams, and some compute counts from records or check that the numbers add up.
 
 **What is new**
 
-- An open-source R package that draws review flow diagrams from code, with counts typed or computed from a record-level screening log, and every box traceable to its records.
-- A checking function that reports inconsistent counts without editing the figure, screening details shown inside the figure, and an automatic written description for accessibility.
+- studydesignflow draws dual independent screening, disagreement and its resolution inside the flow diagram, with counts that recognise that both reviewers saw the same records.
+- It prints who did each step, with what tool, when and how under the figure, and generates a full written description with every count.
 
 **Potential impact for Research Synthesis Methods readers**
 
-- Review teams can produce flow diagrams that stay consistent with their screening records through updates, and document dual screening and adjudication in the figure itself.
-- The same tool draws the flow diagrams of trials, surveys and prediction-model studies included in a review.
+- Readers can see from the figure how much of a review was screened by two people and on how many records they disagreed.
+- Review teams can compute the counts from the screening log they already keep, and trace any box back to its records.
 
 YOUR STEPS ONLY: the authorship, originality and co-author consent statements, and the final Submit.

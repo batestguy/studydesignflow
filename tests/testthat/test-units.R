@@ -206,6 +206,35 @@ test_that("flow_check() does not compare across a change of unit", {
   expect_equal(nrow(flow_check(ex)), 0)
 })
 
+test_that("flow_check() notes more studies than the reports they come from", {
+  review <- function(n, from = "reports", to = "studies") {
+    flow_start("Assessed", n = 30, unit = from) |>
+      flow_exclude("Excluded", n = 2) |>
+      flow_outcome("Included", "Included", n = n, unit = to)
+  }
+  for (n in c(27, 28)) expect_equal(nrow(flow_check(review(n))), 0)
+  more <- flow_check(review(40))
+  expect_equal(more$level, "note")
+  expect_match(more$message, "40 studies, more than the 28 (30 minus 2 excluded) reports",
+               fixed = TRUE)
+  expect_equal(nrow(flow_check(review(40, "records", "reports"))), 1)
+  # reports usually equal the records left; fewer is noted too
+  expect_equal(nrow(flow_check(review(28, "records", "reports"))), 0)
+  fewer <- flow_check(review(22, "records", "reports"))
+  expect_equal(fewer$level, "note")
+  expect_match(fewer$message, "22 reports, fewer than the 28")
+  # growing is normal for other units, and from studies to their reports
+  expect_equal(nrow(flow_check(review(40, "households", "people"))), 0)
+  expect_equal(nrow(flow_check(review(40, "studies", "reports"))), 0)
+  # several sources are added up first
+  two <- function(n) {
+    flow_start(c("a", "b"), n = c(20, 8), unit = "reports") |>
+      flow_pool("Included", "Included", n = n, unit = "studies")
+  }
+  expect_equal(nrow(flow_check(two(28))), 0)
+  expect_equal(flow_check(two(29))$level, "note")
+})
+
 people_data <- function() {
   data.frame(person = 1:12,
              household = rep(c("h1", "h2", "h3", "h4", "h5"), c(3, 2, 3, 2, 2)),

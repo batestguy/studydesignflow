@@ -1,0 +1,49 @@
+
+##### selecta 0.6.1 42 pages
+shiny :  
+interactive : flowchart.Rd flowsave.Rd print.selecta.Rd recdims.Rd 
+      function for interactive use; for saving to file with auto-sized 
+      \code{\link{flowchart}} for interactive rendering, 
+      parameters. Intended for interactive inspection of a \code{selecta} 
+tooltip :  
+alt.text|alternative text|screen.reader|accessib :  
+reviewer|screener :  
+independent : combine.Rd stratify.Rd 
+      code{stratify()}, recombines strata that were characterized independently 
+      \code{exclude()} calls apply within each arm independently. While 
+adjudicat|disagree|conflict : selecta-package.Rd 
+       disagreeing with its streams). The counts are never altered. Default 
+
+##### PRISMA2020 1.1.5 16 pages
+shiny :  
+interactive : PRISMA_add_hyperlink_.Rd PRISMA_flowdiagram.Rd PRISMA_interactive_.Rd PRISMA_save.Rd sr_flow_interactive.Rd 
+      An interactive flow diagram plot. 
+      \title{Plot interactive flow diagrams for systematic reviews}\name{PRISMA_flowdiagr 
+      \title{Plot interactive flow diagram for systematic reviews}\name{PRISMA_interactiv 
+tooltip : PRISMA_flowdiagram.Rd PRISMA_save.Rd 
+      interactivity through tooltips (mouseover popups) and 
+      HTML files maintain hyperlinks and tooltips 
+alt.text|alternative text|screen.reader|accessib :  
+reviewer|screener :  
+independent :  
+adjudicat|disagree|conflict :  
+
+##### consort 1.2.4 16 pages
+shiny :  
+interactive : build_grid.Rd 
+      device; this is what \code{\link{plot.consort}} uses so an interactive 
+tooltip :  
+alt.text|alternative text|screen.reader|accessib :  
+reviewer|screener :  
+independent : build_grid.Rd 
+      The diagram is laid out at a fixed, device-independent "natural" size, 
+adjudicat|disagree|conflict :  
+
+##### flowchart 1.0.1 23 pages
+shiny :  
+interactive :  
+tooltip :  
+alt.text|alternative text|screen.reader|accessib :  
+reviewer|screener :  
+independent :  
+adjudicat|disagree|conflict :  

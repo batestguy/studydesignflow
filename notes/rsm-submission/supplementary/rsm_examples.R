@@ -1,98 +1,89 @@
-# Reproduction script for "studydesignflow: checked, record-traceable and described flow diagrams for systematic reviews in R".
-# Install: remotes::install_github("batestguy/studydesignflow") or the Zenodo archive (doi:10.5281/zenodo.25059599).
+# Reproduction script for the studydesignflow article: every printed result
+# and figure. Run it from the folder that holds this file and the two logs.
+# Install: remotes::install_github("batestguy/studydesignflow@v0.1.0") or the
+# Zenodo archive (doi:10.5281/zenodo.25059599).
+#
+# Logs (both CC BY 4.0; identifiers and decisions only, columns renamed):
+# crossmatch_log.csv  Elhadedy, Korkor, Halawa. doi:10.5281/zenodo.24035894
+# light_log.csv       Pramono, Zakaria.         doi:10.5281/zenodo.24238717
 library(studydesignflow)
-out <- "."  # folder for figures and console output
-sink(file.path(out, "console-output.txt"), split = TRUE)
+out <- Sys.getenv("RSM_OUT", ".")   # folder for the figures
+dpi <- as.numeric(Sys.getenv("RSM_DPI", "300"))
 
-cat("## Example 1: published review, typed counts\n")
-# Mansfield et al. (2018), BMJ Open 8:e020959, CC BY 4.0. Figure 1 and Results.
-review <- flow_start(c("Records from database searches", "Full texts from other sources"),
-                     n = c(6587, 60), unit = "records",
-                     note = c(NA, "6 from reference lists, 12 from a call for evidence,\n33 grey literature, 9 theses")) |>
-  flow_exclude("Duplicates removed", n = 990, from = "Records from database searches",
-               kind = "data") |>
-  flow_apply("Screening", "Titles and abstracts screened", n = 5597,
-             from = "Records from database searches", kind = "data",
-             details = step_details(who = "Two reviewers, independently",
-                                    how = "Disagreements discussed; a third reviewer decided if needed")) |>
-  flow_exclude("Excluded on title and abstract", n = 5454,
-               from = "Titles and abstracts screened", kind = "data") |>
-  flow_pool("Eligibility", "Full texts assessed", n = 203, kind = "data",
-            from = c("Titles and abstracts screened", "Full texts from other sources"),
-            note = "143 from databases, 60 from other sources") |>
-  flow_exclude("Excluded at full text", n = 192, kind = "data") |>
-  flow_outcome("Included", "Studies and reports included", n = 11,
-               note = "7 RCTs, 1 cohort study, 3 grey-literature reports", kind = "data")
-print(flow_check(review))
+cat("## Example 1: dual screening drawn from a real screening log\n")
+log <- read.csv("crossmatch_log.csv")
+crossmatch <- flow_start("Records screened", data = log, unit = "records",
+                         note = "3,170 identified, 1,347 duplicates removed") |>
+  flow_copy("Independent screening", c("Reviewer 1", "Reviewer 2"),
+            details = step_details(who = "Two reviewers, blinded",
+                                   tool = "Rayyan")) |>
+  flow_pool("Comparison", "Decisions compared") |>
+  flow_split("Agreement", by = "ta_agreement") |>
+  flow_exclude("Excluded on title and abstract",
+               where = ~ fulltext_assessed == "No",
+               details = step_details(how = "Conflicts resolved by discussion")) |>
+  flow_pool("Eligibility", "Full texts assessed", unit = "reports") |>
+  flow_exclude("Excluded at full text", where = ~ to_extraction == "No") |>
+  flow_apply("Extraction", "Data extraction") |>
+  flow_exclude("Excluded at extraction", where = ~ included == "No") |>
+  flow_outcome("Included", "Studies included", unit = "studies")
+print(flow_nodes(crossmatch)[, c("label", "n")])
+
+cat("\n--- where the full texts and the included studies came from ---\n")
+print(table(flow_data(crossmatch, "Full texts assessed")$ta_agreement))
+included <- flow_data(crossmatch, "Studies included")
+print(table(included$ta_agreement))
+print(table(reviewer1 = included$ta_reviewer1, reviewer2 = included$ta_reviewer2))
+
 cat("\n--- written description ---\n")
-cat(flow_describe(review), "\n")
-flow_save(review, file.path(out, "Fig1.png"), dpi = 300, outcome_fill = "white")
-flow_save(review, file.path(out, "Fig1.tiff"), dpi = 300, outcome_fill = "white")
+cat(strwrap(flow_describe(crossmatch), 78), sep = "\n")
+flow_save(crossmatch, file.path(out, "Fig1.png"), dpi = dpi, outcome_fill = "white")
 
-cat("\n## Example 1b: the same diagram with one typing error\n")
-typo <- flow_edit(review, "Excluded on title and abstract", n = 5445, excluded = TRUE)
+cat("\n## Example 2: a PRISMA 2020 flow whose sources were screened differently\n")
+light <- flow_start(c("Original search", "Updated search", "Citation searching"),
+                    n = c(43, 709, 56), unit = "records",
+                    note = c("Scopus", "Scopus", "reference lists")) |>
+  flow_exclude("Duplicates removed", n = 8, from = "Citation searching") |>
+  flow_apply("Screening", c("Screened by two reviewers", "Screened by one reviewer",
+                            "Screened by one reviewer"), n = c(43, 709, 48),
+             details = list(
+               step_details(who = "Both authors, independently"),
+               step_details(who = "First author", how = "From AI-assisted drafts"),
+               step_details(who = "First author", how = "From AI-assisted drafts"))) |>
+  flow_exclude("Records excluded", n = c(9, 677, 37)) |>
+  flow_pool("Retrieval", "Reports sought for retrieval", n = 77, unit = "reports") |>
+  flow_exclude("Reports not retrieved", n = 3) |>
+  flow_apply("Eligibility", "Reports assessed", n = 74) |>
+  flow_exclude("Reports excluded", n = 17,
+               reasons = c("No non-visual light metric" = 7, "Not a learning space" = 5,
+                           "No extractable results" = 3, "Outside date or language limits" = 2)) |>
+  flow_outcome("Reports", "Reports included", n = 57) |>
+  flow_outcome("Studies", "Studies included", n = 55, unit = "studies")
+print(flow_check(light))
+cat("\n--- written description ---\n")
+cat(strwrap(flow_describe(light), 78), sep = "\n")
+flow_save(light, file.path(out, "Fig2.png"), dpi = dpi, outcome_fill = "white")
+
+cat("\n--- the typed counts against the published log ---\n")
+ll <- read.csv("light_log.csv")
+in_ft <- ll$ft_reviewer1 != ""
+inc <- ll[ll$ft_reviewer1 == "Include", ]
+stopifnot(table(ll$search)[c("#1", "#2", "Backward")] == c(43, 709, 48),
+          table(ll$search[!in_ft])[c("#1", "#2", "Backward")] == c(9, 677, 37),
+          sum(in_ft) == 77, sum(ll$ft_reviewer1 == "Not retrieved") == 3,
+          table(ll$ft_code)[c("FT1", "FT2", "FT3", "Other (IC4)")] == c(7, 5, 3, 2),
+          nrow(inc) == 57, length(unique(inc$study_id)) == 55)
+cat("All typed counts match the log.\n")
+cat("Records screened by two reviewers:", sum(ll$ta_reviewer2 != "not screened (update)"),
+    "of", nrow(ll), "\n")
+cat("Included reports from records screened by one reviewer:",
+    sum(inc$ta_reviewer2 == "not screened (update)"), "of", nrow(inc), "\n")
+
+cat("\n## Example 3: one mistyped count\n")
+typo <- flow_edit(light, "Reports assessed", n = 47)
 print(flow_check(typo))
 
-cat("\n## Example 2: counts computed from a screening log\n")
-set.seed(20261223)
-db <- data.frame(record_id = sprintf("DB%04d", 1:6587),
-                 duplicate = c(rep(TRUE, 990), rep(FALSE, 5597)))
-db$ta_decision <- NA_character_
-db$ta_decision[!db$duplicate] <- sample(c(rep("exclude", 5454), rep("include", 143)))
-db$ft_decision <- NA_character_
-db$ft_decision[db$ta_decision %in% "include"] <- "exclude"
-other <- data.frame(record_id = sprintf("OS%02d", 1:60),
-                    source = rep(c("Reference lists", "Call for evidence", "Grey literature", "Theses"),
-                                 c(6, 12, 33, 9)),
-                    ft_decision = "exclude")
-# 11 included in total, spread as in no particular source split (illustrative)
-inc_db <- sample(which(db$ta_decision %in% "include"), 8)
-db$ft_decision[inc_db] <- "include"
-other$ft_decision[sample(60, 3)] <- "include"
-
-logged <- flow_start(c("Records from database searches", "Full texts from other sources"),
-                     data = list(database_log = db, other_sources_log = other),
-                     unit = "records") |>
-  flow_exclude("Duplicates removed", where = ~ duplicate,
-               from = "Records from database searches", kind = "data") |>
-  flow_apply("Screening", "Titles and abstracts screened",
-             from = "Records from database searches", kind = "data") |>
-  flow_exclude("Excluded on title and abstract", where = ~ ta_decision == "exclude",
-               from = "Titles and abstracts screened", kind = "data") |>
-  flow_pool("Eligibility", "Full texts assessed", kind = "data",
-            from = c("Titles and abstracts screened", "Full texts from other sources")) |>
-  flow_exclude("Excluded at full text", where = ~ ft_decision == "exclude", kind = "data") |>
-  flow_outcome("Included", "Studies and reports included", kind = "data")
-print(logged)
-print(flow_nodes(logged)[, c("label", "n")])
-print(logged$side[, c("label", "n")])
-print(flow_check(logged))
-rows <- flow_data(logged, "Studies and reports included")
-print(lapply(rows, function(d) head(d[, c("record_id", "ft_decision")], 4)))
-print(sapply(rows, nrow))
-
-cat("\n## Example 3: dual screening with adjudication (invented counts)\n")
-dual <- flow_start("Records to screen", n = 1200, unit = "records") |>
-  flow_copy("Independent screening", c("Reviewer 1", "Reviewer 2"), kind = "data",
-            details = step_details(who = "Two reviewers, blind to each other",
-                                   tool = "Screening platform export",
-                                   when = "Weeks 1 to 3")) |>
-  flow_pool("Comparison", "Decisions compared", n = 1200, kind = "data") |>
-  flow_split("Agreement", c("Agreed decisions", "Disagreements"), n = c(1104, 96)) |>
-  flow_apply("Adjudication", "Third reviewer decides", n = 96,
-             from = "Disagreements", kind = "data",
-             details = step_details(who = "Senior reviewer")) |>
-  flow_apply("Verification", "Decision checked against criteria", n = 96,
-             from = "Third reviewer decides", kind = "data") |>
-  flow_loop("Decision checked against criteria", "Third reviewer decides",
-            until = "the decision meets the eligibility criteria") |>
-  flow_pool("Final decisions", "One decision per record", n = 1200,
-            from = c("Agreed decisions", "Decision checked against criteria"), kind = "data")
-print(flow_check(dual))
-flow_save(dual, file.path(out, "Fig2.png"), dpi = 300, outcome_fill = "white")
-flow_save(dual, file.path(out, "Fig2.tiff"), dpi = 300, outcome_fill = "white")
-
-cat("\n## Example 4: a trial from a published report (Spinner et al. 2020)\n")
+cat("\n## Supplementary example: a trial report (Spinner et al. 2020)\n")
 trial <- flow_start("Patients assessed", n = 612, unit = "patients") |>
   flow_exclude("Excluded", n = 16, reasons = c("Ineligible" = 13, "Withdrew consent" = 3)) |>
   flow_split("Randomisation", "Randomised", n = 596) |>
@@ -102,7 +93,5 @@ trial <- flow_start("Patients assessed", n = 612, unit = "patients") |>
   flow_outcome("Intervention start", "Started remdesivir", n = c(193, 191),
                from = c("10-day remdesivir", "5-day remdesivir"))
 print(flow_check(trial))
-flow_save(trial, file.path(out, "Fig3.png"), dpi = 300, outcome_fill = "white")
-flow_save(trial, file.path(out, "Fig3.tiff"), dpi = 300, outcome_fill = "white")
+flow_save(trial, file.path(out, "FigS1.png"), dpi = min(dpi, 300), outcome_fill = "white")
 print(sessionInfo())
-sink()

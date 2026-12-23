@@ -59,7 +59,7 @@ add_home_walkthrough <- function(destination) {
       controls = "controls", preload = "none", width = "800", height = "450",
       poster = "media/studydesignflow-paper-scroll-poster.png",
       src = "media/studydesignflow-paper-scroll.mp4",
-      `aria-label` = "Caption-free scroll through the submitted paper (about 2 minutes)"
+      `aria-label` = "Caption-free scroll through the paper"
     )
     xml2::xml_add_child(
       paper_video, "a", "Download the paper film",

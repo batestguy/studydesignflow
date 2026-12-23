@@ -1,0 +1,42 @@
+## 5. Reports become studies (28 reports, 27 studies)
+unit named:
+Number check: 0 problems, 0 notes (1 comparison made)
+
+The numbers fit each other. That does not show they are right.
+unit not named:
+Number check: 1 problem, 0 notes (2 comparisons made)
+
+Problems
+- Included: "Studies included" has 27, not 28 (62 minus 34 excluded).
+
+## 5b. An impossible unit change: 28 reports, 40 studies
+Number check: 0 problems, 0 notes (1 comparison made)
+
+The numbers fit each other. That does not show they are right.
+
+## 4. Two reviewers, compared count one too high
+Number check: 0 problems, 0 notes (3 comparisons made)
+
+The numbers fit each other. That does not show they are right.
+Number check: 0 problems, 1 note (3 comparisons made)
+
+Notes
+- Comparison: "Decisions compared" has 1,201, more than the 1,200 different
+  units in the boxes joined in it, as some are copies of the same units. Fine
+  if the unit changes (for example to person-periods); the label should say so.
+
+The numbers fit each other. That does not show they are right.
+Flow diagram with 3 stages, read from top to bottom. It starts with Records to screen (1,200 records). Independent screening: each of Reviewer 1 (1,200 records) and Reviewer 2 (1,200 records) receives all the units in Records to screen. Comparison: Reviewer 1 and Reviewer 2 are combined into Decisions compared (1,200 records), each unit counted once, as some of the boxes are copies of the same units. 
+
+## 3. Records in two tables with different columns
+      label  n
+1 Databases 10
+2     Other  4
+3  Assessed 11
+List of 2
+ $ a:'data.frame':	7 obs. of  2 variables:
+  ..$ id : int [1:7] 4 5 6 7 8 9 10
+  ..$ dup: logi [1:7] FALSE FALSE FALSE FALSE FALSE FALSE ...
+ $ b:'data.frame':	4 obs. of  2 variables:
+  ..$ ref   : chr [1:4] "a" "b" "c" "d"
+  ..$ origin: chr [1:4] "Theses" "Theses" "Theses" "Theses"
