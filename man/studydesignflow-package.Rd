@@ -18,11 +18,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Jerry Bannister \email{jzbannister@atbu.edu.ng} (\href{https://orcid.org/0009-0002-3302-9558}{ORCID}) (aka batestguy) [copyright holder]
+\strong{Maintainer}: Jerry Bannister \email{batesthommie@gmail.com} (\href{https://orcid.org/0009-0002-3302-9558}{ORCID}) (aka batestguy) [copyright holder]
 
 Authors:
 \itemize{
-  \item Jerry Bannister \email{jzbannister@atbu.edu.ng} (\href{https://orcid.org/0009-0002-3302-9558}{ORCID}) (aka batestguy) [copyright holder]
+  \item Jerry Bannister \email{batesthommie@gmail.com} (\href{https://orcid.org/0009-0002-3302-9558}{ORCID}) (aka batestguy) [copyright holder]
 }
 
 Other contributors:

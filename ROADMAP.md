@@ -29,9 +29,10 @@ milestone step; the progress log at the bottom is append-only.
 | 10 | Textbook vignettes, then gallery of 25 workflows | ✅ Textbook examples approved. All 25 workflow figures passed and were seen by the user. | 2026-12-01 (10a), 2026-12-02 (10b) |
 | 11 | No-code: spreadsheet, browser form and demos | ✅ Spreadsheet and public builder verified with the documented trial and review. | — |
 | 12 | Documentation, outside review, first release | ✅ Public documentation, the remaining compatible-case demos, final checks and tag `v0.1.0`. The outside `ship-reviewer` review moves into milestone 14. | 2026-12-09 |
-| 13 | CRAN submission | ⏳ Uploads of 2026-12-10 and pkg_id 366267 (2026-12-12) never confirmed; resubmitted 2026-12-14 as pkg_id 366504 with co-author emails — Step 3 reached, confirmation mail sent to maintainer; enters CRAN queue only after that click, then CRAN review. See `notes/cran-handoff-2026-12-14.md`. | 2026-12-14 |
-| 14 | Journal of Statistical Software submission | ⏳ Submitted 2026-12-10 (JSS #7098); editor decision 2026-12-11 requires CRAN submission first — do not resubmit to JSS until CRAN accepts. This submission is now withdrawn (see milestone 15). Outside review omitted by corresponding author's instruction; self-review recorded. | 2026-12-10 |
-| 15 | Computational Statistics submission | ⏳ Submitted 2026-12-14 (COST-S-26-01517, Software Article, subscription route). Processing folder shows 1. Proof shows 8 ?? cross-reference marks in the first copy only; local PDF is clean. | 2026-12-14 |
+| 13 | CRAN submission | ⏳ Not on CRAN. Four December uploads never confirmed (CRAN mail could not reach the university address). Maintainer address changed and package checked 2026-12-23; submit when CRAN reopens after 2027-01-07. See `notes/handoff-2026-12-23.md`. | 2026-12-23 |
+| 14 | Journal of Statistical Software submission | Closed. Submitted 2026-12-10 (#7098), returned 2026-12-11 because CRAN submission must come first. | 2026-12-11 |
+| 15 | Computational Statistics submission | Closed. Submitted 2026-12-14 (COST-D-26-01262), not accepted 2026-12-22. | 2026-12-22 |
+| 16 | Research Synthesis Methods submission | ⏳ Manuscript packet written; four fixes to do, then submit. See `notes/handoff-2026-12-23.md`. | 2026-12-23 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -2326,3 +2327,31 @@ what is still open.
 - Found while preparing: an empty-string `note` on one top box makes
   `flow_describe()` print "(6,587 records; )" (use `NA`); loop arrows give
   a ggplot2 3.5.2 warning that `arrow.fill` is ignored in `geom_path()`.
+
+### 2026-12-23 — CRAN: maintainer address changed, tarball rebuilt, submission waits for 7 January
+
+- Cause of the missing confirmation emails: Kurt Hornik (CRAN) wrote on
+  2026-12-13 that mail to jzbannister@atbu.edu.ng was rejected with
+  "Domain not found". The reply was in spam until today.
+- Maintainer address is now batesthommie@gmail.com (user's decision, public).
+  Changed in DESCRIPTION and the package help page. README links to
+  `notes/` and `web/` made absolute, because those folders are not in the package.
+- CRAN submissions are offline from 2026-12-22 to 2027-01-07 (notice on
+  the submission page), so nothing was submitted.
+- Tarball: `dev/cran-2027-01/studydesignflow_0.1.0.tar.gz` (git-ignored),
+  MD5 9f6cca4970c218edc76a98f00ac7885a. Checked on Windows, R 4.5.2, in
+  parts: `R CMD check --as-cran --no-manual --no-tests` and a separate run
+  of the test suite. 0 errors, 0 warnings, 2 notes (new submission, with
+  orcid.org status 403; current time not verified). Tests: 13,798 passed,
+  0 failed, 9 skipped (skipped on CRAN by design).
+- The GitHub check of 80434f4 is marked failed only because no macOS
+  runner was available; the four Windows and Ubuntu jobs passed.
+- Reviewed the Research Synthesis Methods packet: the example script gave
+  the same results on Windows (R 4.5.2, ggplot2 4.0.3), and the Mansfield
+  counts match that paper's own Figure 1. Four fixes are needed before
+  submission.
+- README status updated after the tarball was built, so rebuild and check
+  again on the day of submission.
+- Open: the four manuscript fixes, the journal submission, the CRAN
+  submission after 7 January and the confirmation click in Gmail.
+  Everything needed is in `notes/handoff-2026-12-23.md`.

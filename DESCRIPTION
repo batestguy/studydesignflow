@@ -2,7 +2,7 @@ Package: studydesignflow
 Title: Publication-Quality Study-Design Flow Diagrams
 Version: 0.1.0
 Authors@R:
-    c(person("Jerry", "Bannister", email = "jzbannister@atbu.edu.ng",
+    c(person("Jerry", "Bannister", email = "batesthommie@gmail.com",
              role = c("aut", "cre", "cph"),
              comment = c("aka batestguy", ORCID = "0009-0002-3302-9558")),
       person("Esther", "Ben", email = "benesther@atbu.edu.ng", role = "ctb"),

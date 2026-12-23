@@ -1,42 +1,31 @@
 ## Submission
 
-This is a new submission of studydesignflow 0.1.0. Two earlier uploads of
-the same version on 2026-12-10 (pkg_id 366050 and 366053) were never
-confirmed by the maintainer and can be discarded. pkg_id 366267 (2026-12-12)
-was likewise unconfirmed and is also superseded.
+This is a new submission of studydesignflow 0.1.0.
 
-Resubmitted 2026-12-14 (pkg_id 366504, Step 3 reached) after adding the
-co-author e-mail addresses. Both contributors remain ctb; the maintainer
-is unchanged (Jerry Bannister <jzbannister@atbu.edu.ng>):
+The maintainer address is now batesthommie@gmail.com. Four earlier uploads
+used jzbannister@atbu.edu.ng (pkg_id 366050, 366053, 366267 and 366504,
+2026-12-10 to 2026-12-14) and were never confirmed. For 366267, Kurt Hornik
+reported on 2026-12-13 that the confirmation emails could not be sent to
+that address ("Recipient address rejected: Domain not found"). Please
+discard all four. The maintainer is the same person.
 
-* Esther Ben <benesther@atbu.edu.ng> (ctb)
-* Yusuf Strong Mashat <bwehlak61@gmail.com> (ctb)
-
-The package accompanies an article being submitted to Research Synthesis
-Methods (Software Focus, December 2026); an earlier version was submitted to
-Computational Statistics (COST-D-26-01262) and not accepted. It was previously submitted to the Journal
-of Statistical Software (#7098, 2026-12-10) and that submission is
-withdrawn. The source is also archived on Zenodo
-(doi:10.5281/zenodo.25059599).
+The source is also archived on Zenodo (doi:10.5281/zenodo.25059599).
 
 ## Test environments
 
-* GitHub Actions: windows-latest (R release), macos-latest (R release),
-  ubuntu-latest (R devel, release and oldrel-1)
-* macOS: TODO, record the mac.r-project.org/macbuilder result
-* win-builder: TODO, record the R-devel and R-release results
+* Local: Windows 11, R 4.5.2 (this tarball)
+* GitHub Actions, same R code: windows-latest (R release) and ubuntu-latest
+  (R devel, release and oldrel-1) on 2026-12-23; macos-latest (R release)
+  on 2026-12-14
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 2 notes
 
-* This is a new submission.
+* This is a new submission. The same note lists https://orcid.org/0009-0002-3302-9558
+  as status 403; orcid.org refuses the automated check.
+* "unable to verify current time": the time service could not be reached
+  from the local machine.
 
-## Changes since the unconfirmed uploads
-
-* Added `\value` sections to the help pages of `flow_apply()`,
-  `flow_exclude()` and `flow_outcome()`.
-* Added the maintainer as copyright holder, the ORCID iD, and a
-  BugReports field to DESCRIPTION.
-* Replaced README and vignette links to files that are not in the package
-  with full web addresses.
+The local check was run with --no-manual because the local TeX
+installation has no makeindex.

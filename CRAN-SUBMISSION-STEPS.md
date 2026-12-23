@@ -50,7 +50,7 @@ or upload the tarball twice by hand at
 R-release form).
 
 The results come by email to the maintainer address,
-jzbannister@atbu.edu.ng, usually within an hour. Check spam too.
+batesthommie@gmail.com, usually within an hour. Check spam too.
 
 ## 5. Mac builder (macOS, R-release)
 
@@ -81,17 +81,17 @@ Use the same tarball from step 2. Either run `devtools::submit_cran()`
 (it shows the comments and asks you to confirm), or use the web form at
 <https://cran.r-project.org/submit.html>:
 
-1. Fill in your name and the maintainer email, jzbannister@atbu.edu.ng.
+1. Fill in your name and the maintainer email, batesthommie@gmail.com.
 2. Upload `studydesignflow_0.1.0.tar.gz`.
 3. Paste the contents of `cran-comments.md` into the optional comment box.
-   It already tells CRAN that the two unconfirmed uploads of 2026-12-10
-   (pkg_id 366050 and 366053) can be discarded.
+   It already tells CRAN that the four unconfirmed uploads of December 2026
+   (pkg_id 366050, 366053, 366267 and 366504) can be discarded.
 4. On the next page, check the details, agree to the CRAN policies and
    submit.
 
 ## 8. Confirm the email
 
-CRAN sends a confirmation link to jzbannister@atbu.edu.ng. Click it; the
+CRAN sends a confirmation link to batesthommie@gmail.com. Click it; the
 package only goes to CRAN's reviewers after that. The two earlier
 uploads stopped here, so look in spam and wait a while before
 resubmitting.

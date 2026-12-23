@@ -32,28 +32,28 @@ the shared comparison data (replication script: `notes/jss/code.R`).
 
 The paper has been rewritten for *Research Synthesis Methods* as a Software
 Focus article, with a PRISMA 2020 flow diagram from a published review as
-the lead example. Files are in [`notes/rsm-submission/`](notes/rsm-submission/):
+the lead example. Files are in [`notes/rsm-submission/`](https://github.com/batestguy/studydesignflow/tree/main/notes/rsm-submission/):
 the Word manuscript, figures (TIFF and PNG), the reproduction script
 (`supplementary/rsm_examples.R`) with its console output, the cover letter
 and a field-by-field submission sheet.
 
 | Fig. 1 — Published review, PRISMA 2020 | Fig. 2 — Dual screening with adjudication | Fig. 3 — Published trial |
 | --- | --- | --- |
-| [![RSM Figure 1](notes/rsm-submission/figures/Fig1.png)](notes/rsm-submission/figures/Fig1.png) | [![RSM Figure 2](notes/rsm-submission/figures/Fig2.png)](notes/rsm-submission/figures/Fig2.png) | [![RSM Figure 3](notes/rsm-submission/figures/Fig3.png)](notes/rsm-submission/figures/Fig3.png) |
+| [![RSM Figure 1](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/rsm-submission/figures/Fig1.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/rsm-submission/figures/Fig1.png) | [![RSM Figure 2](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/rsm-submission/figures/Fig2.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/rsm-submission/figures/Fig2.png) | [![RSM Figure 3](https://raw.githubusercontent.com/batestguy/studydesignflow/main/notes/rsm-submission/figures/Fig3.png)](https://github.com/batestguy/studydesignflow/blob/main/notes/rsm-submission/figures/Fig3.png) |
 
 ### Paper pages — earlier *Computational Statistics* version (COST-D-26-01262)
 
 Screenshots from the earlier 9-page paper
-([`notes/compstat-submission/studydesignflow.pdf`](notes/compstat-submission/studydesignflow.pdf)).
+([`notes/compstat-submission/studydesignflow.pdf`](https://github.com/batestguy/studydesignflow/blob/main/notes/compstat-submission/studydesignflow.pdf)).
 Click a picture to open it full size.
 
 | Title page (p. 1) | Fig. 1 — Trial (p. 4) | Fig. 2 — Survey (p. 5) |
 | --- | --- | --- |
-| [![Paper title page](web/media/paper-title.png)](web/media/paper-title.png) | [![Paper Figure 1, trial](web/media/paper-fig1-trial.png)](web/media/paper-fig1-trial.png) | [![Paper Figure 2, survey](web/media/paper-fig2-survey.png)](web/media/paper-fig2-survey.png) |
+| [![Paper title page](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/paper-title.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/paper-title.png) | [![Paper Figure 1, trial](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/paper-fig1-trial.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/paper-fig1-trial.png) | [![Paper Figure 2, survey](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/paper-fig2-survey.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/paper-fig2-survey.png) |
 
 | Fig. 3 — Model evaluation (p. 6) | Table 1 — Tool comparison (p. 7) |  |
 | --- | --- | --- |
-| [![Paper Figure 3, model evaluation](web/media/paper-fig3-model.png)](web/media/paper-fig3-model.png) | [![Paper Table 1](web/media/paper-table1.png)](web/media/paper-table1.png) |  |
+| [![Paper Figure 3, model evaluation](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/paper-fig3-model.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/paper-fig3-model.png) | [![Paper Table 1](https://raw.githubusercontent.com/batestguy/studydesignflow/main/web/media/paper-table1.png)](https://github.com/batestguy/studydesignflow/blob/main/web/media/paper-table1.png) |  |
 
 More pictures, live on the site:
 
@@ -75,10 +75,10 @@ append-only record is in [`ROADMAP.md`](https://github.com/batestguy/studydesign
 | 10 · Textbook vignettes + gallery of 25 workflows | ✅ done — all 25 figures passed user review |
 | 11 · No-code routes: spreadsheet reader + browser builder (Shinylive) | ✅ done, live on the site |
 | 12 · Documentation site, first release tag `v0.1.0` | ✅ done (2026-12-09) |
-| 13 · CRAN submission | ⏳ pkg_id 366504 (2026-12-14, with co-author emails added) — Step 3 reached, confirmation mail sent to maintainer; enters CRAN queue only after the maintainer clicks it — **not yet on CRAN** |
-| 14 · Journal article | ⏳ rewritten as a *Research Synthesis Methods* Software Focus article (2026-12-23), submission in progress; *Computational Statistics* (COST-D-26-01262, submitted 2026-12-14) did not accept it on 2026-12-22; the earlier JSS submission #7098 was withdrawn |
+| 13 · CRAN submission | ⏳ **not yet on CRAN**. Package rebuilt and checked 2026-12-23 with a new maintainer address; it will be submitted when CRAN reopens submissions after 7 January 2027 |
+| 14 · Journal article | ⏳ being submitted to a new journal, *Research Synthesis Methods* (Software Focus), after four fixes to the manuscript packet; not submitted yet. *Computational Statistics* (COST-D-26-01262) did not accept it on 2026-12-22; the *Journal of Statistical Software* (#7098) returned it on 2026-12-11 because it requires CRAN submission first |
 | Zenodo software archive | ✅ DOI minted 2026-12-10 — `10.5281/zenodo.25059599` |
-| Tests | testthat suite (13,788 tests passing, recorded 2026-12-09); `R CMD check --as-cran` on the submitted tarball: **0 errors, 0 warnings, 2 NOTEs** (new submission; current-time check) |
+| Tests | testthat suite: 13,798 passed, 0 failed, 9 skipped by design on CRAN (2026-12-23); `R CMD check --as-cran` in two parts, without the PDF manual: **0 errors, 0 warnings, 2 NOTEs** (new submission; current-time check) |
 | Reproducibility | Clean-room rerun of the paper’s `code.R`: exit 0, all 13 outputs, all count assertions passed (trial 612 → 16 excluded → 596 randomised; survey 662,855 → 186,405; model 227,091 = 7,401 + 219,690) |
 
 ### Paper and software submissions (as of 2026-12-23)
@@ -87,15 +87,18 @@ append-only record is in [`ROADMAP.md`](https://github.com/batestguy/studydesign
   Focus article for *Research Synthesis Methods* (Scopus Q1), leading with
   a PRISMA 2020 flow diagram redrawn from a published review, a
   record-level screening log, a checked typing error and a dual-screening
-  workflow. Packet in `notes/rsm-submission/`; submission in progress.
+  workflow. Packet in `notes/rsm-submission/`. **Not submitted yet:** four
+  fixes come first (highlights after the abstract, alternative text for
+  every figure, higher figure resolution, and corrections to the main
+  example). They are listed in `notes/handoff-2026-12-23.md`.
 - **Earlier journal article (not accepted).** Bannister, Ben & Mashat, "studydesignflow:
   Publication-Quality Study-Design Flow Diagrams in R", submitted to
   *Computational Statistics* on 2026-12-14 (**COST-D-26-01262**) and not
   accepted on 2026-12-22, with the
   PDF + sources, three figures, the rebuilt `studydesignflow_0.1.0.tar.gz`,
   and the single commented replication script (`code.R` + `code.html`).
-  The earlier *Journal of Statistical Software* submission (#7098) is
-  withdrawn. The packet is in
+  The earlier *Journal of Statistical Software* submission (#7098) was
+  returned on 2026-12-11 because CRAN submission must come first. The packet is in
   `notes/compstat-submission/`; checklist in `submission-checklist.txt` there.
 - **Zenodo DOI minted.** Version DOI https://doi.org/10.5281/zenodo.25059599
   (concept DOI `10.5281/zenodo.25059598`) for release `v0.1.0`: Software,
@@ -103,17 +106,14 @@ append-only record is in [`ROADMAP.md`](https://github.com/batestguy/studydesign
   `0009-0002-3302-9558`, Abubakar Tafawa Balewa University) · Esther Ben
   (ATBU) · Yusuf Strong Mashat (Plateau State University, Bokkos).
   Shorthand citations in this README link the DOI, not this paragraph.
-- **CRAN submitted, confirmation pending.** Latest submission `366504` (2026-12-14) reached Step 3. Earlier submissions `366050`
-  and `366053` (2026-12-10) and `366267` (2026-12-12) never received
-  the maintainer confirmation email to `jzbannister@atbu.edu.ng` and
-  never entered the CRAN queue. Mails to `cran-sysadmin@r-project.org`
-  and `statmath-it@wu.ac.at` were sent 2026-12-12 asking CRAN to resend
-  the confirmation for `366267` and cancel the older attempts; see
-  `notes/cran-handoff-2026-12-12.md`. It enters CRAN review only after
-  the maintainer clicks the confirmation link — until then it is correctly
-  **absent** from https://CRAN.R-project.org/incoming/. Do not report it
-  as “on CRAN” until that click and CRAN’s review are done. Do not
-  submit again.
+- **CRAN: waiting for submissions to reopen.** The package is **not on
+  CRAN**. Four uploads in December 2026 (`366050`, `366053`, `366267`,
+  `366504`) were never confirmed. For `366267`, CRAN reported that its
+  confirmation emails could not be delivered to the maintainer's
+  university address. The maintainer address is now
+  `batesthommie@gmail.com`, and the package was rebuilt and checked on
+  2026-12-23. CRAN is closed to submissions from 22 December 2026 to
+  7 January 2027; we will submit when it reopens.
 - **Authors.** Jerry Bannister (builder / corresponding author,
   `jzbannister@atbu.edu.ng`, ORCID `0009-0002-3302-9558`), Esther Ben
   (`benesther@atbu.edu.ng`) and Yusuf Strong Mashat
@@ -157,7 +157,7 @@ The test behind this list, and its limits: `notes/comparison-2026-11-25.md`.
 
 Bannister, Jerry, Esther Ben, and Yusuf Strong Mashat (2026). *studydesignflow: Publication-Quality Study-Design Flow Diagrams in R* (Version v0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25059599 (concept DOI: https://doi.org/10.5281/zenodo.25059598).
 
-Accompanying article being submitted to *Research Synthesis Methods* (Software Focus, December 2026). CRAN submission of version 0.1.0 is pending maintainer confirmation / CRAN review.
+An accompanying article is being prepared for submission to *Research Synthesis Methods* (Software Focus). Version 0.1.0 will be submitted to CRAN when submissions reopen after 7 January 2027.
 
 ## Install
 
@@ -169,7 +169,7 @@ remotes::install_github("batestguy/studydesignflow")
 Or download the archived release from Zenodo:
 https://doi.org/10.5281/zenodo.25059599
 
-CRAN: submitted 2026-12-10/12 (`pkg_id 366267`), confirmation pending — once
+CRAN: not available yet; to be submitted after 7 January 2027 — once
 accepted it will be:
 
 ```r
