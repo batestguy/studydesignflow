@@ -2431,3 +2431,11 @@ what is still open.
 - The files in `notes/rsm-submission/` are the ones submitted.
 - Open: the journal's decision; the paper film still shows the earlier AI
   wording; a person's check of the audit; CRAN after 7 January 2027.
+
+### 2026-12-23: paper film matches the submitted paper
+
+- Rebuilt from the submitted Word file, so it shows the submitted "Use of AI
+  tools" text. Same length (189.5 s), pauses, poster and soundtrack; 5.2 MB.
+  Frames at all 11 stops and the AI paragraph were looked at.
+- Open: the journal's decision; a person's check of the audit; CRAN after
+  7 January 2027.
