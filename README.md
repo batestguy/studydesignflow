@@ -53,9 +53,9 @@ timelines and cross-validation folds:
 ## The paper
 
 Bannister, Ben and Mashat, "studydesignflow: an R package for showing how
-screening decisions were made in systematic review flow diagrams". Prepared
-for *Research Synthesis Methods* (Software Focus); it is not under review at
-any other journal. The manuscript, figures and supplement are in
+screening decisions were made in systematic review flow diagrams". Submitted
+to *Research Synthesis Methods* (Software Focus) on 23 December 2026; it is not
+under review at any other journal. The manuscript, figures and supplement are in
 [`notes/rsm-submission/`](https://github.com/batestguy/studydesignflow/tree/main/notes/rsm-submission).
 
 ## Status

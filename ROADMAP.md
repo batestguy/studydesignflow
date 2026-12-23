@@ -32,7 +32,7 @@ milestone step; the progress log at the bottom is append-only.
 | 13 | CRAN submission | ⏳ Not on CRAN. Four December uploads never confirmed (CRAN mail could not reach the university address). Maintainer address changed and package checked 2026-12-23; submit when CRAN reopens after 2027-01-07. See `notes/handoff-2026-12-23.md`. | 2026-12-23 |
 | 14 | Journal of Statistical Software submission | Closed. Submitted 2026-12-10 (#7098), returned 2026-12-11 because CRAN submission must come first. | 2026-12-11 |
 | 15 | Computational Statistics submission | Closed. Submitted 2026-12-14 (COST-D-26-01262), not accepted 2026-12-22. | 2026-12-22 |
-| 16 | Research Synthesis Methods submission | ⏳ Manuscript packet written; four fixes to do, then submit. See `notes/handoff-2026-12-23.md`. | 2026-12-23 |
+| 16 | Research Synthesis Methods submission | ⏳ Submitted 2026-12-23 as a Software Focus article; waiting for the journal. | 2026-12-23 |
 
 **First-release progress as of 2026-12-09:** all 14 milestones through the
 first tagged release are complete (100%). The total includes the separate
@@ -2415,3 +2415,19 @@ what is still open.
   stops were looked at.
 - Zenodo record 25059599: description updated and read back from the public
   record. Files, version, date and DOI unchanged.
+
+### 2026-12-23: submitted to Research Synthesis Methods
+
+- Submitted as a Software Focus article through ScholarOne, on the
+  corresponding author's instruction; the site showed its confirmation page.
+  The corresponding author confirmed the declarations for all three authors.
+  Open Data and Open Materials badges requested.
+- "Use of AI tools" reworded before submission: it now states the authors'
+  own writing and that Claude helped write the code, drafted parts of the
+  text and corrected the English.
+- Figure files reduced to 39 megapixels each, still tagged 1000 dpi: the
+  journal's converter refuses more than 40. The first proof was read page by
+  page; in the rebuilt proof the two figure images were checked.
+- The files in `notes/rsm-submission/` are the ones submitted.
+- Open: the journal's decision; the paper film still shows the earlier AI
+  wording; a person's check of the audit; CRAN after 7 January 2027.
