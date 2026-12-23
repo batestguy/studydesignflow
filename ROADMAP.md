@@ -2408,3 +2408,8 @@ what is still open.
 - The audit files stay out of git for now.
 - Open: the description on the public Zenodo record, a person's check of the
   audit, the journal submission, CRAN after 7 January 2027.
+
+- Paper film remade from the current Word paper: 15 pages, 189.5 s, 1280 x 720,
+  5.1 MB, same soundtrack. Table 1 and both figures are taller than the screen,
+  so each is held at the top, panned and held at the bottom. Frames at all 11
+  stops were looked at.
